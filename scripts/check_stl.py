@@ -33,6 +33,10 @@ EXPECTED = {
     "zendrive_u9m_box-box.stl": ((0.0, 0.0, 0.0), (150.5, 175.0, 21.4)),
     "zendrive_u9m_box-lid.stl": ((0.0, 0.0, 0.0), (150.5, 171.6, 4.0)),
     "card_tray.stl": ((-116.5, -104.5, 0.0), (116.5, 104.5, 6.5)),
+    # Box depth includes the snap tabs protruding from both long
+    # sides (136.4 mm body + 1.2 mm tab each side).
+    "figure_box-box.stl": ((-101.5, -69.4, 0.0), (101.5, 69.4, 80.0)),
+    "figure_box-lid.stl": ((-103.8, -70.5, 0.0), (103.8, 70.5, 24.4)),
 }
 
 

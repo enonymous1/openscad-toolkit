@@ -1,5 +1,39 @@
 # Changelog
 
+## 2.3.0 — 2026-12-07
+
+New model: stackable figure storage box with snap lid.
+
+- `openscad_scripts/figure_box/figure_box.scad`: grid box for
+  small vinyl figures (Blizzard Mystery Mini sized), default
+  3 × 2 grid of 65 × 65 × 78 mm cells, box 203 × 138.8 × 80 mm
+  (depth includes the snap tabs), lid 207.6 × 141 × 24.4 mm.
+  `part_to_render` selects Box, Lid, or Assembled (preview only);
+  unknown values fail loudly.
+- Stacking design, redesigned from a generated draft that did not
+  work (its `rotate_extrude` detent bead was a circular torus that
+  rendered ~38 mm outside the box faces, its lip inset was never
+  translated, and its 4 × 3 default exceeded the build plate):
+  the lid skirt slips over the box rim and tabs on the box's long
+  sides click into peaked windows in the skirt (chamfered lead-in,
+  flat retention top; flex the skirt to release); ribs under the
+  lid plate rest on the rim/divider tops, preserving figure
+  headroom and letting the lid print skirt-and-ribs down with the
+  plate bridging only between ribs; a locating rail on the lid
+  top receives the next box, so the lid is the required bridge
+  between stacked units and the box bottom stays flat.
+- Assembled box/lid intersection verified at zero overlap volume
+  (an early window peak clipped the tab corners; the window's
+  straight section now clears the tab height), and the checker
+  caught the first lid as a non-closed mesh (ribs/skirt/rail only
+  face-touching the plate) — they now overlap into the plate. Build-plate
+  asserts cover both parts, so an oversized grid fails instead of
+  slicing off-plate.
+- Snap fit is render-verified only: print a 1 × 1 box and lid as
+  the test print first. Wired into `models.json` (sixth catalog
+  card), the checker's `EXPECTED`, preview render, and README.
+  Export runs now end with nine PASS lines.
+
 ## 2.2.0 — 2026-12-07
 
 New model: sleeved trading-card sorting tray.

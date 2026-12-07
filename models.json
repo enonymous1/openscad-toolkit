@@ -71,6 +71,24 @@
           "file": "card_tray.stl"
         }
       ]
+    },
+    {
+      "name": "Stackable figure storage box",
+      "summary": "3 × 2 grid box for small vinyl figures (Blizzard Mystery Mini sized, up to about 60 mm across and 76 mm tall). The lid snaps onto the box rim and carries a locating rail on top, so units stack box, lid, box. Grid, cell size, and fit are all Customizer parameters.",
+      "warning": "Snap fit is render-verified only and has not been test-printed yet. Print a 1 × 1 box and lid first and check the click before committing to a full box.",
+      "source": "openscad_scripts/figure_box/figure_box.scad",
+      "image": "docs/assets/model-figure-box.png",
+      "image_alt": "Rendered stackable figure storage box with snap lid seated and locating rail on top",
+      "outputs": [
+        {
+          "file": "figure_box-box.stl",
+          "define": "part_to_render=\"Box\""
+        },
+        {
+          "file": "figure_box-lid.stl",
+          "define": "part_to_render=\"Lid\""
+        }
+      ]
     }
   ]
 }

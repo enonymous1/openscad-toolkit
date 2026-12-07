@@ -102,6 +102,20 @@ xvfb-run -a openscad --export-format png --imgsize=960,720 \
   openscad_scripts/card_tray/card_tray.scad
 ```
 
+### model-figure-box.png (960 × 720)
+
+Catalog card render for the stackable figure storage box, Assembled
+view (lid seated, snap tabs visible in the skirt windows, locating
+rail recess on top), same preview mode and 60°/35° camera; distance
+560 to frame the 208 × 141 × 92 mm assembly.
+
+```sh
+xvfb-run -a openscad --export-format png --imgsize=960,720 \
+  --camera=0,0,46,60,0,35,560 -D 'part_to_render="Assembled"' \
+  -o docs/assets/model-figure-box.png \
+  openscad_scripts/figure_box/figure_box.scad
+```
+
 ## Planned, not yet captured
 
 - `tolerance-closeup.png`: one tolerance station engaged (needs a

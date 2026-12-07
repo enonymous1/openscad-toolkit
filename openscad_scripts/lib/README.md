@@ -10,8 +10,8 @@ lives in exactly one place. A model that uses only its own geometry
 | --- | --- | --- |
 | `labels.scad` | `label_overlap()`, `emboss_label()`, `engrave_label()` | Temperature tower, tolerance test, ZenDrive lid |
 | `fit.scad` | `hole_dia()`, `hole_radius()` | Tolerance test |
-| `printer.scad` | `build_volume()`, `nozzle_dia()` (Bambu Lab P1S) | ZenDrive box, card tray |
-| `shapes.scad` | `rounded_box()` | Card tray |
+| `printer.scad` | `build_volume()`, `nozzle_dia()` (Bambu Lab P1S) | ZenDrive box, card tray, figure box |
+| `shapes.scad` | `rounded_box()` | Card tray, figure box |
 
 ## Import rule: `use`, never `include`
 
