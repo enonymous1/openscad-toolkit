@@ -8,8 +8,9 @@ setup that no longer exists.
 
 | Automation | File | When it runs | What it does |
 | --- | --- | --- | --- |
-| CI | `.github/workflows/ci.yml` | Push to `main`, and pull requests to `main` | Unit tests, render every model in `models.json` with OpenSCAD, verify STL bounding boxes and closed meshes, validate the profile JSON, fail if a generated artifact is tracked |
+| CI | `.github/workflows/ci.yml` | Push to `main`, and pull requests to `main` | Unit tests, render every model in `models.json` with OpenSCAD, verify STL bounding boxes and closed meshes, validate the profile JSON, build the catalog site, fail if a generated artifact is tracked |
 | Release | `.github/workflows/release.yml` | Push of a `v*.*.*` tag | Verify the tag matches the newest CHANGELOG heading, re-run tests and the render pipeline, then create a GitHub Release with a source zip and `SHA256SUMS.txt` |
+| Pages | `.github/workflows/pages.yml` | Push to `main`, or manual dispatch | Build the static model catalog from `models.json` and deploy it to GitHub Pages |
 | Dependabot | `.github/dependabot.yml` | Monthly (version updates); security updates as needed | One grouped PR for GitHub Actions bumps — the only ecosystem that applies, since the project has zero dependencies |
 
 ## CI
@@ -60,6 +61,33 @@ setup that no longer exists.
   workflow with an `-rc` tag first, check the assets, then tag the
   real release on the same commit.
 
+## Pages
+
+- **Trigger:** pushes to `main`, plus manual dispatch. Pull
+  requests never deploy; the site build is exercised on every
+  push/PR by CI and `tests/test_build_site.py`.
+- **Jobs, in order:**
+  1. `build` — configures Pages, runs the unit tests, generates
+     the catalog with `scripts/build_site.py` (from `models.json`
+     plus the checker's `EXPECTED` dimensions, so the site cannot
+     drift from the models), and uploads it as the Pages artifact.
+  2. `deploy` — publishes the artifact to GitHub Pages. It alone
+     gets `pages: write` and `id-token: write`.
+- **Split on purpose:** build and deploy are separate jobs because
+  a single job that uploads the artifact and deploys it in the same
+  job intermittently fails with deploy-pages unable to see an
+  artifact that uploaded fine moments earlier. Split, a failed
+  deploy can be re-run on its own. (If a re-run ever reports
+  multiple `github-pages` artifacts, delete the run's artifacts
+  first, or push a fresh commit.)
+- **Concurrency:** one Pages run at a time, never cancelled
+  mid-deploy.
+- **One-time setup:** repo Settings → Pages → Build and deployment
+  → Source: **GitHub Actions**. Until that is set, the deploy job
+  fails while the build job still runs as a check.
+- **No STL downloads:** the site links to `.scad` sources and the
+  render instructions only, until the ZenDrive lid is test-printed.
+
 ## Dependabot
 
 - **Ecosystem:** `github-actions` only. The Python code is standard
@@ -80,3 +108,6 @@ actions are marked as such.
 | --- | --- | --- | --- | --- |
 | `actions/checkout` | `v7` | GitHub — [github.com/actions/checkout](https://github.com/actions/checkout), also in the [Marketplace](https://github.com/marketplace/actions/checkout) | Check out the repository into the runner workspace; the first step of almost every workflow | Checking out `main`, pull requests, and release tags in CI and Release |
 | `softprops/action-gh-release` | `v3` | Community (softprops) — [github.com/softprops/action-gh-release](https://github.com/softprops/action-gh-release), also in the [Marketplace](https://github.com/marketplace/actions/github-release) | Create or update a GitHub Release for a tag and upload asset files to it | Creating the release and uploading the source zip + `SHA256SUMS.txt`, with `fail_on_unmatched_files` so an empty release fails |
+| `actions/configure-pages` | `v6` | GitHub — [github.com/actions/configure-pages](https://github.com/actions/configure-pages) | Extract GitHub Pages metadata (base URL, origin, path) and configure supported static site generators | Configuring Pages in the build job; this site is plain generated HTML, so no generator options are passed |
+| `actions/upload-pages-artifact` | `v5` | GitHub — [github.com/actions/upload-pages-artifact](https://github.com/actions/upload-pages-artifact) | Package a directory of static assets as the `github-pages` artifact a Pages deployment consumes | Uploading the generated `_site/` catalog from the build job |
+| `actions/deploy-pages` | `v5` | GitHub — [github.com/actions/deploy-pages](https://github.com/actions/deploy-pages) | Deploy an uploaded `github-pages` artifact as the repository's GitHub Pages site | Publishing the catalog in the deploy job; its `page_url` output feeds the `github-pages` environment |

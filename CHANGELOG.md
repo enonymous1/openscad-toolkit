@@ -1,5 +1,44 @@
 # Changelog
 
+## 2.1.0 — 2026-12-07
+
+No geometry changes. New front-end: a GitHub Pages model catalog.
+
+- `scripts/build_site.py` (standard library only) generates the
+  static site into `_site/`: one card per model with its preview
+  render, summary, STL outputs with part selectors, and
+  checker-verified bounding-box dimensions, plus a text filter and
+  render-it-yourself instructions. System-aware light/dark theming
+  via `prefers-color-scheme`. The page is generated from
+  `models.json` (which now also carries each model's `name`,
+  `summary`, optional `warning`, `image`, and `image_alt`) and
+  `scripts/check_stl.py`'s `EXPECTED` table, so it cannot drift
+  from the models; adding a model to the manifest and the checker
+  adds it to the site.
+- No STL downloads on the site, on purpose: STLs stay unpublished
+  until the ZenDrive lid fit is test-printed. The site links to
+  the `.scad` sources instead, and the ZenDrive card carries the
+  not-test-printed warning. A test enforces both.
+- New `.github/workflows/pages.yml`: split build/deploy jobs
+  (configure-pages v6, upload-pages-artifact v5, deploy-pages v5)
+  on pushes to `main`. One-time setup: repo Settings → Pages →
+  Source: GitHub Actions. CI also builds the site on every push/PR
+  so a broken generator fails before it can deploy.
+- New per-model preview renders in `docs/assets/`
+  (`model-calibration-cube.png`, `model-temperature-tower.png`,
+  `model-tolerance-test.png`, 960 × 720, same preview cameras as
+  the calibration trio; the ZenDrive card reuses the hero image),
+  with capture commands documented in `docs/assets/README.md`.
+- New `tests/test_build_site.py` (6 tests): every model and output
+  appears with its checked dimensions, images are copied, the lid
+  warning is present, no STL is linked or copied, and the theming
+  hooks exist. Suite is now 19 tests.
+- Generating the dimensions caught a README error: the temperature
+  tower's bounding box is 30 × **30.8** × 70 mm (labels protrude
+  0.8 mm past the 30 mm block; checker bbox y −15.8..15.0), not
+  the 31.6 mm the README table had claimed since 2.0.2. Table
+  corrected; geometry and checker were always right.
+
 ## 2.0.7 — 2026-12-07
 
 No model, geometry, or script changes. Repository maintenance

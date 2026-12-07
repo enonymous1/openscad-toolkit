@@ -1,0 +1,63 @@
+name: Pages
+
+# Builds the static model catalog (scripts/build_site.py, generated
+# from models.json + the checker's EXPECTED table) and deploys it to
+# GitHub Pages on every push to main.
+#
+# Build and deploy are separate jobs on purpose: a single job that
+# uploads the Pages artifact and deploys it in the same job hits a
+# transient where deploy-pages cannot see an artifact that uploaded
+# fine moments earlier. Split, a failed deploy job can simply be
+# re-run on its own.
+#
+# One-time setup, by hand: repo Settings -> Pages -> Build and
+# deployment -> Source: GitHub Actions. Until that is set, the
+# deploy job fails while the build job still runs as a check.
+# Pull requests do not deploy; the site build itself is covered on
+# every push/PR by the CI workflow and tests/test_build_site.py.
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: pages
+  cancel-in-progress: false
+
+jobs:
+  build:
+    name: Build site
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+      - name: Configure GitHub Pages
+        uses: actions/configure-pages@v6
+      - name: Run unit tests
+        run: python3 -m unittest discover tests -v
+      - name: Build the catalog site
+        run: python3 scripts/build_site.py --out-dir _site
+      - name: Upload Pages artifact
+        uses: actions/upload-pages-artifact@v5
+        with:
+          path: _site
+
+  deploy:
+    name: Deploy to GitHub Pages
+    needs: build
+    if: github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+      pages: write
+      id-token: write
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - name: Deploy to GitHub Pages
+        id: deployment
+        uses: actions/deploy-pages@v5

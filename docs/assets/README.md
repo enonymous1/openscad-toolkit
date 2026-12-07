@@ -64,6 +64,29 @@ Left to right: 20 mm calibration cube, temperature tower with all
 seven embossed labels (190–220) legible, and the tolerance test in
 its Both preview (hole plate in front, pin strip behind).
 
+### model-*.png (960 × 720 each)
+
+Per-model preview renders for the catalog site cards
+(`scripts/build_site.py` reads the paths from `models.json`). Same
+preview mode and 60°/35° camera as the calibration trio, one model
+per image at the trio's per-panel distances; the ZenDrive card
+reuses `hero-assembled.png` instead of a fourth capture.
+
+```sh
+xvfb-run -a openscad --export-format png --imgsize=960,720 \
+  --camera=0,0,0,60,0,35,90 \
+  -o docs/assets/model-calibration-cube.png \
+  openscad_scripts/examples/calibration_cube.scad
+xvfb-run -a openscad --export-format png --imgsize=960,720 \
+  --camera=0,0,35,60,0,35,280 \
+  -o docs/assets/model-temperature-tower.png \
+  openscad_scripts/examples/temperature_tower.scad
+xvfb-run -a openscad --export-format png --imgsize=960,720 \
+  --camera=0,11,2,60,0,35,420 -D 'part_to_render="Both"' \
+  -o docs/assets/model-tolerance-test.png \
+  openscad_scripts/examples/tolerance_test.scad
+```
+
 ## Planned, not yet captured
 
 - `tolerance-closeup.png`: one tolerance station engaged (needs a

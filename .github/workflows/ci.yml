@@ -42,6 +42,8 @@ jobs:
         run: python3 scripts/check_stl.py openscad_scripts/stls
       - name: Validate printer profile JSON
         run: python3 -m json.tool profiles/bambu_p1s_profile.sample.json > /dev/null
+      - name: Build the catalog site (Pages front-end check)
+        run: python3 scripts/build_site.py --out-dir _site
       - name: Fail if generated artifacts are tracked
         run: |
           tracked="$(git ls-files '*.stl' '*.pdf' '*.gcode' '*.3mf' || true)"

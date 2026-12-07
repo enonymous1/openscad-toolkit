@@ -5,6 +5,9 @@ openscad_scripts/stls/
 *.gcode
 *.3mf
 
+# Generated catalog site (scripts/build_site.py; deployed by Pages)
+_site/
+
 # Bambu Studio / slicer artifacts
 *.bbl
 *.bambu

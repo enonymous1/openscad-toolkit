@@ -1,7 +1,11 @@
 {
   "models": [
     {
+      "name": "Calibration cube",
+      "summary": "20 mm cube for checking dimensions and flow. Print it first; measure all three axes before trusting any fitting part.",
       "source": "openscad_scripts/examples/calibration_cube.scad",
+      "image": "docs/assets/model-calibration-cube.png",
+      "image_alt": "Rendered 20 mm calibration cube",
       "outputs": [
         {
           "file": "calibration_cube.stl"
@@ -9,7 +13,11 @@
       ]
     },
     {
+      "name": "Temperature tower",
+      "summary": "Seven stacked sections labeled 190–220 °C. Print it with a temperature change per section to pick a temperature for a filament.",
       "source": "openscad_scripts/examples/temperature_tower.scad",
+      "image": "docs/assets/model-temperature-tower.png",
+      "image_alt": "Rendered temperature tower with embossed 190 to 220 degree labels",
       "outputs": [
         {
           "file": "temperature_tower.stl"
@@ -17,7 +25,11 @@
       ]
     },
     {
+      "name": "Tolerance test",
+      "summary": "Hole plate plus pin strip, clearances −0.2 to +0.4 mm. Flip the pin strip face-down onto the plate; clearance is the diametral play (hole diameter = pin diameter + clearance). Align the strip to the hole row by eye — the test is not self-locating.",
       "source": "openscad_scripts/examples/tolerance_test.scad",
+      "image": "docs/assets/model-tolerance-test.png",
+      "image_alt": "Rendered tolerance test hole plate and pin strip with clearance labels",
       "outputs": [
         {
           "file": "tolerance_test-plate.stl",
@@ -30,7 +42,12 @@
       ]
     },
     {
+      "name": "ASUS ZenDrive U9M storage box",
+      "summary": "Sliding-lid storage box for the ASUS ZenDrive U9M (SDRW-08U9M-U), with a cable cavity and an engraved lid. Verify the dimensions against your own drive before printing.",
+      "warning": "Lid fit is render-verified only and has not been test-printed yet. Print the lid first and check that it slides in the groove before committing to the full box.",
       "source": "openscad_scripts/zendrive_u9m_box/zendrive_u9m_box.scad",
+      "image": "docs/assets/hero-assembled.png",
+      "image_alt": "Rendered ZenDrive U9M box with the lid seated in its groove",
       "outputs": [
         {
           "file": "zendrive_u9m_box-box.stl",
