@@ -1,9 +1,11 @@
 /* CD/DVD spindle box with deep slip-on lid
  *
- * Storage canister for standard 120 mm discs: a spindle base with
- * two finger slots and a deep lid whose skirt covers the slots
+ * Storage canister for standard 120 mm discs (or 80 mm mini
+ * discs via the disc_size selector): a spindle base with two
+ * finger slots and a deep lid whose skirt covers the slots
  * completely when closed, so the stack is enclosed rather than
- * exposed through an open band.
+ * exposed through an open band. For a 30-disc mini box, pick
+ * Mini and set capacity to 30.
  *
  * Design notes:
  * - The bottom disc rests on a raised hub pad, not flat on the
@@ -39,8 +41,10 @@ part_to_render = "Box"; // [Box, Lid, Assembled]
 capacity = 25; // [5:1:100]
 
 /* [Disc] */
-// Standard CD/DVD diameter
-disc_diameter = 120; // [80:1:130]
+// Disc size preset; Custom uses disc_diameter below
+disc_size = "Standard"; // [Standard, Mini, Custom]
+// Disc diameter for the Custom preset
+disc_diameter = 120; // [50:1:130]
 // Center hole diameter
 disc_hole = 15; // [10:0.5:25]
 // Disc thickness
@@ -75,7 +79,11 @@ plate_thickness = 2.4; // [1.2:0.4:6]
 rib_interference = 0.2; // [0:0.1:0.6]
 
 // --- Calculated values ---
-inner_dia = disc_diameter + 2 * disc_clearance;
+effective_disc_diameter = disc_size == "Standard" ? 120
+    : disc_size == "Mini" ? 80
+    : disc_size == "Custom" ? disc_diameter
+    : assert(false, str("unknown disc_size: ", disc_size));
+inner_dia = effective_disc_diameter + 2 * disc_clearance;
 outer_dia = inner_dia + 2 * wall_thickness;
 stack_height = capacity * disc_thickness;
 rim_z = floor_thickness + hub_pad_height + stack_height + headroom;
@@ -95,10 +103,10 @@ $fn = 128;
 
 // --- Checks ---
 assert(capacity >= 1, "capacity must be at least 1");
-assert(disc_diameter > 0 && disc_hole > 0 && disc_thickness > 0,
+assert(effective_disc_diameter > 0 && disc_hole > 0 && disc_thickness > 0,
        "disc dimensions must be positive");
 assert(spindle_dia > 0, "disc hole too small for a spindle");
-assert(slot_width < disc_diameter, "slot must be narrower than a disc");
+assert(slot_width < effective_disc_diameter, "slot must be narrower than a disc");
 assert(skirt_bottom_z > 0, "slot bottom too low for the lid skirt");
 assert(outer_dia <= build_volume()[0] && outer_dia <= build_volume()[1],
        str("box diameter ", outer_dia,

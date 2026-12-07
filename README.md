@@ -94,7 +94,7 @@ is stated in each row.
 | ASUS ZenDrive U9M storage box with sliding lid | `openscad_scripts/zendrive_u9m_box/zendrive_u9m_box.scad` | Box 150.5 × 175.0 × 21.4 mm; lid 150.5 × 171.6 × 4 mm (including the grip) |
 | Sleeved trading-card sorting tray, 3 × 2 grid (MTG-sized) | `openscad_scripts/card_tray/card_tray.scad` | 233 × 209 × 6.5 mm at the defaults; grid, borders, lip, and slot size are Customizer parameters |
 | Stackable figure storage box with snap lid, 3 × 2 grid | `openscad_scripts/figure_box/figure_box.scad` | Box 203 × 138.8 × 80 mm (depth includes snap tabs); lid 207.6 × 141 × 24.4 mm; grid, cell size, and fit are Customizer parameters |
-| CD/DVD spindle box, 25 discs | `openscad_scripts/cd_box/cd_box.scad` | Box Ø127.8 × 39.6 mm; lid Ø134.6 × 37.6 mm (diameter includes grip ribs); capacity, disc size, and fit are Customizer parameters |
+| CD/DVD spindle box, 25 discs (mini preset available) | `openscad_scripts/cd_box/cd_box.scad` | Box Ø127.8 × 39.6 mm; lid Ø134.6 × 37.6 mm (diameter includes grip ribs); `disc_size` selector for standard/mini/custom, capacity and fit are Customizer parameters |
 | Mason jar lid dispenser, regular mouth | `openscad_scripts/jar_lid_dispenser/jar_lid_dispenser.scad` | Ø87.3 × 100 mm at the defaults (footprint is the base flange); lid size, tower height, and detent are Customizer parameters |
 
 Also included: a Bambu P1S quick reference and OpenSCAD best
@@ -227,7 +227,9 @@ that no `.stl`, `.pdf`, `.gcode`, or `.3mf` file is tracked.
   down, no supports; PETG survives more lid cycles than PLA.
 
 - The CD/DVD spindle box holds 25 standard 120 mm discs at the
-  defaults; capacity is a Customizer parameter. The deep lid
+  defaults; capacity is a Customizer parameter. For mini CDs,
+  pick Mini in the `disc_size` selector and set capacity to 30
+  (box Ø87.8 × 45.6 mm, lid Ø94.6 × 43.6 mm). The deep lid
   skirt covers the finger slots completely when closed and is
   retained by compliant ribs inside the skirt. The rib fit is
   render-verified only so far. **Print a short base ring and the
@@ -340,7 +342,9 @@ outside the box. 2.4.0 (2026-12-07) added the CD/DVD spindle box:
 deep lid covering the finger slots, hub pad, compliant-rib lid
 retention. 2.5.0 (2026-12-07) added the mason jar lid dispenser:
 front-only vend slot, detent ribs, back finger push, redesigned
-from a draft whose slot severed the tower from its base. See
+from a draft whose slot severed the tower from its base. 2.6.0
+(2026-12-07) added the mini disc preset to the CD box instead of
+a duplicate mini model. See
 `CHANGELOG.md`
 for what changed in each version.
 

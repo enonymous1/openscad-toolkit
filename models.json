@@ -92,7 +92,7 @@
     },
     {
       "name": "CD/DVD spindle box",
-      "summary": "Storage canister for 25 standard 120 mm discs on a center spindle, with rounded finger slots for gripping the stack and a deep lid whose skirt covers the slots completely when closed. Capacity, disc size, and fit are Customizer parameters.",
+      "summary": "Storage canister for 25 standard 120 mm discs on a center spindle (80 mm mini discs via the disc_size selector), with rounded finger slots for gripping the stack and a deep lid whose skirt covers the slots completely when closed. Capacity, disc size, and fit are Customizer parameters.",
       "warning": "Lid rib fit is render-verified only and has not been test-printed yet. Print a short base ring and the lid first and check the engagement.",
       "source": "openscad_scripts/cd_box/cd_box.scad",
       "image": "docs/assets/model-cd-box.png",

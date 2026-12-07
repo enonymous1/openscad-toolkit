@@ -1,5 +1,17 @@
 # Changelog
 
+## 2.6.0 — 2026-12-07
+
+Mini CD preset for the spindle box, instead of a duplicate model.
+
+- `cd_box.scad` gains a `disc_size` selector: Standard (120 mm),
+  Mini (80 mm), or Custom (`disc_diameter`). Unknown values fail
+  loudly. For a 30-disc mini box, pick Mini and set capacity 30:
+  box Ø87.8 × 45.6 mm, lid Ø94.6 × 43.6 mm, render-verified.
+- Default geometry is unchanged, so checker expectations and
+  the twelve PASS lines stay as they were. README and catalog
+  summary document the preset.
+
 ## 2.5.0 — 2026-12-07
 
 New model: mason jar lid dispenser.
