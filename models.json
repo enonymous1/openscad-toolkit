@@ -208,6 +208,19 @@
           "define": "part_to_render=\"Cap\""
         }
       ]
+    },
+    {
+      "name": "Infinity cube fidget",
+      "summary": "Eight 20 mm cubelets connected in a cycle by eight print-in-place barrel hinges with captive pins, folding inside-out endlessly. The one toy in the toolkit.",
+      "warning": "Hinge freedom is render-verified only and has not been test-printed yet. Print one cube and work the hinges free gently first.",
+      "source": "openscad_scripts/infinity_cube/infinity_cube.scad",
+      "image": "docs/assets/model-infinity-cube.png",
+      "image_alt": "Rendered infinity cube with eight cubelets and barrel hinges",
+      "outputs": [
+        {
+          "file": "infinity_cube.stl"
+        }
+      ]
     }
   ]
 }

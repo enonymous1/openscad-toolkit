@@ -1,5 +1,25 @@
 # Changelog
 
+## 2.11.0 — 2026-12-07
+
+New model: infinity cube fidget.
+
+- `openscad_scripts/infinity_cube/infinity_cube.scad`: eight
+  20 mm cubelets connected in a cycle by eight print-in-place
+  barrel hinges with captive pins. Hinge segments alternate
+  ownership with clearance cuts so no segment fuses to both
+  cubelets; the mesh renders as exactly 17 volumes (eight
+  cubelets, eight pins, void), which is the check that caught
+  three successive fusing designs during development.
+- The helical-egg mechanism from the same source doc was
+  deliberately not included: a dozen iterations fused,
+  escaped, or never moved endlessly, with no successful print.
+- Hinge freedom is render-verified only: print one cube and
+  work the hinges free gently first. Wired into `models.json`
+  (fifteenth catalog card), the checker's `EXPECTED`, preview
+  render, and README. Export runs now end with twenty-one
+  PASS lines.
+
 ## 2.10.0 — 2026-12-07
 
 New model: envelope bill case.

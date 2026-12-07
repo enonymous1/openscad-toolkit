@@ -11,7 +11,7 @@ ZenDrive U9M, a sorting tray for sleeved trading cards, a stackable
 storage box for small vinyl figures, a CD/DVD spindle box, a mason
 jar lid dispenser, a stackable mini CD plate, a business card
 phone stand, a snapping money box, credit card wallets, an
-envelope bill case, a
+envelope bill case, an infinity cube fidget, a
 Bambu P1S quick
 reference, a
 starter print profile
@@ -73,11 +73,11 @@ On Linux / macOS:
 ./scripts/export_stl.sh
 ```
 
-A successful run ends with twenty `PASS` lines, one per STL. Generated
+A successful run ends with twenty-one `PASS` lines, one per STL. Generated
 STLs land in `openscad_scripts/stls/` and are not committed.
 
 <!-- Visual V6: docs/assets/export-demo.gif — a real terminal run of
-     ./scripts/export_stl.sh ending in the twenty PASS lines. Place it
+     ./scripts/export_stl.sh ending in the twenty-one PASS lines. Place it
      here, next to the verification command, so a new user can compare
      their output against the expected output. -->
 
@@ -106,6 +106,7 @@ is stated in each row.
 | Credit card wallet, 3 cards | `openscad_scripts/card_wallet/card_wallet.scad` | 90.2 × 58.6 × 6.7 mm at the defaults; card count and grip are Customizer parameters |
 | Push wallet, 10 cards | `openscad_scripts/push_wallet/push_wallet.scad` | 92.8 × 13 × 58 mm at the defaults; card count, spring, and lip are Customizer parameters |
 | Envelope bill case, 50 bills | `openscad_scripts/envelope_case/envelope_case.scad` | 162 × 72 × 19 mm body at the defaults; bill count and cap depth are Customizer parameters |
+| Infinity cube fidget | `openscad_scripts/infinity_cube/infinity_cube.scad` | 40.6 mm cubelets block at the defaults (43.4 mm over hinge barrels); cubelet size and hinge clearance are Customizer parameters |
 
 Also included: a Bambu P1S quick reference and OpenSCAD best
 practices (`printer_information/bambu_p1s.md`), and a starter print
@@ -277,6 +278,11 @@ that no `.stl`, `.pdf`, `.gcode`, or `.3mf` file is tracked.
   **Print body and cap once and check the cap grip before
   trusting it with cash.**
 
+- The infinity cube prints in place with captive hinge pins;
+  hinge freedom is render-verified only so far. **Print one
+  cube and work the hinges free gently before printing
+  gifts.** Brim recommended.
+
 - Bambu Lab's manuals are not included in this repo. The P1S
   reference here summarizes the manufacturer's published
   specifications; consult the official documentation for the full
@@ -327,7 +333,8 @@ openscad-toolkit/
 │   ├── money_box/          # Snapping money box
 │   ├── card_wallet/        # Credit card wallet
 │   ├── push_wallet/        # Push wallet, 10 cards
-│   └── envelope_case/      # Envelope bill case
+│   ├── envelope_case/      # Envelope bill case
+│   └── infinity_cube/      # Infinity cube fidget
 ├── printer_information/    # Bambu Lab P1S reference
 ├── profiles/               # Starter print profile (mapping reference)
 ├── scripts/                # STL export, STL checks, catalog site builder
@@ -389,7 +396,9 @@ card phone stand, snapping money box, and credit card wallet.
 2.9.0 (2026-12-07) added the 10-card push wallet: finger slot,
 retention lips, hidden leaf springs. 2.10.0 (2026-12-07)
 added the envelope bill case: snap cap with compliant ribs,
-shallow V groove. See
+shallow V groove. 2.11.0 (2026-12-07) added the infinity
+cube fidget: print-in-place barrel hinges with captive pins.
+See
 `CHANGELOG.md`
 for what changed in each version.
 

@@ -217,6 +217,18 @@ xvfb-run -a openscad --export-format png --imgsize=960,720 \
   openscad_scripts/envelope_case/envelope_case.scad
 ```
 
+### model-infinity-cube.png (960 × 720)
+
+Catalog card render for the infinity cube; 60°/35° camera,
+distance 180.
+
+```sh
+xvfb-run -a openscad --export-format png --imgsize=960,720 \
+  --camera=20,20,20,60,0,35,180 \
+  -o docs/assets/model-infinity-cube.png \
+  openscad_scripts/infinity_cube/infinity_cube.scad
+```
+
 ## Planned, not yet captured
 
 - `tolerance-closeup.png`: one tolerance station engaged (needs a
