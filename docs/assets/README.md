@@ -193,6 +193,18 @@ xvfb-run -a openscad --export-format png --imgsize=960,720 \
   openscad_scripts/card_wallet/card_wallet.scad
 ```
 
+### model-push-wallet.png (960 × 720)
+
+Catalog card render for the push wallet (teardrop finger
+slot, open mouth); 65°/30° camera, distance 260.
+
+```sh
+xvfb-run -a openscad --export-format png --imgsize=960,720 \
+  --camera=46,6,29,65,0,30,260 \
+  -o docs/assets/model-push-wallet.png \
+  openscad_scripts/push_wallet/push_wallet.scad
+```
+
 ## Planned, not yet captured
 
 - `tolerance-closeup.png`: one tolerance station engaged (needs a

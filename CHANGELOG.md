@@ -1,5 +1,25 @@
 # Changelog
 
+## 2.9.0 — 2026-12-07
+
+New model: push wallet, 10 cards.
+
+- `openscad_scripts/push_wallet/push_wallet.scad`: upright
+  92.8 × 13 × 58 mm wallet; teardrop finger slot pushes the
+  stack up, 45-degree retention lips click over the mouth,
+  hidden leaf springs grip the card edges.
+- Redesigned from a generated draft whose iterations produced
+  see-through side holes, slicer non-manifold errors, and a
+  slot cards did not fit: springs are solid arms unioned into
+  wall pockets with a guaranteed 1.2 mm outer skin, slot width
+  carries real tolerance with grip from spring protrusion,
+  and the mesh renders as a single manifold volume.
+- Spring grip and lip click are render-verified only: print
+  one in PETG and check with real cards first. Wired into
+  `models.json` (thirteenth catalog card), the checker's
+  `EXPECTED`, preview render, and README. Export runs now end
+  with eighteen PASS lines.
+
 ## 2.8.0 — 2026-12-07
 
 Three new models, from shared design docs.

@@ -177,6 +177,19 @@
           "file": "card_wallet.stl"
         }
       ]
+    },
+    {
+      "name": "Push wallet, 10 cards",
+      "summary": "Upright-printing rigid wallet for ten cards: finger slot pushes the stack up, retention lips click over the mouth, hidden leaf springs grip the card edges.",
+      "warning": "Spring grip and lip click are render-verified only and have not been test-printed yet. Print one in PETG and check with real cards, full and partial stack, first.",
+      "source": "openscad_scripts/push_wallet/push_wallet.scad",
+      "image": "docs/assets/model-push-wallet.png",
+      "image_alt": "Rendered push wallet showing teardrop finger slot and open card mouth",
+      "outputs": [
+        {
+          "file": "push_wallet.stl"
+        }
+      ]
     }
   ]
 }
