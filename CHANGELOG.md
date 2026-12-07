@@ -1,5 +1,17 @@
 # Changelog
 
+## 2.12.1 — 2026-12-07
+
+README refresh and screenshots directory. No model changes.
+
+- README: CI/Pages/license badges, model list regrouped by
+  category with counts, catalog and viewer screenshots
+  embedded under the site link.
+- New `screenshots/` directory with real captures of the
+  generated site (catalog, 3D viewer, About; dark theme,
+  headless Chromium) and a README explaining the split from
+  `docs/assets/` model renders and how to re-capture.
+
 ## 2.12.0 — 2026-12-07
 
 Front-end polish, About page, 3D viewer, STL downloads.

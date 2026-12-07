@@ -1,24 +1,31 @@
 # openscad-toolkit
 
+[![CI](https://github.com/enonymous1/openscad-toolkit/actions/workflows/ci.yml/badge.svg)](https://github.com/enonymous1/openscad-toolkit/actions/workflows/ci.yml)
+[![Pages](https://github.com/enonymous1/openscad-toolkit/actions/workflows/pages.yml/badge.svg)](https://github.com/enonymous1/openscad-toolkit/actions/workflows/pages.yml)
+[![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](LICENSE)
+
 ## Description
 
 Parametric OpenSCAD models, calibration prints, and render-and-verify
 tooling for the Bambu Lab P1S. Everything is designed in millimeters.
+Fifteen models in four groups:
 
-What you get: three calibration models (a 20 mm cube, a temperature
-tower, and a tolerance test), a sliding-lid storage box for the ASUS
-ZenDrive U9M, a sorting tray for sleeved trading cards, a stackable
-storage box for small vinyl figures, a CD/DVD spindle box, a mason
-jar lid dispenser, a stackable mini CD plate, a business card
-phone stand, a snapping money box, credit card wallets, an
-envelope bill case, an infinity cube fidget, a
-Bambu P1S quick
-reference, a
-starter print profile
-(as a mapping reference, not an importable file), and export scripts
+- **Calibration** — a 20 mm cube, a temperature tower, and a
+  tolerance test.
+- **Storage** — a sliding-lid box for the ASUS ZenDrive U9M, a
+  sorting tray for sleeved trading cards, a stackable figure
+  storage box, a CD/DVD spindle box (mini preset included), a
+  mason jar lid dispenser, and a stackable mini CD plate.
+- **Everyday carry** — a business card phone stand, a snapping
+  money box, two credit card wallets (3-card grip and 10-card
+  push), and an envelope bill case.
+- **Fidget** — a print-in-place infinity cube.
+
+Plus a Bambu P1S quick reference, a starter print profile (as a
+mapping reference, not an importable file), and export scripts
 that render every model to STL and verify the result. This is a
-collection of models plus tooling — not a library of reusable OpenSCAD
-modules, despite the "toolkit" name.
+collection of models plus tooling — not a library of reusable
+OpenSCAD modules, despite the "toolkit" name.
 
 ![ZenDrive U9M box with the lid seated in its groove](docs/assets/hero-assembled.png)
 
@@ -29,6 +36,10 @@ sizes, a 3D view, and an STL download, generated from
 `models.json` so it cannot drift from the models. Models that
 have not been test-printed say so on their card; print the test
 piece first. An About page covers the background and workflow.
+
+![Catalog site, dark theme: hero render, filter, and category chips](screenshots/catalog.png)
+
+![In-page 3D viewer showing the infinity cube, with its not-test-printed note and STL download](screenshots/viewer.png)
 
 ## Prerequisites
 
@@ -320,7 +331,8 @@ source, not a service. "Shipping" here means:
 ```text
 openscad-toolkit/
 ├── models.json             # Render manifest (single source of truth)
-├── docs/assets/            # Visual assets (renders, not photographs)
+├── docs/assets/            # Model preview renders (not photographs)
+├── screenshots/            # Captures of the catalog site itself
 ├── openscad_scripts/       # OpenSCAD source files
 │   ├── lib/                # Shared modules/functions (labels, fit, printer, shapes)
 │   ├── examples/           # Calibration and test models
@@ -401,7 +413,10 @@ shallow V groove. 2.11.0 (2026-12-07) added the infinity
 cube fidget: print-in-place barrel hinges with captive pins.
 2.12.0 (2026-12-07) polished the front-end: category chips,
 sticky filter, About page, in-page 3D viewer and STL downloads
-with not-test-printed warnings carried along. See
+with not-test-printed warnings carried along. 2.12.1
+(2026-12-07) refreshed this README (badges, grouped model
+list) and added `screenshots/` with real captures of the
+catalog, viewer, and About page. See
 `CHANGELOG.md`
 for what changed in each version.
 
