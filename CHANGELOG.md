@@ -1,5 +1,29 @@
 # Changelog
 
+## 2.7.0 — 2026-12-07
+
+New model: stackable mini CD plate.
+
+- `openscad_scripts/mini_cd_plate/mini_cd_plate.scad`: flat
+  178 × 178 × 8 mm plate holding four 80 mm mini CDs in a 2 × 2
+  grid on flex hubs; corner posts with alignment nibs stack
+  plates at a 6 mm pitch.
+- Fixes over the generated draft (whose earlier versions
+  produced slicer floating-region warnings from recess cuts
+  deleting hub bases and center=true flex cuts slicing hub
+  bottoms): hub lip band positioned just above the disc top
+  face so discs are retained without rattle (the draft left
+  over 1 mm of vertical play), flex cuts start above the hub
+  base, hubs added after recess cuts and embedded in the
+  recess floor, corner posts inset from the edges with solid
+  wall around the stacking holes, finger scoops inside the
+  plate outline, rounded plate corners.
+- Hub snap feel is render-verified only: print one plate and
+  snap real discs on and off first. Wired into `models.json`
+  (ninth catalog card), the checker's `EXPECTED`, preview
+  render, and README. Export runs now end with thirteen PASS
+  lines.
+
 ## 2.6.0 — 2026-12-07
 
 Mini CD preset for the spindle box, instead of a duplicate model.

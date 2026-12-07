@@ -120,6 +120,19 @@
           "file": "jar_lid_dispenser.stl"
         }
       ]
+    },
+    {
+      "name": "Stackable mini CD plate",
+      "summary": "Flat plate holding four 80 mm mini CDs in a 2 x 2 grid, each snapped onto a flex hub. Corner posts with alignment nibs stack plates at a 6 mm pitch, clearing the discs below.",
+      "warning": "Hub snap feel is render-verified only and has not been test-printed yet. Print one plate and snap real mini CDs on and off before printing a stack.",
+      "source": "openscad_scripts/mini_cd_plate/mini_cd_plate.scad",
+      "image": "docs/assets/model-mini-cd-plate.png",
+      "image_alt": "Rendered stackable mini CD plate with four recesses, flex hubs, finger scoops, and corner stacking posts",
+      "outputs": [
+        {
+          "file": "mini_cd_plate.stl"
+        }
+      ]
     }
   ]
 }

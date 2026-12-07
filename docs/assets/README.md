@@ -144,6 +144,19 @@ xvfb-run -a openscad --export-format png --imgsize=960,720 \
   openscad_scripts/jar_lid_dispenser/jar_lid_dispenser.scad
 ```
 
+### model-mini-cd-plate.png (960 × 720)
+
+Catalog card render for the stackable mini CD plate (recesses,
+flex hubs, finger scoops, corner posts), same preview mode and
+60°/35° camera; distance 420.
+
+```sh
+xvfb-run -a openscad --export-format png --imgsize=960,720 \
+  --camera=0,0,4,60,0,35,420 \
+  -o docs/assets/model-mini-cd-plate.png \
+  openscad_scripts/mini_cd_plate/mini_cd_plate.scad
+```
+
 ## Planned, not yet captured
 
 - `tolerance-closeup.png`: one tolerance station engaged (needs a

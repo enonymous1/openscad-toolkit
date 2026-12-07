@@ -42,6 +42,7 @@ EXPECTED = {
     "cd_box-lid.stl": ((-67.3, -67.3, 0.0), (67.3, 67.3, 37.6)),
     # Footprint is the base flange, wider than the tower.
     "jar_lid_dispenser.stl": ((-43.65, -43.65, 0.0), (43.65, 43.65, 100.0)),
+    "mini_cd_plate.stl": ((-89.0, -89.0, 0.0), (89.0, 89.0, 8.0)),
 }
 
 
