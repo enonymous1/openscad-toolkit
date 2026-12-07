@@ -40,6 +40,8 @@ EXPECTED = {
     "cd_box-box.stl": ((-63.9, -63.9, 0.0), (63.9, 63.9, 39.6)),
     # Lid diameter includes the outside grip ribs.
     "cd_box-lid.stl": ((-67.3, -67.3, 0.0), (67.3, 67.3, 37.6)),
+    # Footprint is the base flange, wider than the tower.
+    "jar_lid_dispenser.stl": ((-43.65, -43.65, 0.0), (43.65, 43.65, 100.0)),
 }
 
 

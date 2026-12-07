@@ -1,5 +1,29 @@
 # Changelog
 
+## 2.5.0 — 2026-12-07
+
+New model: mason jar lid dispenser.
+
+- `openscad_scripts/jar_lid_dispenser/jar_lid_dispenser.scad`:
+  gravity-fed tower for flat canning lids, regular mouth
+  (71 mm) at the defaults, wide mouth by parameter,
+  Ø87.3 × 100 mm including the base flange.
+- Redesigned from a generated draft that rendered as five
+  separate volumes: its dispensing slot cut the full
+  cross-section, severing tower from base, and its detent
+  spheres sat at diagonal coordinates floating outside the
+  wall. Here the slot cuts only the front segment (back annulus
+  keeps tower and base connected), detent ribs stand on the
+  floor at the slot's front corners tied into the slot roof,
+  and a back finger slot pushes the bottom lid forward,
+  replacing a floor hole that could only lift the stack.
+- Slot height asserted under two lid thicknesses so two cannot
+  vend at once. Vend action is render-verified only: print a
+  short tower and try real lids first, since flat lids nest.
+  Wired into `models.json` (eighth catalog card), the checker's
+  `EXPECTED`, preview render, and README. Export runs now end
+  with twelve PASS lines.
+
 ## 2.4.0 — 2026-12-07
 
 New model: CD/DVD spindle box with deep slip-on lid.

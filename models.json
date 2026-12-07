@@ -107,6 +107,19 @@
           "define": "part_to_render=\"Lid\""
         }
       ]
+    },
+    {
+      "name": "Mason jar lid dispenser",
+      "summary": "Gravity-fed tower for flat canning lids (regular mouth at the defaults, wide mouth by parameter): the bottom lid vends out the front slot with a push from the back finger slot, past detent ribs that hold the stack otherwise.",
+      "warning": "Vend action is render-verified only and has not been test-printed yet. Print a short tower and try a handful of real lids first; flat lids nest, so tune slot clearance and detent protrusion to yours.",
+      "source": "openscad_scripts/jar_lid_dispenser/jar_lid_dispenser.scad",
+      "image": "docs/assets/model-jar-lid-dispenser.png",
+      "image_alt": "Rendered mason jar lid dispenser tower showing front dispensing slot, detent rib, and visibility slot",
+      "outputs": [
+        {
+          "file": "jar_lid_dispenser.stl"
+        }
+      ]
     }
   ]
 }

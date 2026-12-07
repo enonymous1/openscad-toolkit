@@ -130,6 +130,20 @@ xvfb-run -a openscad --export-format png --imgsize=960,720 \
   openscad_scripts/cd_box/cd_box.scad
 ```
 
+### model-jar-lid-dispenser.png (960 × 720)
+
+Catalog card render for the mason jar lid dispenser, front view
+(dispensing slot, detent rib, and visibility slot visible), same
+preview mode; camera azimuth 215° so the front (+Y) faces the
+viewer, distance 330.
+
+```sh
+xvfb-run -a openscad --export-format png --imgsize=960,720 \
+  --camera=0,0,50,60,0,215,330 \
+  -o docs/assets/model-jar-lid-dispenser.png \
+  openscad_scripts/jar_lid_dispenser/jar_lid_dispenser.scad
+```
+
 ## Planned, not yet captured
 
 - `tolerance-closeup.png`: one tolerance station engaged (needs a
