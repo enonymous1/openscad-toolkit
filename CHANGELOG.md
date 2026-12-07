@@ -1,5 +1,32 @@
 # Changelog
 
+## 2.4.0 — 2026-12-07
+
+New model: CD/DVD spindle box with deep slip-on lid.
+
+- `openscad_scripts/cd_box/cd_box.scad`: storage canister for
+  standard 120 mm discs, capacity 25 at the defaults, box
+  Ø127.8 × 39.6 mm, lid Ø134.6 × 37.6 mm (diameter includes the
+  grip ribs). `part_to_render` selects Box, Lid, or Assembled
+  (preview only); unknown values fail loudly. One file replaces
+  the generated draft's two parameter-duplicating files, and its
+  threaded first version (whose thread module rendered nothing
+  visible) was discarded.
+- Fixes over the draft: the deep lid skirt covers the finger
+  slots completely when closed (the draft left a ~12.5 mm open
+  band around the discs); slots have rounded bottoms starting
+  4 mm above the floor so nearly the whole stack is grippable
+  (the draft's 10 mm offset stranded the bottom ~8 discs); the
+  bottom disc rests on a raised hub pad instead of flat on the
+  floor; lid retention is compliant ribs inside the skirt with
+  honest radial clearance, replacing full-circumference friction
+  at a mislabeled tolerance (0.4 mm diametral = 0.2 mm radial).
+  Ribs avoid the finger slots so they always land on solid wall.
+- Lid fit is render-verified only: print a short base ring and
+  the lid as the test print first. Wired into `models.json`
+  (seventh catalog card), the checker's `EXPECTED`, preview
+  render, and README. Export runs now end with eleven PASS lines.
+
 ## 2.3.0 — 2026-12-07
 
 New model: stackable figure storage box with snap lid.

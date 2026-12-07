@@ -8,7 +8,8 @@ tooling for the Bambu Lab P1S. Everything is designed in millimeters.
 What you get: three calibration models (a 20 mm cube, a temperature
 tower, and a tolerance test), a sliding-lid storage box for the ASUS
 ZenDrive U9M, a sorting tray for sleeved trading cards, a stackable
-storage box for small vinyl figures, a Bambu P1S quick reference, a
+storage box for small vinyl figures, a CD/DVD spindle box, a Bambu
+P1S quick reference, a
 starter print profile
 (as a mapping reference, not an importable file), and export scripts
 that render every model to STL and verify the result. This is a
@@ -68,11 +69,11 @@ On Linux / macOS:
 ./scripts/export_stl.sh
 ```
 
-A successful run ends with nine `PASS` lines, one per STL. Generated
+A successful run ends with eleven `PASS` lines, one per STL. Generated
 STLs land in `openscad_scripts/stls/` and are not committed.
 
 <!-- Visual V6: docs/assets/export-demo.gif — a real terminal run of
-     ./scripts/export_stl.sh ending in the nine PASS lines. Place it
+     ./scripts/export_stl.sh ending in the eleven PASS lines. Place it
      here, next to the verification command, so a new user can compare
      their output against the expected output. -->
 
@@ -93,6 +94,7 @@ is stated in each row.
 | ASUS ZenDrive U9M storage box with sliding lid | `openscad_scripts/zendrive_u9m_box/zendrive_u9m_box.scad` | Box 150.5 × 175.0 × 21.4 mm; lid 150.5 × 171.6 × 4 mm (including the grip) |
 | Sleeved trading-card sorting tray, 3 × 2 grid (MTG-sized) | `openscad_scripts/card_tray/card_tray.scad` | 233 × 209 × 6.5 mm at the defaults; grid, borders, lip, and slot size are Customizer parameters |
 | Stackable figure storage box with snap lid, 3 × 2 grid | `openscad_scripts/figure_box/figure_box.scad` | Box 203 × 138.8 × 80 mm (depth includes snap tabs); lid 207.6 × 141 × 24.4 mm; grid, cell size, and fit are Customizer parameters |
+| CD/DVD spindle box, 25 discs | `openscad_scripts/cd_box/cd_box.scad` | Box Ø127.8 × 39.6 mm; lid Ø134.6 × 37.6 mm (diameter includes grip ribs); capacity, disc size, and fit are Customizer parameters |
 
 Also included: a Bambu P1S quick reference and OpenSCAD best
 practices (`printer_information/bambu_p1s.md`), and a starter print
@@ -223,6 +225,14 @@ that no `.stl`, `.pdf`, `.gcode`, or `.3mf` file is tracked.
   before committing to a full box.** Box upright, lid skirt-and-ribs
   down, no supports; PETG survives more lid cycles than PLA.
 
+- The CD/DVD spindle box holds 25 standard 120 mm discs at the
+  defaults; capacity is a Customizer parameter. The deep lid
+  skirt covers the finger slots completely when closed and is
+  retained by compliant ribs inside the skirt. The rib fit is
+  render-verified only so far. **Print a short base ring and the
+  lid first and check the engagement.** Base upright, lid
+  plate-down (it flips over to seat), no supports.
+
 - Bambu Lab's manuals are not included in this repo. The P1S
   reference here summarizes the manufacturer's published
   specifications; consult the official documentation for the full
@@ -265,7 +275,8 @@ openscad-toolkit/
 │   ├── examples/           # Calibration and test models
 │   ├── zendrive_u9m_box/   # ZenDrive U9M storage box
 │   ├── card_tray/          # Sleeved trading-card sorting tray
-│   └── figure_box/         # Stackable figure storage box
+│   ├── figure_box/         # Stackable figure storage box
+│   └── cd_box/             # CD/DVD spindle box
 ├── printer_information/    # Bambu Lab P1S reference
 ├── profiles/               # Starter print profile (mapping reference)
 ├── scripts/                # STL export, STL checks, catalog site builder
@@ -314,7 +325,9 @@ holes, build-plate assert) and `lib/shapes.scad`. 2.3.0
 (2026-12-07) added the stackable figure storage box: snap lid as
 the stacking bridge, ribbed lid plate, locating rail, redesigned
 from a broken generated draft whose circular detent bead rendered
-outside the box. See
+outside the box. 2.4.0 (2026-12-07) added the CD/DVD spindle box:
+deep lid covering the finger slots, hub pad, compliant-rib lid
+retention. See
 `CHANGELOG.md`
 for what changed in each version.
 

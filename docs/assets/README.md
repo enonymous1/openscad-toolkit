@@ -116,6 +116,20 @@ xvfb-run -a openscad --export-format png --imgsize=960,720 \
   openscad_scripts/figure_box/figure_box.scad
 ```
 
+### model-cd-box.png (960 × 720)
+
+Catalog card render for the CD/DVD spindle box, Box part (spindle,
+hub pad, and finger slots visible; the assembled canister is a
+plain cylinder with the slots covered), same preview mode and
+60°/35° camera; distance 380.
+
+```sh
+xvfb-run -a openscad --export-format png --imgsize=960,720 \
+  --camera=0,0,20,60,0,35,380 -D 'part_to_render="Box"' \
+  -o docs/assets/model-cd-box.png \
+  openscad_scripts/cd_box/cd_box.scad
+```
+
 ## Planned, not yet captured
 
 - `tolerance-closeup.png`: one tolerance station engaged (needs a

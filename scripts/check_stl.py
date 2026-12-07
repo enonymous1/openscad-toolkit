@@ -37,6 +37,9 @@ EXPECTED = {
     # sides (136.4 mm body + 1.2 mm tab each side).
     "figure_box-box.stl": ((-101.5, -69.4, 0.0), (101.5, 69.4, 80.0)),
     "figure_box-lid.stl": ((-103.8, -70.5, 0.0), (103.8, 70.5, 24.4)),
+    "cd_box-box.stl": ((-63.9, -63.9, 0.0), (63.9, 63.9, 39.6)),
+    # Lid diameter includes the outside grip ribs.
+    "cd_box-lid.stl": ((-67.3, -67.3, 0.0), (67.3, 67.3, 37.6)),
 }
 
 
