@@ -87,6 +87,21 @@ xvfb-run -a openscad --export-format png --imgsize=960,720 \
   openscad_scripts/examples/tolerance_test.scad
 ```
 
+### model-card-tray.png (960 × 720)
+
+Catalog card render for the sleeved trading-card tray, same preview
+mode and 60°/35° camera; distance 520 to frame the 233 × 209 mm
+tray. The push-out holes read as the pale cell floors — that is the
+background showing through the holes, with the 2 mm lip visible as
+the green ledge around each one.
+
+```sh
+xvfb-run -a openscad --export-format png --imgsize=960,720 \
+  --camera=0,0,3,60,0,35,520 \
+  -o docs/assets/model-card-tray.png \
+  openscad_scripts/card_tray/card_tray.scad
+```
+
 ## Planned, not yet captured
 
 - `tolerance-closeup.png`: one tolerance station engaged (needs a

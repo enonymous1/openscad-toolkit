@@ -1,5 +1,33 @@
 # Changelog
 
+## 2.2.0 — 2026-12-07
+
+New model: sleeved trading-card sorting tray.
+
+- `openscad_scripts/card_tray/card_tray.scad`: shallow grid tray
+  for single-sleeved standard cards (MTG-sized, about 66 × 91 mm
+  in a sleeve). Each cell is a 69 × 94 × 5 mm slot (roughly
+  8–12 cards) whose floor is a 2 mm lip around a wide push-out
+  hole, so a finger underneath pushes the whole stack out.
+  Separate `outer_border` (8 mm) and `inner_border` (5 mm)
+  parameters control the chunkiness; grid, lip, slot size, and
+  corner radius are all Customizer parameters with ranges.
+  Defaults (3 × 2) render at 233 × 209 × 6.5 mm, closed mesh,
+  fitting the P1S plate. Asserts fail loudly on a grid that
+  exceeds the build plate (via `lib/printer.scad`), a lip that
+  leaves no push-out hole, or non-positive borders. Scope is
+  documented in the file header: single sleeves only (toploaders
+  do not fit), sorting not storage, fit render-verified only —
+  print a 1 × 1 grid (85 × 110 mm) as the test print first.
+- New `openscad_scripts/lib/shapes.scad` with `rounded_box()`
+  (flat top/bottom, rounded vertical corners), imported with
+  `use`; `lib/README.md` updated.
+- Wired into the pipeline the standard way: `models.json` entry
+  (the Pages catalog gains its fifth card automatically),
+  `card_tray.stl` in the checker's `EXPECTED`, preview render
+  `docs/assets/model-card-tray.png`, README table row and printing
+  notes. Export runs now end with seven PASS lines.
+
 ## 2.1.0 — 2026-12-07
 
 No geometry changes. New front-end: a GitHub Pages model catalog.

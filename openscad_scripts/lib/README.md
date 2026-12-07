@@ -10,7 +10,8 @@ lives in exactly one place. A model that uses only its own geometry
 | --- | --- | --- |
 | `labels.scad` | `label_overlap()`, `emboss_label()`, `engrave_label()` | Temperature tower, tolerance test, ZenDrive lid |
 | `fit.scad` | `hole_dia()`, `hole_radius()` | Tolerance test |
-| `printer.scad` | `build_volume()`, `nozzle_dia()` (Bambu Lab P1S) | ZenDrive box |
+| `printer.scad` | `build_volume()`, `nozzle_dia()` (Bambu Lab P1S) | ZenDrive box, card tray |
+| `shapes.scad` | `rounded_box()` | Card tray |
 
 ## Import rule: `use`, never `include`
 
@@ -39,6 +40,10 @@ constants are functions (`build_volume()`) rather than variables:
   Outer dimensions and triangle counts are unchanged.
 - `hole_radius(pin_dia, clearance)`: diametral play —
   hole = pin + clearance, larger clearance is looser.
+- `rounded_box(dim, r)`: footprint corner at the origin, sitting on
+  z = 0, vertical corners rounded to `r`, top and bottom faces
+  flat. The caller checks `r` fits the footprint; the module does
+  not clamp it, because a clamped radius would hide a design error.
 
 ## Deliberately not in here
 

@@ -58,6 +58,19 @@
           "define": "part_to_render=\"Lid\""
         }
       ]
+    },
+    {
+      "name": "Sleeved trading-card tray",
+      "summary": "3 × 2 sorting tray for single-sleeved standard cards (MTG-sized, about 66 × 91 mm in a sleeve). Each cell holds roughly 8–12 cards on a 2 mm lip, with a wide push-out hole underneath so a finger pushes the whole stack out. Chunky 8 mm outer border, 5 mm inner walls; grid, borders, lip, and slot size are all Customizer parameters.",
+      "warning": "Fit is render-verified only and has not been test-printed yet. Print a 1 × 1 grid first (85 × 110 mm) and check your sleeves drop in and push out before committing to the full tray.",
+      "source": "openscad_scripts/card_tray/card_tray.scad",
+      "image": "docs/assets/model-card-tray.png",
+      "image_alt": "Rendered 3 by 2 sleeved trading-card sorting tray with push-out holes",
+      "outputs": [
+        {
+          "file": "card_tray.stl"
+        }
+      ]
     }
   ]
 }
