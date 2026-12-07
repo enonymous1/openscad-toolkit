@@ -24,10 +24,11 @@ modules, despite the "toolkit" name.
 
 Browse the models in the generated catalog site:
 [enonymous1.github.io/openscad-toolkit](https://enonymous1.github.io/openscad-toolkit/)
-— one card per model with its preview render and checker-verified
-sizes, generated from `models.json` so it cannot drift from the
-models. It offers no STL downloads yet (see Deployment); render
-them yourself with the export scripts below.
+— one card per model with its preview render, checker-verified
+sizes, a 3D view, and an STL download, generated from
+`models.json` so it cannot drift from the models. Models that
+have not been test-printed say so on their card; print the test
+piece first. An About page covers the background and workflow.
 
 ## Prerequisites
 
@@ -309,10 +310,10 @@ source, not a service. "Shipping" here means:
    assets, then tag the real release on the same commit. Tags, not
    the README, are the version of record. See `docs/workflows.md`
    for all of the automation.
-3. Never commit generated STLs, and do not attach rendered STLs to a
-   release until the lid fit has been test-printed — shipping STLs
-   of render-only geometry would bless a fit that is still
-   unverified.
+3. Never commit generated STLs. The Pages workflow renders them at
+   deploy time for the catalog's 3D viewer and downloads; models
+   that have not been test-printed carry that warning on their
+   card and in the viewer. Release assets remain source-only.
 
 ## Project layout
 
@@ -398,7 +399,9 @@ retention lips, hidden leaf springs. 2.10.0 (2026-12-07)
 added the envelope bill case: snap cap with compliant ribs,
 shallow V groove. 2.11.0 (2026-12-07) added the infinity
 cube fidget: print-in-place barrel hinges with captive pins.
-See
+2.12.0 (2026-12-07) polished the front-end: category chips,
+sticky filter, About page, in-page 3D viewer and STL downloads
+with not-test-printed warnings carried along. See
 `CHANGELOG.md`
 for what changed in each version.
 

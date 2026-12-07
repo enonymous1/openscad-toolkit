@@ -1,5 +1,32 @@
 # Changelog
 
+## 2.12.0 — 2026-12-07
+
+Front-end polish, About page, 3D viewer, STL downloads.
+
+- Catalog: category chips (Calibration / Storage / Everyday
+  carry / Fidget, from a new `category` field in `models.json`)
+  alongside the text filter, sticky filter toolbar, card hover
+  lift, press `/` to focus the filter, back-to-top button.
+  All motion respects `prefers-reduced-motion`; theming stays
+  system-aware light/dark.
+- New generated About page: what OpenSCAD is, the
+  render-and-verify workflow, what "render-verified" means,
+  and how models get in, with counts generated from the
+  manifest so they cannot drift.
+- In-page 3D viewer for every output: self-contained WebGL
+  STL viewer (drag to rotate, scroll to zoom, no CDN), plus
+  STL downloads. This lifts the earlier no-STL-publishing
+  gate by the maintainer's decision; models that have not
+  been test-printed carry that warning on the card and in
+  the viewer, naming the test piece to print first.
+- Pages workflow now installs OpenSCAD and renders the STLs
+  (checker-verified) before building the site. A local site
+  build without rendered STLs simply omits the buttons.
+- Tests: 21 (categories/chips, About page, downloads matching
+  rendered STLs). Verified in headless Chromium, both themes,
+  including opening the viewer and the category filter.
+
 ## 2.11.0 — 2026-12-07
 
 New model: infinity cube fidget.

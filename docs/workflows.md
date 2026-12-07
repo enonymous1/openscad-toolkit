@@ -51,9 +51,10 @@ setup that no longer exists.
      GitHub Release with generated notes. Tags containing `-` are
      marked prereleases. If no files match, the step fails instead
      of publishing an empty release.
-- **No STL assets, on purpose:** rendered STLs are not attached
-  until the ZenDrive lid fit has been test-printed. Shipping them
-  earlier would bless geometry that is only render-verified.
+- **No STL assets:** releases stay source-only; rendered STLs are
+  published through the Pages catalog instead, where untested
+  models carry their not-test-printed warning next to the
+  download.
 - **Permissions:** read-only until the final job, which alone gets
   `contents: write` to create the release.
 - **Versioning:** the tag and the newest CHANGELOG heading move
@@ -67,10 +68,13 @@ setup that no longer exists.
   requests never deploy; the site build is exercised on every
   push/PR by CI and `tests/test_build_site.py`.
 - **Jobs, in order:**
-  1. `build` — configures Pages, runs the unit tests, generates
-     the catalog with `scripts/build_site.py` (from `models.json`
-     plus the checker's `EXPECTED` dimensions, so the site cannot
-     drift from the models), and uploads it as the Pages artifact.
+  1. `build` — configures Pages, runs the unit tests, installs
+     OpenSCAD, renders every STL with `scripts/export_stl.sh`
+     (checker-verified, for the catalog's 3D viewer and downloads),
+     generates the catalog and About page with
+     `scripts/build_site.py` (from `models.json` plus the checker's
+     `EXPECTED` dimensions, so the site cannot drift from the
+     models), and uploads it as the Pages artifact.
   2. `deploy` — publishes the artifact to GitHub Pages. It alone
      gets `pages: write` and `id-token: write`.
 - **Split on purpose:** build and deploy are separate jobs because
@@ -85,8 +89,10 @@ setup that no longer exists.
 - **One-time setup:** repo Settings → Pages → Build and deployment
   → Source: **GitHub Actions**. Until that is set, the deploy job
   fails while the build job still runs as a check.
-- **No STL downloads:** the site links to `.scad` sources and the
-  render instructions only, until the ZenDrive lid is test-printed.
+- **STL downloads and 3D viewer:** every output gets a download
+  and an in-page WebGL view (self-contained, no CDN). Models that
+  have not been test-printed carry that warning on the card and
+  in the viewer.
 
 ## Dependabot
 

@@ -4,7 +4,8 @@ The site is generated from models.json plus check_stl.EXPECTED, so
 these tests are the drift guard for the front-end: every model in
 the manifest must appear with its checker-verified dimensions, its
 image must be copied, the unverified-lid warning must be present,
-and no STL download may sneak in before the lid is test-printed.
+and STL downloads/viewer buttons appear exactly for the STLs
+rendered at build time, with untested warnings carried along.
 No OpenSCAD needed.
 
 Run from the repo root: python3 -m unittest discover tests -v
@@ -75,12 +76,37 @@ class BuildSiteTest(unittest.TestCase):
         self.assertIn("Not test-printed yet", self.page)
         self.assertIn("Print the lid first", self.page)
 
-    def test_no_stl_downloads(self):
-        # STL filenames appear in the tables, but nothing may link
-        # to one: STLs are not published until the lid test print.
-        self.assertNotIn('href="assets/', self.page)
-        self.assertNotIn('.stl"', self.page)
-        self.assertEqual(list(self.out_dir.rglob("*.stl")), [])
+    def test_stl_downloads_match_rendered_stls(self):
+        # Downloads and viewer buttons exist exactly for STLs that
+        # were rendered at build time and copied into the site.
+        copied = {path.name for path in self.out_dir.rglob("*.stl")}
+        for model in self.models:
+            for output in model["outputs"]:
+                if output["file"] in copied:
+                    self.assertIn(f'href="stls/{output["file"]}"', self.page)
+                    self.assertIn(
+                        f'data-stl="stls/{output["file"]}"', self.page
+                    )
+                else:
+                    self.assertNotIn(f'stls/{output["file"]}', self.page)
+        self.assertIn('id="viewer"', self.page)
+        self.assertIn("Not test-printed yet", self.page)
+
+    def test_categories_and_chips(self):
+        for model in self.models:
+            self.assertIn(f'data-category="{model["category"]}"', self.page)
+        for category in {model["category"] for model in self.models}:
+            self.assertIn(f'class="chip" data-category="{category}"', self.page)
+        self.assertIn('class="chip" data-category="All"', self.page)
+
+    def test_about_page(self):
+        about = self.out_dir / "about.html"
+        self.assertTrue(about.is_file())
+        text = about.read_text(encoding="utf-8")
+        self.assertIn("What OpenSCAD is", text)
+        self.assertIn("Render and verify", text)
+        self.assertIn('href="index.html"', text)
+        self.assertIn('href="about.html"', self.page)
 
     def test_system_aware_theming(self):
         self.assertIn('<meta name="color-scheme" content="light dark">', self.page)
