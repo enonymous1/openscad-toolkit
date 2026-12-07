@@ -1,5 +1,27 @@
 # Changelog
 
+## 2.8.0 — 2026-12-07
+
+Three new models, from shared design docs.
+
+- `openscad_scripts/phone_stand_card/phone_stand_card.scad`:
+  85 × 54 × 1.6 mm print-in-place flat pack; the leg snaps out
+  of the frame on breakaway tabs and slots into the frame edge
+  as an easel stand with a cradle notch.
+- `openscad_scripts/money_box/money_box.scad`: bill-sized cash
+  box (161.2 × 71.2 × 17.6 mm) with snap-on lid; snap ridges
+  segmented three per long side instead of one continuous
+  ridge, so the lid flexes locally to snap and release.
+- `openscad_scripts/card_wallet/card_wallet.scad`: three-card
+  rigid wallet (90.2 × 58.6 × 6.7 mm); grip ribs clamp card
+  edges by wall flex with tapered entry, rounded front window
+  and thumb cutout (the refinement the source doc ended on).
+- All three are render-verified only: test-print one of each
+  before relying on slot fit, snap force, or card grip. Wired
+  into `models.json` (tenth, eleventh, and twelfth catalog
+  cards), the checker's `EXPECTED`, preview renders, and
+  README. Export runs now end with seventeen PASS lines.
+
 ## 2.7.0 — 2026-12-07
 
 New model: stackable mini CD plate.

@@ -43,6 +43,10 @@ EXPECTED = {
     # Footprint is the base flange, wider than the tower.
     "jar_lid_dispenser.stl": ((-43.65, -43.65, 0.0), (43.65, 43.65, 100.0)),
     "mini_cd_plate.stl": ((-89.0, -89.0, 0.0), (89.0, 89.0, 8.0)),
+    "phone_stand_card.stl": ((0.0, 0.0, 0.0), (85.0, 54.0, 1.6)),
+    "money_box.stl": ((0.0, 0.0, 0.0), (161.2, 71.2, 17.6)),
+    "money_box_lid.stl": ((0.0, 0.0, 0.0), (161.2, 71.2, 7.0)),
+    "card_wallet.stl": ((0.0, 0.0, 0.0), (90.2, 58.6, 6.7)),
 }
 
 

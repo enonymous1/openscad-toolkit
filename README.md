@@ -9,7 +9,9 @@ What you get: three calibration models (a 20 mm cube, a temperature
 tower, and a tolerance test), a sliding-lid storage box for the ASUS
 ZenDrive U9M, a sorting tray for sleeved trading cards, a stackable
 storage box for small vinyl figures, a CD/DVD spindle box, a mason
-jar lid dispenser, a stackable mini CD plate, a Bambu P1S quick
+jar lid dispenser, a stackable mini CD plate, a business card
+phone stand, a snapping money box, a credit card wallet, a
+Bambu P1S quick
 reference, a
 starter print profile
 (as a mapping reference, not an importable file), and export scripts
@@ -70,11 +72,11 @@ On Linux / macOS:
 ./scripts/export_stl.sh
 ```
 
-A successful run ends with thirteen `PASS` lines, one per STL. Generated
+A successful run ends with seventeen `PASS` lines, one per STL. Generated
 STLs land in `openscad_scripts/stls/` and are not committed.
 
 <!-- Visual V6: docs/assets/export-demo.gif — a real terminal run of
-     ./scripts/export_stl.sh ending in the thirteen PASS lines. Place it
+     ./scripts/export_stl.sh ending in the seventeen PASS lines. Place it
      here, next to the verification command, so a new user can compare
      their output against the expected output. -->
 
@@ -98,6 +100,9 @@ is stated in each row.
 | CD/DVD spindle box, 25 discs (mini preset available) | `openscad_scripts/cd_box/cd_box.scad` | Box Ø127.8 × 39.6 mm; lid Ø134.6 × 37.6 mm (diameter includes grip ribs); `disc_size` selector for standard/mini/custom, capacity and fit are Customizer parameters |
 | Mason jar lid dispenser, regular mouth | `openscad_scripts/jar_lid_dispenser/jar_lid_dispenser.scad` | Ø87.3 × 100 mm at the defaults (footprint is the base flange); lid size, tower height, and detent are Customizer parameters |
 | Stackable mini CD plate, 2 × 2 | `openscad_scripts/mini_cd_plate/mini_cd_plate.scad` | 178 × 178 × 8 mm at the defaults; disc size, grid, and stack pitch are Customizer parameters |
+| Business card phone stand | `openscad_scripts/phone_stand_card/phone_stand_card.scad` | 85 × 54 × 1.6 mm at the defaults; leg size and viewing angle are Customizer parameters |
+| Snapping money box | `openscad_scripts/money_box/money_box.scad` | 161.2 × 71.2 × 17.6 mm box at the defaults; bill size, height, and snap are Customizer parameters |
+| Credit card wallet, 3 cards | `openscad_scripts/card_wallet/card_wallet.scad` | 90.2 × 58.6 × 6.7 mm at the defaults; card count and grip are Customizer parameters |
 
 Also included: a Bambu P1S quick reference and OpenSCAD best
 practices (`printer_information/bambu_p1s.md`), and a starter print
@@ -253,6 +258,12 @@ that no `.stl`, `.pdf`, `.gcode`, or `.3mf` file is tracked.
   snap real mini CDs on and off before printing a stack.** Flat
   on the bed, no supports; PETG hubs survive more disc swaps.
 
+- The business card phone stand, snapping money box, and
+  credit card wallet are render-verified only so far. **Print
+  one of each and check slot fit, snap force, and card grip
+  with the real phone, bills, and cards first.** All print
+  flat with no supports; PETG where flex matters.
+
 - Bambu Lab's manuals are not included in this repo. The P1S
   reference here summarizes the manufacturer's published
   specifications; consult the official documentation for the full
@@ -298,7 +309,10 @@ openscad-toolkit/
 │   ├── figure_box/         # Stackable figure storage box
 │   ├── cd_box/             # CD/DVD spindle box
 │   ├── jar_lid_dispenser/  # Mason jar lid dispenser
-│   └── mini_cd_plate/      # Stackable mini CD plate
+│   ├── mini_cd_plate/      # Stackable mini CD plate
+│   ├── phone_stand_card/   # Business card phone stand
+│   ├── money_box/          # Snapping money box
+│   └── card_wallet/        # Credit card wallet
 ├── printer_information/    # Bambu Lab P1S reference
 ├── profiles/               # Starter print profile (mapping reference)
 ├── scripts/                # STL export, STL checks, catalog site builder
@@ -355,7 +369,9 @@ from a draft whose slot severed the tower from its base. 2.6.0
 (2026-12-07) added the mini disc preset to the CD box instead of
 a duplicate mini model. 2.7.0 (2026-12-07) added the stackable
 mini CD plate: flex hubs with engaging lip band, inset corner
-posts, finger scoops. See
+posts, finger scoops. 2.8.0 (2026-12-07) added the business
+card phone stand, snapping money box, and credit card wallet.
+See
 `CHANGELOG.md`
 for what changed in each version.
 

@@ -133,6 +133,50 @@
           "file": "mini_cd_plate.stl"
         }
       ]
+    },
+    {
+      "name": "Business card phone stand",
+      "summary": "Wallet-sized 85 x 54 mm card that prints in place: snap the inner leg out of the frame, slot it into the frame edge, and the two pieces form an easel stand with a cradle notch.",
+      "warning": "Slot fit and stand stability are render-verified only and have not been test-printed yet. Print one card and try it with a real phone first.",
+      "source": "openscad_scripts/phone_stand_card/phone_stand_card.scad",
+      "image": "docs/assets/model-phone-stand-card.png",
+      "image_alt": "Rendered business card phone stand flat pack with leg outline, breakaway tabs, and edge slot",
+      "outputs": [
+        {
+          "file": "phone_stand_card.stl"
+        }
+      ]
+    },
+    {
+      "name": "Snapping money box",
+      "summary": "Slim cash box sized to a US dollar bill with a snap-on lid. Segmented diamond snap ridges inside the long walls engage grooves in the lid plug.",
+      "warning": "Snap force is render-verified only and has not been test-printed yet. Print box and lid once in PETG and check the snap first.",
+      "source": "openscad_scripts/money_box/money_box.scad",
+      "image": "docs/assets/model-money-box.png",
+      "image_alt": "Rendered snapping money box with lid exploded above the box",
+      "outputs": [
+        {
+          "file": "money_box.stl",
+          "define": "part_to_render=\"Box\""
+        },
+        {
+          "file": "money_box_lid.stl",
+          "define": "part_to_render=\"Lid\""
+        }
+      ]
+    },
+    {
+      "name": "Credit card wallet",
+      "summary": "Minimalist rigid wallet for three cards. Grip ribs inside the side walls clamp the card edges by wall flex; front window and thumb cutout push cards back out.",
+      "warning": "Grip force is render-verified only and has not been test-printed yet. Print one in PETG and check with real cards first.",
+      "source": "openscad_scripts/card_wallet/card_wallet.scad",
+      "image": "docs/assets/model-card-wallet.png",
+      "image_alt": "Rendered credit card wallet with front window and thumb cutout",
+      "outputs": [
+        {
+          "file": "card_wallet.stl"
+        }
+      ]
     }
   ]
 }

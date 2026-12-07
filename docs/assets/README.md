@@ -157,6 +157,42 @@ xvfb-run -a openscad --export-format png --imgsize=960,720 \
   openscad_scripts/mini_cd_plate/mini_cd_plate.scad
 ```
 
+### model-phone-stand-card.png (960 × 720)
+
+Catalog card render for the business card phone stand;
+55°/35° camera, distance 190.
+
+```sh
+xvfb-run -a openscad --export-format png --imgsize=960,720 \
+  --camera=42,27,1,55,0,35,190 \
+  -o docs/assets/model-phone-stand-card.png \
+  openscad_scripts/phone_stand_card/phone_stand_card.scad
+```
+
+### model-money-box.png (960 × 720)
+
+Catalog card render for the snapping money box (Assembled,
+lid exploded above the box); 60°/35° camera, distance 340.
+
+```sh
+xvfb-run -a openscad --export-format png --imgsize=960,720 \
+  --camera=80,35,20,60,0,35,340 \
+  -o docs/assets/model-money-box.png \
+  openscad_scripts/money_box/money_box.scad
+```
+
+### model-card-wallet.png (960 × 720)
+
+Catalog card render for the credit card wallet;
+55°/35° camera, distance 210.
+
+```sh
+xvfb-run -a openscad --export-format png --imgsize=960,720 \
+  --camera=45,29,3,55,0,35,210 \
+  -o docs/assets/model-card-wallet.png \
+  openscad_scripts/card_wallet/card_wallet.scad
+```
+
 ## Planned, not yet captured
 
 - `tolerance-closeup.png`: one tolerance station engaged (needs a
