@@ -1,5 +1,24 @@
 # Changelog
 
+## 2.10.0 — 2026-12-07
+
+New model: envelope bill case.
+
+- `openscad_scripts/envelope_case/envelope_case.scad`:
+  top-loading rigid envelope pocket for about 50 US bills
+  (162 × 72 × 19 mm body) with a snap cap; capacity is
+  parameterized in bills.
+- Redesigned from a generated draft: cap retention is
+  segmented compliant ribs inside the cap walls instead of
+  two barely-protruding sphere nubs, and the envelope V
+  groove is a 0.6 mm emboss instead of a cut most of the way
+  through the front wall.
+- Cap retention is render-verified only: print body and cap
+  once and check the grip first. Wired into `models.json`
+  (fourteenth catalog card), the checker's `EXPECTED`,
+  preview render, and README. Export runs now end with
+  twenty PASS lines.
+
 ## 2.9.0 — 2026-12-07
 
 New model: push wallet, 10 cards.

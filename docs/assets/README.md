@@ -205,6 +205,18 @@ xvfb-run -a openscad --export-format png --imgsize=960,720 \
   openscad_scripts/push_wallet/push_wallet.scad
 ```
 
+### model-envelope-case.png (960 × 720)
+
+Catalog card render for the envelope bill case (Assembled,
+cap above the body); 55°/35° camera, distance 330.
+
+```sh
+xvfb-run -a openscad --export-format png --imgsize=960,720 \
+  --camera=81,45,10,55,0,35,330 \
+  -o docs/assets/model-envelope-case.png \
+  openscad_scripts/envelope_case/envelope_case.scad
+```
+
 ## Planned, not yet captured
 
 - `tolerance-closeup.png`: one tolerance station engaged (needs a

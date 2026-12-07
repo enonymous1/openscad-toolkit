@@ -190,6 +190,24 @@
           "file": "push_wallet.stl"
         }
       ]
+    },
+    {
+      "name": "Envelope bill case",
+      "summary": "Top-loading rigid envelope pocket for about 50 US bills with a snap cap retained by compliant ribs and a shallow V groove echoing an envelope flap.",
+      "warning": "Cap retention is render-verified only and has not been test-printed yet. Print body and cap once and check the cap grip first.",
+      "source": "openscad_scripts/envelope_case/envelope_case.scad",
+      "image": "docs/assets/model-envelope-case.png",
+      "image_alt": "Rendered envelope bill case body with V groove and snap cap behind it",
+      "outputs": [
+        {
+          "file": "envelope_case-body.stl",
+          "define": "part_to_render=\"Body\""
+        },
+        {
+          "file": "envelope_case-cap.stl",
+          "define": "part_to_render=\"Cap\""
+        }
+      ]
     }
   ]
 }

@@ -10,7 +10,8 @@ tower, and a tolerance test), a sliding-lid storage box for the ASUS
 ZenDrive U9M, a sorting tray for sleeved trading cards, a stackable
 storage box for small vinyl figures, a CD/DVD spindle box, a mason
 jar lid dispenser, a stackable mini CD plate, a business card
-phone stand, a snapping money box, credit card wallets, a
+phone stand, a snapping money box, credit card wallets, an
+envelope bill case, a
 Bambu P1S quick
 reference, a
 starter print profile
@@ -72,11 +73,11 @@ On Linux / macOS:
 ./scripts/export_stl.sh
 ```
 
-A successful run ends with eighteen `PASS` lines, one per STL. Generated
+A successful run ends with twenty `PASS` lines, one per STL. Generated
 STLs land in `openscad_scripts/stls/` and are not committed.
 
 <!-- Visual V6: docs/assets/export-demo.gif — a real terminal run of
-     ./scripts/export_stl.sh ending in the eighteen PASS lines. Place it
+     ./scripts/export_stl.sh ending in the twenty PASS lines. Place it
      here, next to the verification command, so a new user can compare
      their output against the expected output. -->
 
@@ -104,6 +105,7 @@ is stated in each row.
 | Snapping money box | `openscad_scripts/money_box/money_box.scad` | 161.2 × 71.2 × 17.6 mm box at the defaults; bill size, height, and snap are Customizer parameters |
 | Credit card wallet, 3 cards | `openscad_scripts/card_wallet/card_wallet.scad` | 90.2 × 58.6 × 6.7 mm at the defaults; card count and grip are Customizer parameters |
 | Push wallet, 10 cards | `openscad_scripts/push_wallet/push_wallet.scad` | 92.8 × 13 × 58 mm at the defaults; card count, spring, and lip are Customizer parameters |
+| Envelope bill case, 50 bills | `openscad_scripts/envelope_case/envelope_case.scad` | 162 × 72 × 19 mm body at the defaults; bill count and cap depth are Customizer parameters |
 
 Also included: a Bambu P1S quick reference and OpenSCAD best
 practices (`printer_information/bambu_p1s.md`), and a starter print
@@ -270,6 +272,11 @@ that no `.stl`, `.pdf`, `.gcode`, or `.3mf` file is tracked.
   only so far. **Print one in PETG and check with real cards,
   full and partial stack, before carrying it.**
 
+- The envelope bill case holds about 50 bills at the default
+  depth; cap retention is render-verified only so far.
+  **Print body and cap once and check the cap grip before
+  trusting it with cash.**
+
 - Bambu Lab's manuals are not included in this repo. The P1S
   reference here summarizes the manufacturer's published
   specifications; consult the official documentation for the full
@@ -319,7 +326,8 @@ openscad-toolkit/
 │   ├── phone_stand_card/   # Business card phone stand
 │   ├── money_box/          # Snapping money box
 │   ├── card_wallet/        # Credit card wallet
-│   └── push_wallet/        # Push wallet, 10 cards
+│   ├── push_wallet/        # Push wallet, 10 cards
+│   └── envelope_case/      # Envelope bill case
 ├── printer_information/    # Bambu Lab P1S reference
 ├── profiles/               # Starter print profile (mapping reference)
 ├── scripts/                # STL export, STL checks, catalog site builder
@@ -379,7 +387,9 @@ mini CD plate: flex hubs with engaging lip band, inset corner
 posts, finger scoops. 2.8.0 (2026-12-07) added the business
 card phone stand, snapping money box, and credit card wallet.
 2.9.0 (2026-12-07) added the 10-card push wallet: finger slot,
-retention lips, hidden leaf springs. See
+retention lips, hidden leaf springs. 2.10.0 (2026-12-07)
+added the envelope bill case: snap cap with compliant ribs,
+shallow V groove. See
 `CHANGELOG.md`
 for what changed in each version.
 
