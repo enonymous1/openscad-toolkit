@@ -1,6 +1,7 @@
 # Generated STL output (rendered locally or in CI; never committed)
 openscad_scripts/stls/
 *.stl
+*.pdf
 *.gcode
 *.3mf
 

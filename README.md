@@ -203,9 +203,16 @@ source, not a service. "Shipping" here means:
 1. Push to `main`. CI (`.github/workflows/ci.yml`) renders every
    model on Ubuntu, checks bounding boxes and closed meshes, validates
    the profile JSON, and fails if any generated artifact is tracked.
-2. Tag the release (`git tag v2.0.2`, for example) and add a
-   CHANGELOG entry describing what changed. Tags, not the README,
-   are the version of record.
+2. Add a CHANGELOG entry, then tag the release and push the tag
+   (`git tag v2.1.0`, then `git push origin v2.1.0`). The release
+   workflow (`.github/workflows/release.yml`) checks the tag against
+   the newest CHANGELOG heading, re-runs the tests and the render
+   pipeline, and publishes a GitHub Release with a source zip and
+   `SHA256SUMS.txt`. Prove a changed release workflow with an `-rc`
+   tag first (`v2.1.0-rc.1`, published as a prerelease), check the
+   assets, then tag the real release on the same commit. Tags, not
+   the README, are the version of record. See `docs/workflows.md`
+   for all of the automation.
 3. Never commit generated STLs, and do not attach rendered STLs to a
    release until the lid fit has been test-printed — shipping STLs
    of render-only geometry would bless a fit that is still
@@ -224,7 +231,7 @@ openscad-toolkit/
 ├── printer_information/    # Bambu Lab P1S reference
 ├── profiles/               # Starter print profile (mapping reference)
 ├── scripts/                # STL export (PowerShell + shell) and STL checks
-└── .github/workflows/      # CI: renders and checks every model
+└── .github/workflows/      # CI and release (see docs/workflows.md)
 ```
 
 ## History
@@ -254,7 +261,12 @@ diagram (Mermaid) was already in this README since 2.0.2. 2.0.6
 (2026-11-01) moved the repeated OpenSCAD patterns into
 `openscad_scripts/lib/` (label embossing/engraving, fit arithmetic,
 P1S constants), imported with `use` so nothing leaks into the
-Customizer, with rendered geometry verified identical to 2.0.5. See
+Customizer, with rendered geometry verified identical to 2.0.5.
+2.0.7 (2026-12-07) was a maintenance package with no model changes:
+checkout v7, CI permissions and concurrency, a CI check that the lid
+engraving font is really installed, grouped-monthly Dependabot, a
+tag-triggered release workflow (source zip and checksums, no STLs),
+and `docs/workflows.md` with an Actions-used table. See
 `CHANGELOG.md`
 for what changed in each version.
 

@@ -1,0 +1,108 @@
+name: Release
+
+# Cutting a release is pushing a tag, AFTER pushing main:
+#   git push origin main
+#   git tag v2.1.0-rc.1   (pre-release, proves this workflow)
+#   git push origin v2.1.0-rc.1
+#   git tag v2.1.0        (same commit, once the rc assets check out)
+#   git push origin v2.1.0
+# The tag must be pushed after main, because the workflow has to be
+# in the tagged commit to run at all. The tag must match the newest
+# CHANGELOG.md heading (a '-' suffix is allowed for pre-releases,
+# e.g. v2.1.0-rc.1 against the 2.1.0 heading); the verify job
+# enforces this.
+#
+# Tag pushes do not trigger CI (it runs on pushes to main and pull
+# requests), so this workflow re-runs the unit tests and the full
+# render-and-verify pipeline itself before publishing anything.
+#
+# The release asset is a source zip plus SHA256SUMS.txt. Rendered
+# STLs are deliberately NOT attached: the ZenDrive lid fit is still
+# render-verified only, and shipping STLs would bless a fit that has
+# not been test-printed (see README, Deployment).
+
+on:
+  push:
+    tags:
+      - 'v*.*.*'
+
+permissions:
+  contents: read
+
+jobs:
+  verify:
+    name: Verify
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+
+      - name: Check tag matches newest CHANGELOG heading
+        env:
+          TAG: ${{ github.ref_name }}
+        run: |
+          python3 - <<'PY'
+          import os
+          import re
+          import sys
+
+          tag = os.environ["TAG"].removeprefix("v").split("-")[0]
+          text = open("CHANGELOG.md", encoding="utf-8").read()
+          match = re.search(r"^## ([0-9]+\.[0-9]+\.[0-9]+)", text, re.M)
+          if match is None:
+              print("CHANGELOG.md has no version heading", file=sys.stderr)
+              sys.exit(1)
+          if match.group(1) != tag:
+              print(
+                  f"Tag {os.environ['TAG']} does not match newest "
+                  f"CHANGELOG heading {match.group(1)}",
+                  file=sys.stderr,
+              )
+              sys.exit(1)
+          print(f"Tag {os.environ['TAG']} matches CHANGELOG {tag}")
+          PY
+
+      - name: Run unit tests
+        run: python3 -m unittest discover tests -v
+
+      - name: Install OpenSCAD and the lid engraving font
+        run: sudo apt-get update -qq && sudo apt-get install -y -qq openscad fonts-liberation
+
+      - name: Render all models
+        run: ./scripts/export_stl.sh
+
+      - name: Verify STL bounding boxes and closed meshes
+        run: python3 scripts/check_stl.py openscad_scripts/stls
+
+  release:
+    name: Create release
+    needs: verify
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@v7
+
+      - name: Package source zip and checksum
+        env:
+          TAG: ${{ github.ref_name }}
+        run: |
+          version="${TAG#v}"
+          git archive --format=zip \
+            --prefix="openscad-toolkit-${version}/" \
+            -o "openscad-toolkit-${version}.zip" HEAD
+          sha256sum "openscad-toolkit-${version}.zip" > SHA256SUMS.txt
+          ls -l "openscad-toolkit-${version}.zip" SHA256SUMS.txt
+          cat SHA256SUMS.txt
+
+      - name: Create GitHub Release
+        uses: softprops/action-gh-release@v3
+        with:
+          files: |
+            openscad-toolkit-*.zip
+            SHA256SUMS.txt
+          generate_release_notes: true
+          # Tags with a suffix (v2.1.0-rc.1) are pre-releases.
+          prerelease: ${{ contains(github.ref_name, '-') }}
+          # An empty release is a failed release: if the file globs
+          # match nothing, fail instead of publishing without assets.
+          fail_on_unmatched_files: true

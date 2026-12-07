@@ -6,19 +6,36 @@ on:
   pull_request:
     branches: [main]
 
+permissions:
+  contents: read
+
+concurrency:
+  group: ${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+
 jobs:
   render:
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v7
       - name: Validate models.json
         run: python3 -m json.tool models.json > /dev/null
       - name: Run unit tests (checker + manifest drift guard)
         run: python3 -m unittest discover tests -v
-      - name: Install OpenSCAD
-        run: sudo apt-get update -qq && sudo apt-get install -y -qq openscad
-      - name: Check OpenSCAD version
-        run: openscad --version
+      - name: Install OpenSCAD and the lid engraving font
+        # fonts-liberation provides Liberation Sans Bold, which the
+        # ZenDrive lid engraving asks for by name. Without it OpenSCAD
+        # silently substitutes a fallback font and the engraving width
+        # changes without failing any bounding-box check, so CI
+        # installs the real font and asserts it is visible below.
+        run: sudo apt-get update -qq && sudo apt-get install -y -qq openscad fonts-liberation
+      - name: Check OpenSCAD version and engraving font
+        run: |
+          openscad --version
+          fc-list | grep -i "Liberation Sans" > /dev/null || {
+            echo "Liberation Sans not found; lid engraving would use a fallback font" >&2
+            exit 1
+          }
       - name: Render all models
         run: ./scripts/export_stl.sh
       - name: Verify STL bounding boxes and closed meshes

@@ -1,5 +1,36 @@
 # Changelog
 
+## 2.0.7 — 2026-12-07
+
+No model, geometry, or script changes. Repository maintenance
+package, bringing this repo up to the same automation shape as the
+other portfolio repos:
+
+- CI (`.github/workflows/ci.yml`): `actions/checkout` v4 → v7,
+  read-only `contents: read` permissions, and per-ref concurrency
+  with cancel-in-progress. CI now also installs `fonts-liberation`
+  and fails if Liberation Sans is not visible, so the ZenDrive lid
+  engraving can no longer silently render in a fallback font
+  (review finding F10, font half; the OpenSCAD version itself is
+  still whatever the runner's Ubuntu ships, printed in the log).
+- New `.github/dependabot.yml`: grouped, monthly GitHub Actions
+  updates — the only ecosystem that applies, since the project has
+  zero dependencies.
+- New `.github/workflows/release.yml`: pushing a `v*.*.*` tag
+  verifies the tag against the newest CHANGELOG heading, re-runs
+  the unit tests and the full render-and-verify pipeline, then
+  publishes a GitHub Release with a source zip and
+  `SHA256SUMS.txt`. Tags with a `-` suffix are prereleases, so an
+  `-rc` tag proves the workflow before the real release. Rendered
+  STLs are still deliberately not attached until the lid fit is
+  test-printed. This repo previously had no tags or releases at
+  all, despite the README calling tags the version of record.
+- New `docs/workflows.md`: what automation runs, when, and why,
+  including an Actions-used table (action, pinned version, vendor
+  and link, typical usage, local role).
+- `.gitignore` now covers `*.pdf`, matching the generated-artifact
+  check CI already enforced.
+
 ## 2.0.6 — 2026-11-01
 
 Staff-review step 6 (shared OpenSCAD library). New

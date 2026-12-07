@@ -1,0 +1,17 @@
+version: 2
+updates:
+  # Grouped on purpose: one combined PR for action bumps is easier
+  # to review than one PR per action, and coupled actions (such as
+  # the Pages upload/deploy pair) must move together. Monthly is
+  # enough for this repo; security updates are not on this schedule.
+  # The project itself has zero dependencies (Python standard
+  # library only, no package manifest), so github-actions is the
+  # only ecosystem that applies.
+  - package-ecosystem: github-actions
+    directory: /
+    schedule:
+      interval: monthly
+    groups:
+      actions:
+        patterns:
+          - "*"
