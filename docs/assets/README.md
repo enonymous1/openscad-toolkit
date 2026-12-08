@@ -255,6 +255,19 @@ xvfb-run -a openscad --export-format png --imgsize=960,720 \
   openscad_scripts/honeycomb_panel/honeycomb_panel.scad
 ```
 
+### model-cup-dispenser.png (960 × 720)
+
+Catalog card render for the cup dispenser, Assembled view;
+60°/35° camera, distance 980 (assembled height ~349 mm).
+
+```sh
+xvfb-run -a openscad --export-format png --imgsize=960,720 \
+  -D 'part_to_render="Assembled"' \
+  --camera=0,0,175,60,0,35,980 \
+  -o docs/assets/model-cup-dispenser.png \
+  openscad_scripts/cup_dispenser/cup_dispenser.scad
+```
+
 ## Planned, not yet captured
 
 - `tolerance-closeup.png`: one tolerance station engaged (needs a

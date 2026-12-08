@@ -56,6 +56,9 @@ EXPECTED = {
     "soak_tube-lid.stl": ((-30.3, -30.3, 0.0), (30.3, 30.3, 18.0)),
     "honeycomb_panel-panel.stl": ((0.0, 0.0, 0.0), (200.0, 200.0, 10.0)),
     "honeycomb_panel-hook.stl": ((-15.5, -15.5, 0.0), (15.5, 15.5, 53.0)),
+    # Footprint is the resting flange; height includes the funnel.
+    "cup_dispenser-tube.stl": ((-49.4, -49.4, 0.0), (49.4, 49.4, 230.0)),
+    "cup_dispenser-stand.stl": ((-60.0, -60.0, 0.0), (60.0, 60.0, 127.0)),
 }
 
 

@@ -1,5 +1,21 @@
 # Changelog
 
+## 2.15.0 — 2026-12-08
+
+Paper cup dispenser, eighteenth catalog card.
+
+- `openscad_scripts/cup_dispenser/cup_dispenser.scad`:
+  freestanding top-loading dispenser. Tube (Ø98.8 × 230 mm
+  over the resting flange) with loading funnel and a
+  chamfered detent ring the paper lip flexes past on a
+  downward pull; stand (Ø120 × 127 mm) with base ring,
+  three columns, and a collar, leaving one cup height plus
+  grab room underneath. Defaults suit 9 oz cups (76 mm lip);
+  lip diameter, cup height, tube height, and detent opening
+  are parameters with loud asserts.
+- Render-verified only: print the tube short and vend real
+  cups; tune detent_opening if cups fall through or tear.
+
 ## 2.14.0 — 2026-12-08
 
 Honeycomb wall panel, seventeenth catalog card.

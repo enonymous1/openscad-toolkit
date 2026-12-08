@@ -274,6 +274,25 @@
           "define": "part_to_render=\"Hook\""
         }
       ]
+    },
+    {
+      "name": "Paper cup dispenser",
+      "category": "Storage",
+      "summary": "Freestanding top-loading cup dispenser: tube with detent ring on a three-column stand, bottom cup vends with a downward pull. Defaults suit 9 oz cups; lip diameter is the key parameter.",
+      "warning": "Vend action is render-verified only and has not been test-printed yet. Print the tube short and vend real cups before committing to full height.",
+      "source": "openscad_scripts/cup_dispenser/cup_dispenser.scad",
+      "image": "docs/assets/model-cup-dispenser.png",
+      "image_alt": "Rendered freestanding cup dispenser tube on its stand",
+      "outputs": [
+        {
+          "file": "cup_dispenser-tube.stl",
+          "define": "part_to_render=\"Tube\""
+        },
+        {
+          "file": "cup_dispenser-stand.stl",
+          "define": "part_to_render=\"Stand\""
+        }
+      ]
     }
   ]
 }
