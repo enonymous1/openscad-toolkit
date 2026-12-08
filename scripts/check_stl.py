@@ -51,6 +51,9 @@ EXPECTED = {
     "envelope_case-body.stl": ((0.0, 0.0, 0.0), (162.0, 72.0, 19.0)),
     "envelope_case-cap.stl": ((0.0, 0.0, 0.0), (166.6, 20.0, 23.6)),
     "infinity_cube.stl": ((0.0, -2.8, -2.8), (40.6, 43.4, 43.4)),
+    # Footprint is the flared base, wider than the tube.
+    "soak_tube-tube.stl": ((-38.5, -38.5, 0.0), (38.5, 38.5, 230.0)),
+    "soak_tube-lid.stl": ((-30.3, -30.3, 0.0), (30.3, 30.3, 18.0)),
 }
 
 

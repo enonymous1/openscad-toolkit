@@ -1,5 +1,25 @@
 # Changelog
 
+## 2.13.0 — 2026-12-08
+
+Parts soak tube, sixteenth catalog card, first Workshop model.
+
+- `openscad_scripts/soak_tube/soak_tube.scad`: tall watertight
+  tube with snap lid for soaking a long part in solvent.
+  Defaults suit a part about 42 mm across and 215 mm long
+  (tube Ø77 × 230 mm over the flared base, lid Ø60.6 × 18 mm);
+  part diameter/length are parameters with clearance added
+  explicitly, not baked in. Fill-line groove marks the level
+  that just covers the part; lid skirt grips with compliant
+  ribs; build-plate and build-height asserts.
+- Generalized from a suppressor-soaking draft: added the lid
+  (fumes/evaporation/spills), fill line, chamfered rim, and
+  honest parameters. PETG and wall-loop guidance for
+  watertightness and solvent resistance is in the model
+  header and printing notes.
+- Render-verified only: print a short tube and water-test
+  overnight before trusting it with solvent.
+
 ## 2.12.1 — 2026-12-07
 
 README refresh and screenshots directory. No model changes.

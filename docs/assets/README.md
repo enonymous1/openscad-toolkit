@@ -229,6 +229,19 @@ xvfb-run -a openscad --export-format png --imgsize=960,720 \
   openscad_scripts/infinity_cube/infinity_cube.scad
 ```
 
+### model-soak-tube.png (960 × 720)
+
+Catalog card render for the parts soak tube, Assembled view;
+60°/35° camera, distance 720 (the tube is 230 mm tall).
+
+```sh
+xvfb-run -a openscad --export-format png --imgsize=960,720 \
+  -D 'part_to_render="Assembled"' \
+  --camera=0,0,110,60,0,35,720 \
+  -o docs/assets/model-soak-tube.png \
+  openscad_scripts/soak_tube/soak_tube.scad
+```
+
 ## Planned, not yet captured
 
 - `tolerance-closeup.png`: one tolerance station engaged (needs a

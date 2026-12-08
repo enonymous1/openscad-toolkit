@@ -236,6 +236,25 @@
           "file": "infinity_cube.stl"
         }
       ]
+    },
+    {
+      "name": "Parts soak tube",
+      "category": "Workshop",
+      "summary": "Tall watertight tube with snap lid and fill-line groove for soaking a long part in solvent. Defaults suit a part about 42 mm across and 215 mm long; diameter, length, and clearance are parameters.",
+      "warning": "Watertightness is render-verified only and has not been test-printed yet. Print a short tube in PETG and water-test it overnight before trusting it with solvent.",
+      "source": "openscad_scripts/soak_tube/soak_tube.scad",
+      "image": "docs/assets/model-soak-tube.png",
+      "image_alt": "Rendered tall soak tube with flared base and snap lid",
+      "outputs": [
+        {
+          "file": "soak_tube-tube.stl",
+          "define": "part_to_render=\"Tube\""
+        },
+        {
+          "file": "soak_tube-lid.stl",
+          "define": "part_to_render=\"Lid\""
+        }
+      ]
     }
   ]
 }

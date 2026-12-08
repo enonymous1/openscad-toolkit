@@ -8,7 +8,7 @@
 
 Parametric OpenSCAD models, calibration prints, and render-and-verify
 tooling for the Bambu Lab P1S. Everything is designed in millimeters.
-Fifteen models in four groups:
+Sixteen models in five groups:
 
 - **Calibration** — a 20 mm cube, a temperature tower, and a
   tolerance test.
@@ -20,6 +20,7 @@ Fifteen models in four groups:
   money box, two credit card wallets (3-card grip and 10-card
   push), and an envelope bill case.
 - **Fidget** — a print-in-place infinity cube.
+- **Workshop** — a parts soak tube for solvent cleaning.
 
 Plus a Bambu P1S quick reference, a starter print profile (as a
 mapping reference, not an importable file), and export scripts
@@ -85,11 +86,11 @@ On Linux / macOS:
 ./scripts/export_stl.sh
 ```
 
-A successful run ends with twenty-one `PASS` lines, one per STL. Generated
+A successful run ends with twenty-three `PASS` lines, one per STL. Generated
 STLs land in `openscad_scripts/stls/` and are not committed.
 
 <!-- Visual V6: docs/assets/export-demo.gif — a real terminal run of
-     ./scripts/export_stl.sh ending in the twenty-one PASS lines. Place it
+     ./scripts/export_stl.sh ending in the twenty-three PASS lines. Place it
      here, next to the verification command, so a new user can compare
      their output against the expected output. -->
 
@@ -118,6 +119,7 @@ is stated in each row.
 | Credit card wallet, 3 cards | `openscad_scripts/card_wallet/card_wallet.scad` | 90.2 × 58.6 × 6.7 mm at the defaults; card count and grip are Customizer parameters |
 | Push wallet, 10 cards | `openscad_scripts/push_wallet/push_wallet.scad` | 92.8 × 13 × 58 mm at the defaults; card count, spring, and lip are Customizer parameters |
 | Envelope bill case, 50 bills | `openscad_scripts/envelope_case/envelope_case.scad` | 162 × 72 × 19 mm body at the defaults; bill count and cap depth are Customizer parameters |
+| Parts soak tube | `openscad_scripts/soak_tube/soak_tube.scad` | Tube Ø77 × 230 mm at the defaults (footprint is the flared base; inner Ø44); lid Ø60.6 × 18 mm; part diameter/length and clearance are Customizer parameters |
 | Infinity cube fidget | `openscad_scripts/infinity_cube/infinity_cube.scad` | 40.6 mm cubelets block at the defaults (43.4 mm over hinge barrels); cubelet size and hinge clearance are Customizer parameters |
 
 Also included: a Bambu P1S quick reference and OpenSCAD best
@@ -290,6 +292,13 @@ that no `.stl`, `.pdf`, `.gcode`, or `.3mf` file is tracked.
   **Print body and cap once and check the cap grip before
   trusting it with cash.**
 
+- The soak tube must be watertight in solvent: PETG, not PLA,
+  5–6 wall loops, concentric bottom. Watertightness is
+  render-verified only so far. **Print a short tube
+  (`part_length` 40) and water-test it overnight before
+  trusting it with solvent.** Check solvent compatibility
+  with the part's finish, not just the tube.
+
 - The infinity cube prints in place with captive hinge pins;
   hinge freedom is render-verified only so far. **Print one
   cube and work the hinges free gently before printing
@@ -347,6 +356,7 @@ openscad-toolkit/
 │   ├── card_wallet/        # Credit card wallet
 │   ├── push_wallet/        # Push wallet, 10 cards
 │   ├── envelope_case/      # Envelope bill case
+│   ├── soak_tube/          # Parts soak tube
 │   └── infinity_cube/      # Infinity cube fidget
 ├── printer_information/    # Bambu Lab P1S reference
 ├── profiles/               # Starter print profile (mapping reference)
@@ -416,7 +426,8 @@ sticky filter, About page, in-page 3D viewer and STL downloads
 with not-test-printed warnings carried along. 2.12.1
 (2026-12-07) refreshed this README (badges, grouped model
 list) and added `screenshots/` with real captures of the
-catalog, viewer, and About page. See
+catalog, viewer, and About page. 2.13.0 (2026-12-08) added
+the parts soak tube: snap lid, fill-line groove, flared base. See
 `CHANGELOG.md`
 for what changed in each version.
 
