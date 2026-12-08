@@ -8,7 +8,7 @@
 
 Parametric OpenSCAD models, calibration prints, and render-and-verify
 tooling for the Bambu Lab P1S. Everything is designed in millimeters.
-Eighteen models in five groups:
+Nineteen models in five groups:
 
 - **Calibration** — a 20 mm cube, a temperature tower, and a
   tolerance test.
@@ -20,7 +20,8 @@ Eighteen models in five groups:
 - **Everyday carry** — a business card phone stand, a snapping
   money box, two credit card wallets (3-card grip and 10-card
   push), and an envelope bill case.
-- **Fidget** — a print-in-place infinity cube.
+- **Fidget** — a print-in-place infinity cube and a toy
+  track connector.
 - **Workshop** — a parts soak tube for solvent cleaning and
   a parametric honeycomb wall panel with hooks.
 
@@ -88,11 +89,11 @@ On Linux / macOS:
 ./scripts/export_stl.sh
 ```
 
-A successful run ends with twenty-seven `PASS` lines, one per STL. Generated
+A successful run ends with twenty-eight `PASS` lines, one per STL. Generated
 STLs land in `openscad_scripts/stls/` and are not committed.
 
 <!-- Visual V6: docs/assets/export-demo.gif — a real terminal run of
-     ./scripts/export_stl.sh ending in the twenty-seven PASS lines. Place it
+     ./scripts/export_stl.sh ending in the twenty-eight PASS lines. Place it
      here, next to the verification command, so a new user can compare
      their output against the expected output. -->
 
@@ -124,6 +125,7 @@ is stated in each row.
 | Parts soak tube | `openscad_scripts/soak_tube/soak_tube.scad` | Tube Ø77 × 230 mm at the defaults (footprint is the flared base; inner Ø44); lid Ø60.6 × 18 mm; part diameter/length and clearance are Customizer parameters |
 | Honeycomb wall panel | `openscad_scripts/honeycomb_panel/honeycomb_panel.scad` | Panel 200 × 200 × 10 mm at the defaults; hook Ø31 × 53 mm; panel size, cell size, and hook reach are Customizer parameters. Generic system, not HSW-compatible |
 | Paper cup dispenser, freestanding | `openscad_scripts/cup_dispenser/cup_dispenser.scad` | Tube Ø98.8 × 230 mm at the defaults (footprint is the resting flange); stand Ø120 × 127 mm; cup lip diameter and tube height are Customizer parameters |
+| Toy track connector | `openscad_scripts/track_connector/track_connector.scad` | 52 × 30 × 3.1 mm at the defaults (height includes locking ridges); dimensions nominal and unverified, tab width/thickness are Customizer parameters |
 | Infinity cube fidget | `openscad_scripts/infinity_cube/infinity_cube.scad` | 40.6 mm cubelets block at the defaults (43.4 mm over hinge barrels); cubelet size and hinge clearance are Customizer parameters |
 
 Also included: a Bambu P1S quick reference and OpenSCAD best
@@ -314,6 +316,12 @@ that no `.stl`, `.pdf`, `.gcode`, or `.3mf` file is tracked.
   is render-verified only so far. **Print the tube short and
   vend real cups before committing to full height.**
 
+- The track connector's dimensions are nominal and
+  unverified. **Print one in PETG, check the tab fit, and
+  tune tab width/thickness/ridge height before printing a
+  batch.** Print flat so pull-apart stress stays off the
+  layer lines.
+
 - The infinity cube prints in place with captive hinge pins;
   hinge freedom is render-verified only so far. **Print one
   cube and work the hinges free gently before printing
@@ -374,6 +382,7 @@ openscad-toolkit/
 │   ├── soak_tube/          # Parts soak tube
 │   ├── honeycomb_panel/    # Honeycomb wall panel + hook
 │   ├── cup_dispenser/      # Paper cup dispenser + stand
+│   ├── track_connector/    # Toy track connector
 │   └── infinity_cube/      # Infinity cube fidget
 ├── printer_information/    # Bambu Lab P1S reference
 ├── profiles/               # Starter print profile (mapping reference)
@@ -444,7 +453,7 @@ with not-test-printed warnings carried along. 2.12.1
 (2026-12-07) refreshed this README (badges, grouped model
 list) and added `screenshots/` with real captures of the
 catalog, viewer, and About page. 2.13.0 (2026-12-08) added
-the parts soak tube: snap lid, fill-line groove, flared base. 2.14.0 (2026-12-08) added the generic honeycomb wall panel with friction-fit hook. 2.15.0 (2026-12-08) added the freestanding paper cup dispenser. See
+the parts soak tube: snap lid, fill-line groove, flared base. 2.14.0 (2026-12-08) added the generic honeycomb wall panel with friction-fit hook. 2.15.0 (2026-12-08) added the freestanding paper cup dispenser. 2.16.0 (2026-12-08) added the toy track connector with nominal, unverified dimensions. See
 `CHANGELOG.md`
 for what changed in each version.
 

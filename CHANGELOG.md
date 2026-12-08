@@ -1,5 +1,20 @@
 # Changelog
 
+## 2.16.0 — 2026-12-08
+
+Toy track connector, nineteenth catalog card.
+
+- `openscad_scripts/track_connector/track_connector.scad`:
+  flat plate (52 x 30 x 2.2 mm) joining two lengths of 1:64
+  toy car track, half-round locking ridges near each end,
+  center flex groove, rounded tab corners.
+- Dimensions are nominal and UNVERIFIED by the maintainer's
+  decision: no original connector was measured. The warning
+  is on the catalog card, in the model header, and in the
+  printing notes; tab width, thickness, and ridge height
+  are parameters to tune after a first test print. PETG or
+  ABS/ASA, printed flat.
+
 ## 2.15.0 — 2026-12-08
 
 Paper cup dispenser, eighteenth catalog card.

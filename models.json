@@ -293,6 +293,20 @@
           "define": "part_to_render=\"Stand\""
         }
       ]
+    },
+    {
+      "name": "Toy track connector",
+      "category": "Fidget",
+      "summary": "Flat connector plate joining two lengths of 1:64 toy car track, with locking ridges and a center flex groove. Dimensions are nominal and unverified; tab width and thickness are parameters to tune to your track.",
+      "warning": "Dimensions are nominal and unverified -- no original connector was measured. Treat the first print as a measuring tool and tune tab width, thickness, and ridge height to your track.",
+      "source": "openscad_scripts/track_connector/track_connector.scad",
+      "image": "docs/assets/model-track-connector.png",
+      "image_alt": "Rendered flat track connector plate with two locking ridges",
+      "outputs": [
+        {
+          "file": "track_connector.stl"
+        }
+      ]
     }
   ]
 }

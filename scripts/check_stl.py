@@ -59,6 +59,8 @@ EXPECTED = {
     # Footprint is the resting flange; height includes the funnel.
     "cup_dispenser-tube.stl": ((-49.4, -49.4, 0.0), (49.4, 49.4, 230.0)),
     "cup_dispenser-stand.stl": ((-60.0, -60.0, 0.0), (60.0, 60.0, 127.0)),
+    # Height includes the locking ridges.
+    "track_connector.stl": ((0.0, 0.0, 0.0), (52.0, 30.0, 3.1)),
 }
 
 

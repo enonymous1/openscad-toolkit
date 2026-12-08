@@ -268,6 +268,18 @@ xvfb-run -a openscad --export-format png --imgsize=960,720 \
   openscad_scripts/cup_dispenser/cup_dispenser.scad
 ```
 
+### model-track-connector.png (960 × 720)
+
+Catalog card render for the track connector; 55°/35° camera,
+distance 150.
+
+```sh
+xvfb-run -a openscad --export-format png --imgsize=960,720 \
+  --camera=26,15,0,55,0,35,150 \
+  -o docs/assets/model-track-connector.png \
+  openscad_scripts/track_connector/track_connector.scad
+```
+
 ## Planned, not yet captured
 
 - `tolerance-closeup.png`: one tolerance station engaged (needs a
