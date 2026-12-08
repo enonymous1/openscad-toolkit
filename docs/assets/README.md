@@ -242,6 +242,19 @@ xvfb-run -a openscad --export-format png --imgsize=960,720 \
   openscad_scripts/soak_tube/soak_tube.scad
 ```
 
+### model-honeycomb-panel.png (960 × 720)
+
+Catalog card render for the honeycomb panel, Assembled view
+with hook plugged in; 55°/35° camera, distance 420.
+
+```sh
+xvfb-run -a openscad --export-format png --imgsize=960,720 \
+  -D 'part_to_render="Assembled"' \
+  --camera=100,100,0,55,0,35,420 \
+  -o docs/assets/model-honeycomb-panel.png \
+  openscad_scripts/honeycomb_panel/honeycomb_panel.scad
+```
+
 ## Planned, not yet captured
 
 - `tolerance-closeup.png`: one tolerance station engaged (needs a

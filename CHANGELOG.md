@@ -1,5 +1,26 @@
 # Changelog
 
+## 2.14.0 — 2026-12-08
+
+Honeycomb wall panel, seventeenth catalog card.
+
+- `openscad_scripts/honeycomb_panel/honeycomb_panel.scad`:
+  parametric honeycomb storage panel, 200 x 200 x 10 mm at
+  the defaults, any size up to the build plate so edge
+  panels can finish a wall-to-wall run without cutting.
+  Pointy-top hex cells (25 mm flat-to-flat default) tile
+  exactly with uniform walls; partial edge cells clip into
+  the solid border, which carries countersunk mounting
+  holes at corners and edge midpoints.
+- Friction-fit hook: hex plug sized to the cell with
+  clearance, front stop plate, hook arm. Panel and Hook
+  outputs, Assembled preview.
+- Generic system, deliberately not Honeycomb Storage Wall
+  compatible: cell size is a parameter, not a measured copy
+  of that ecosystem, and the docs say so.
+- Render-verified only: print a small panel and one hook
+  and check the plug fit before committing to a wall.
+
 ## 2.13.0 — 2026-12-08
 
 Parts soak tube, sixteenth catalog card, first Workshop model.

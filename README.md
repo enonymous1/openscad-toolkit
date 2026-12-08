@@ -8,7 +8,7 @@
 
 Parametric OpenSCAD models, calibration prints, and render-and-verify
 tooling for the Bambu Lab P1S. Everything is designed in millimeters.
-Sixteen models in five groups:
+Seventeen models in five groups:
 
 - **Calibration** — a 20 mm cube, a temperature tower, and a
   tolerance test.
@@ -20,7 +20,8 @@ Sixteen models in five groups:
   money box, two credit card wallets (3-card grip and 10-card
   push), and an envelope bill case.
 - **Fidget** — a print-in-place infinity cube.
-- **Workshop** — a parts soak tube for solvent cleaning.
+- **Workshop** — a parts soak tube for solvent cleaning and
+  a parametric honeycomb wall panel with hooks.
 
 Plus a Bambu P1S quick reference, a starter print profile (as a
 mapping reference, not an importable file), and export scripts
@@ -86,11 +87,11 @@ On Linux / macOS:
 ./scripts/export_stl.sh
 ```
 
-A successful run ends with twenty-three `PASS` lines, one per STL. Generated
+A successful run ends with twenty-five `PASS` lines, one per STL. Generated
 STLs land in `openscad_scripts/stls/` and are not committed.
 
 <!-- Visual V6: docs/assets/export-demo.gif — a real terminal run of
-     ./scripts/export_stl.sh ending in the twenty-three PASS lines. Place it
+     ./scripts/export_stl.sh ending in the twenty-five PASS lines. Place it
      here, next to the verification command, so a new user can compare
      their output against the expected output. -->
 
@@ -120,6 +121,7 @@ is stated in each row.
 | Push wallet, 10 cards | `openscad_scripts/push_wallet/push_wallet.scad` | 92.8 × 13 × 58 mm at the defaults; card count, spring, and lip are Customizer parameters |
 | Envelope bill case, 50 bills | `openscad_scripts/envelope_case/envelope_case.scad` | 162 × 72 × 19 mm body at the defaults; bill count and cap depth are Customizer parameters |
 | Parts soak tube | `openscad_scripts/soak_tube/soak_tube.scad` | Tube Ø77 × 230 mm at the defaults (footprint is the flared base; inner Ø44); lid Ø60.6 × 18 mm; part diameter/length and clearance are Customizer parameters |
+| Honeycomb wall panel | `openscad_scripts/honeycomb_panel/honeycomb_panel.scad` | Panel 200 × 200 × 10 mm at the defaults; hook Ø31 × 53 mm; panel size, cell size, and hook reach are Customizer parameters. Generic system, not HSW-compatible |
 | Infinity cube fidget | `openscad_scripts/infinity_cube/infinity_cube.scad` | 40.6 mm cubelets block at the defaults (43.4 mm over hinge barrels); cubelet size and hinge clearance are Customizer parameters |
 
 Also included: a Bambu P1S quick reference and OpenSCAD best
@@ -299,6 +301,12 @@ that no `.stl`, `.pdf`, `.gcode`, or `.3mf` file is tracked.
   trusting it with solvent.** Check solvent compatibility
   with the part's finish, not just the tube.
 
+- The honeycomb panel is a generic system, not compatible
+  with Honeycomb Storage Wall inserts. Hook plug fit is
+  render-verified only so far. **Print a small panel and one
+  hook and check the fit before committing to a wall.**
+  Level the first panel; border edges align the rest.
+
 - The infinity cube prints in place with captive hinge pins;
   hinge freedom is render-verified only so far. **Print one
   cube and work the hinges free gently before printing
@@ -357,6 +365,7 @@ openscad-toolkit/
 │   ├── push_wallet/        # Push wallet, 10 cards
 │   ├── envelope_case/      # Envelope bill case
 │   ├── soak_tube/          # Parts soak tube
+│   ├── honeycomb_panel/    # Honeycomb wall panel + hook
 │   └── infinity_cube/      # Infinity cube fidget
 ├── printer_information/    # Bambu Lab P1S reference
 ├── profiles/               # Starter print profile (mapping reference)
@@ -427,7 +436,7 @@ with not-test-printed warnings carried along. 2.12.1
 (2026-12-07) refreshed this README (badges, grouped model
 list) and added `screenshots/` with real captures of the
 catalog, viewer, and About page. 2.13.0 (2026-12-08) added
-the parts soak tube: snap lid, fill-line groove, flared base. See
+the parts soak tube: snap lid, fill-line groove, flared base. 2.14.0 (2026-12-08) added the generic honeycomb wall panel with friction-fit hook. See
 `CHANGELOG.md`
 for what changed in each version.
 

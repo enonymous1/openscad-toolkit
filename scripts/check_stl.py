@@ -54,6 +54,8 @@ EXPECTED = {
     # Footprint is the flared base, wider than the tube.
     "soak_tube-tube.stl": ((-38.5, -38.5, 0.0), (38.5, 38.5, 230.0)),
     "soak_tube-lid.stl": ((-30.3, -30.3, 0.0), (30.3, 30.3, 18.0)),
+    "honeycomb_panel-panel.stl": ((0.0, 0.0, 0.0), (200.0, 200.0, 10.0)),
+    "honeycomb_panel-hook.stl": ((-15.5, -15.5, 0.0), (15.5, 15.5, 53.0)),
 }
 
 

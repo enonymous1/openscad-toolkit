@@ -255,6 +255,25 @@
           "define": "part_to_render=\"Lid\""
         }
       ]
+    },
+    {
+      "name": "Honeycomb wall panel",
+      "category": "Workshop",
+      "summary": "Parametric honeycomb storage panel (200 x 200 mm default, any size to the build plate) with countersunk border mounting holes and a friction-fit hook. Generic system, not HSW-compatible.",
+      "warning": "Hook plug fit is render-verified only and has not been test-printed yet. Print a small panel and one hook and check the fit before committing to a wall.",
+      "source": "openscad_scripts/honeycomb_panel/honeycomb_panel.scad",
+      "image": "docs/assets/model-honeycomb-panel.png",
+      "image_alt": "Rendered honeycomb wall panel with a hook plugged into a center cell",
+      "outputs": [
+        {
+          "file": "honeycomb_panel-panel.stl",
+          "define": "part_to_render=\"Panel\""
+        },
+        {
+          "file": "honeycomb_panel-hook.stl",
+          "define": "part_to_render=\"Hook\""
+        }
+      ]
     }
   ]
 }
