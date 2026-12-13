@@ -48,7 +48,9 @@ in December, plus every clear bug from the 2026-12-13 review.
   `calibration-trio.png` became `calibration-quartet.png` with
   all four calibration models.
 - Tooling/CI: reusable `check.yml` workflow (Python 3.9 + 3.12
-  matrix proving the documented floor, pinned ruff) called by
+  matrix proving the documented floor — the 3.9 leg pinned to
+  `ubuntu-24.04`, since no 3.9 build exists for the Ubuntu 26.04
+  image `ubuntu-latest` now resolves to — pinned ruff) called by
   CI, Pages (now validate -> build -> deploy), and Release.
   `pyproject.toml` holds the ruff config and the 3.9 floor;
   dependencies stay zero.

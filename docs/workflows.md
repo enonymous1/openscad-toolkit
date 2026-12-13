@@ -19,7 +19,10 @@ setup that no longer exists.
 - **Trigger:** `workflow_call` only — CI, Pages, and Release all
   call it, so the validation steps exist in exactly one place.
 - **Python matrix:** 3.9 (the floor the README promises) and 3.12
-  (current), via `actions/setup-python`. The unit tests, JSON
+  (current), via `actions/setup-python`. The 3.9 leg pins
+  `ubuntu-24.04` because `actions/python-versions` ships no 3.9
+  build for Ubuntu 26.04, which `ubuntu-latest` now resolves to;
+  3.12 stays on `ubuntu-latest`. The unit tests, JSON
   validation, site build, and tracked-artifact guard run on both;
   ruff (pinned `ruff==0.17.6`, config in `pyproject.toml`) runs
   once, on 3.12.

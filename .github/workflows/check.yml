@@ -9,6 +9,11 @@ name: Check
 # promising it untested: the full test suite runs on 3.9 (the
 # floor) and 3.12 (current). Lint runs once, on 3.12. Rendering
 # stays in the calling workflows, once per pipeline.
+#
+# The 3.9 leg pins ubuntu-24.04: actions/python-versions ships
+# no 3.9 build for Ubuntu 26.04, which ubuntu-latest now
+# resolves to, so setup-python fails there before any test
+# runs. 3.12 stays on ubuntu-latest.
 
 on:
   workflow_call:
@@ -19,11 +24,15 @@ permissions:
 jobs:
   check:
     name: Check (Python ${{ matrix.python-version }})
-    runs-on: ubuntu-latest
+    runs-on: ${{ matrix.os }}
     strategy:
       fail-fast: false
       matrix:
-        python-version: ["3.9", "3.12"]
+        include:
+          - python-version: "3.9"
+            os: ubuntu-24.04
+          - python-version: "3.12"
+            os: ubuntu-latest
     steps:
       - uses: actions/checkout@v7
       - uses: actions/setup-python@v7
