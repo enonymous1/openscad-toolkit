@@ -280,6 +280,20 @@ xvfb-run -a openscad --export-format png --imgsize=960,720 \
   openscad_scripts/track_connector/track_connector.scad
 ```
 
+### model-first-layer-test.png (960 × 720)
+
+Catalog card render for the first-layer test; 55°/35° camera,
+distance 520 to frame the 184 mm pad spread. The pads are one
+layer tall, so they read as flat yellow squares — that is the
+model, not a render error.
+
+```sh
+xvfb-run -a openscad --export-format png --imgsize=960,720 \
+  --camera=0,0,0,55,0,35,520 \
+  -o docs/assets/model-first-layer-test.png \
+  openscad_scripts/examples/first_layer_test.scad
+```
+
 ## Planned, not yet captured
 
 - `tolerance-closeup.png`: one tolerance station engaged (needs a

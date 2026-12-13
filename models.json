@@ -307,6 +307,19 @@
           "file": "track_connector.stl"
         }
       ]
+    },
+    {
+      "name": "First-layer test",
+      "category": "Calibration",
+      "summary": "Five 24 × 24 mm single-layer pads — center plus four quadrants — for checking first-layer and bed-leveling consistency across the plate, e.g. after a hotend swap. Slice with the initial layer height equal to the pad height (0.2 mm at the defaults), no brim, bed leveling on. Test-printed successfully on a Bambu P1S (0.4 mm hardened steel, textured PEI, PLA Basic).",
+      "source": "openscad_scripts/examples/first_layer_test.scad",
+      "image": "docs/assets/model-first-layer-test.png",
+      "image_alt": "Rendered five square first-layer test pads, center and four quadrants",
+      "outputs": [
+        {
+          "file": "first_layer_test.stl"
+        }
+      ]
     }
   ]
 }

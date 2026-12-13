@@ -1,5 +1,28 @@
 # Changelog
 
+## 2.17.0 — 2026-12-13
+
+First-layer test, twentieth catalog card, fourth Calibration
+model.
+
+- `openscad_scripts/examples/first_layer_test.scad`: five
+  single-layer pads (24 x 24 x 0.2 mm at the defaults, center
+  plus four quadrants with centers at +/-80 mm, bounding box
+  184 x 184 x 0.2 mm) for checking first-layer and
+  bed-leveling consistency across the plate, e.g. after a
+  hotend swap. Plate size, pad size/height, and edge inset
+  are Customizer parameters with asserts keeping the pads on
+  the plate and clear of each other. Slice with the initial
+  layer height equal to the pad height, no brim, bed
+  leveling on; the header and printing notes carry the
+  reading guide (gaps vs. ridges, one corner vs. all five).
+- Test-printed successfully before release — no
+  render-verified-only warning on this one: 2026-12-13 on a
+  Bambu Lab P1S after swapping in a 0.4 mm hardened steel
+  complete hotend, textured PEI plate, PLA Basic, 0.20 mm
+  Standard profile, bed leveling on, all five pads clean.
+  Other plate sizes are parameter-supported but unprinted.
+
 ## 2.16.0 — 2026-12-08
 
 Toy track connector, nineteenth catalog card.

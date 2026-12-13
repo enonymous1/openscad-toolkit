@@ -8,10 +8,10 @@
 
 Parametric OpenSCAD models, calibration prints, and render-and-verify
 tooling for the Bambu Lab P1S. Everything is designed in millimeters.
-Nineteen models in five groups:
+Twenty models in five groups:
 
-- **Calibration** — a 20 mm cube, a temperature tower, and a
-  tolerance test.
+- **Calibration** — a 20 mm cube, a temperature tower, a
+  tolerance test, and a five-pad first-layer test.
 - **Storage** — a sliding-lid box for the ASUS ZenDrive U9M, a
   sorting tray for sleeved trading cards, a stackable figure
   storage box, a CD/DVD spindle box (mini preset included), a
@@ -89,11 +89,11 @@ On Linux / macOS:
 ./scripts/export_stl.sh
 ```
 
-A successful run ends with twenty-eight `PASS` lines, one per STL. Generated
+A successful run ends with twenty-nine `PASS` lines, one per STL. Generated
 STLs land in `openscad_scripts/stls/` and are not committed.
 
 <!-- Visual V6: docs/assets/export-demo.gif — a real terminal run of
-     ./scripts/export_stl.sh ending in the twenty-eight PASS lines. Place it
+     ./scripts/export_stl.sh ending in the twenty-nine PASS lines. Place it
      here, next to the verification command, so a new user can compare
      their output against the expected output. -->
 
@@ -111,6 +111,7 @@ is stated in each row.
 | Calibration cube, 20 × 20 × 20 mm | `openscad_scripts/examples/calibration_cube.scad` | 20 × 20 × 20 mm |
 | Temperature tower, 190–220 °C sections with embossed labels | `openscad_scripts/examples/temperature_tower.scad` | 30 × 30.8 × 70 mm (30.8 mm deep: the front labels protrude 0.8 mm past the 30 mm block) |
 | Tolerance test: hole plate + pin strip, clearances −0.2 to +0.4 mm | `openscad_scripts/examples/tolerance_test.scad` | Plate 120 × 30 × 6.6 mm (labels rise 0.6 mm above the 6 mm plate); strip 120 × 16 × 9 mm overall (3 mm strip + 6 mm pins) |
+| First-layer test: five single-layer pads, center + four quadrants | `openscad_scripts/examples/first_layer_test.scad` | 184 × 184 × 0.2 mm at the defaults (24 mm pads, quadrant centers at ±80 mm); plate size, pad size/height, and edge inset are Customizer parameters. Test-printed on a P1S |
 | ASUS ZenDrive U9M storage box with sliding lid | `openscad_scripts/zendrive_u9m_box/zendrive_u9m_box.scad` | Box 150.5 × 175.0 × 21.4 mm; lid 150.5 × 171.6 × 4 mm (including the grip) |
 | Sleeved trading-card sorting tray, 3 × 2 grid (MTG-sized) | `openscad_scripts/card_tray/card_tray.scad` | 233 × 209 × 6.5 mm at the defaults; grid, borders, lip, and slot size are Customizer parameters |
 | Stackable figure storage box with snap lid, 3 × 2 grid | `openscad_scripts/figure_box/figure_box.scad` | Box 203 × 138.8 × 80 mm (depth includes snap tabs); lid 207.6 × 141 × 24.4 mm; grid, cell size, and fit are Customizer parameters |
@@ -219,6 +220,20 @@ that no `.stl`, `.pdf`, `.gcode`, or `.3mf` file is tracked.
   the strip's centerline while the holes sit at +7.5 mm on the plate,
   so align the strip to the hole row by eye — the test is not
   self-locating.
+
+- The first-layer test is five single-layer pads (center plus
+  four quadrants) for checking first-layer and bed-leveling
+  consistency across the plate, e.g. after a hotend swap.
+  Slice with the initial layer height equal to the pad height
+  (0.2 mm at the defaults), no brim or supports, bed leveling
+  on, correct plate type selected. Gaps between lines mean
+  too high or under-extruding; ridges or translucent scraped
+  areas mean too low or over-extruding; one corner different
+  from the rest means plate seating or leveling (reseat and
+  rerun leveling first); the same defect on all five means
+  flow, temperature, adhesion, or Z offset. Test-printed
+  successfully 2026-12-13 on a P1S with a 0.4 mm hardened
+  steel hotend, textured PEI, and PLA Basic.
 
 <!-- Visual V3: docs/assets/tolerance-closeup.png — tolerance plate
      with a pin station engaged (or the Both preview cropped to one
@@ -453,7 +468,7 @@ with not-test-printed warnings carried along. 2.12.1
 (2026-12-07) refreshed this README (badges, grouped model
 list) and added `screenshots/` with real captures of the
 catalog, viewer, and About page. 2.13.0 (2026-12-08) added
-the parts soak tube: snap lid, fill-line groove, flared base. 2.14.0 (2026-12-08) added the generic honeycomb wall panel with friction-fit hook. 2.15.0 (2026-12-08) added the freestanding paper cup dispenser. 2.16.0 (2026-12-08) added the toy track connector with nominal, unverified dimensions. See
+the parts soak tube: snap lid, fill-line groove, flared base. 2.14.0 (2026-12-08) added the generic honeycomb wall panel with friction-fit hook. 2.15.0 (2026-12-08) added the freestanding paper cup dispenser. 2.16.0 (2026-12-08) added the toy track connector with nominal, unverified dimensions. 2.17.0 (2026-12-13) added the five-pad first-layer test, test-printed on the P1S after a hardened steel hotend swap. See
 `CHANGELOG.md`
 for what changed in each version.
 
