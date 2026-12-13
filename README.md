@@ -41,9 +41,20 @@ sizes, a 3D view, and an STL download, generated from
 have not been test-printed say so on their card; print the test
 piece first. An About page covers the background and workflow.
 
-![Catalog site, dark theme: hero render, filter, and category chips](screenshots/catalog.png)
+![Catalog site, dark theme: hero render, filter, and category chips](screenshots/catalog-desktop-dark.png)
 
-![In-page 3D viewer showing the infinity cube, with its not-test-printed note and STL download](screenshots/viewer.png)
+![In-page 3D viewer showing the infinity cube, with its not-test-printed note and STL download](screenshots/viewer-desktop-dark.png)
+
+The catalog has a Light/Dark/Auto theme picker (Auto follows your
+system). Full capture set, from the locally built site with real
+renders — see `screenshots/manifest.json` for capture metadata:
+
+| View | Dark | Light |
+| --- | --- | --- |
+| Catalog, desktop | [catalog-desktop-dark.png](screenshots/catalog-desktop-dark.png) | [catalog-desktop-light.png](screenshots/catalog-desktop-light.png) |
+| Catalog, mobile | [catalog-mobile-dark.png](screenshots/catalog-mobile-dark.png) | [catalog-mobile-light.png](screenshots/catalog-mobile-light.png) |
+| 3D viewer, desktop | [viewer-desktop-dark.png](screenshots/viewer-desktop-dark.png) | [viewer-desktop-light.png](screenshots/viewer-desktop-light.png) |
+| About, desktop | [about-desktop-dark.png](screenshots/about-desktop-dark.png) | [about-desktop-light.png](screenshots/about-desktop-light.png) |
 
 ## Prerequisites
 
@@ -52,13 +63,16 @@ piece first. An About page covers the background and workflow.
   checks all target this version).
 - Liberation Sans Bold, for the ZenDrive lid engraving. OpenSCAD
   substitutes a fallback font if it is missing, which changes the
-  engraving width without changing the bounding box — so a missing
-  font will not fail CI, but the engraving will look different.
+  engraving width without changing the bounding box. A local render
+  will not fail — the engraving will just look different — but CI
+  installs the real font and fails if fontconfig cannot see it, so
+  the checked geometry always uses the intended letterforms.
 - Python 3.9 or newer (standard library only). On Linux/macOS the
   export script also uses it to read `models.json`, so it is required
   there; on Windows the export script reads the manifest natively,
-  and Python is only needed for the verification step
-  (`scripts/check_stl.py`).
+  but Python is still required for the verification step
+  (`scripts/check_stl.py`) unless you pass `-SkipCheck` /
+  `--skip-check` to render unverified STLs on purpose.
 - PowerShell 5.1 or newer (Windows only, for `export_stl.ps1`).
 - Git, to clone the repository.
 
@@ -92,14 +106,9 @@ On Linux / macOS:
 A successful run ends with twenty-nine `PASS` lines, one per STL. Generated
 STLs land in `openscad_scripts/stls/` and are not committed.
 
-<!-- Visual V6: docs/assets/export-demo.gif — a real terminal run of
-     ./scripts/export_stl.sh ending in the twenty-nine PASS lines. Place it
-     here, next to the verification command, so a new user can compare
-     their output against the expected output. -->
-
 ## Models
 
-![Calibration models: 20 mm cube, temperature tower, and tolerance plate with pin strip](docs/assets/calibration-trio.png)
+![Calibration models: 20 mm cube, temperature tower, tolerance plate with pin strip, and five-pad first-layer test](docs/assets/calibration-quartet.png)
 
 Sizes below are checker-verified bounding boxes (what
 `scripts/check_stl.py` enforces), not nominal model sizes — labels
@@ -178,35 +187,51 @@ flowchart LR
 
 ### Adding a model
 
-Adding a model touches three places, plus this README:
+Adding a model touches seven places:
 
 1. Add the `.scad` file under `openscad_scripts/`.
-2. Add an entry to `models.json` (name, summary, source, preview
-   image, plus one output per STL, with a `define` part selector
-   where the model has parts). Both export scripts render exactly
-   what the manifest lists — do not add render calls to the
-   scripts — and the catalog site generates its card from the same
-   entry.
-3. Add its expected bounding box to `EXPECTED` in
+2. Render its 960 × 720 card image into `docs/assets/` and record
+   the capture command in `docs/assets/README.md`.
+3. Add an entry to `models.json` (name, category, status, summary,
+   source, preview image, plus one output per STL, with a `define`
+   part selector where the model has parts). Category and status
+   are closed vocabularies; `render-verified` status requires the
+   not-test-printed warning, the other statuses forbid it. Both
+   export scripts render exactly what the manifest lists — do not
+   add render calls to the scripts — and the catalog site
+   generates its card from the same entry.
+4. Add its expected bounding box to `EXPECTED` in
    `scripts/check_stl.py`. The checker and the manifest test fail
    loudly if the manifest and `EXPECTED` disagree.
-4. Add a row to the Models table above, with the checker-verified
-   bounding box (render first, then copy the PASS line's numbers).
+5. Add a row to the Models table above, with the checker-verified
+   bounding box (render first, then copy the PASS line's numbers),
+   and update the model/PASS counts in this README — a test guards
+   them against the manifest.
+6. Add a printing-notes bullet above, including the test print
+   that would settle any unproven fit.
+7. Add a CHANGELOG entry, and recapture the catalog screenshots
+   if the card changes what they show (see
+   `screenshots/README.md`).
 
 ### Running the CI steps locally
 
 ```sh
 python3 -m json.tool models.json > /dev/null
 python3 -m unittest discover tests -v
+ruff check --no-cache scripts/ tests/
 ./scripts/export_stl.sh
 python3 scripts/check_stl.py openscad_scripts/stls
 python3 -m json.tool profiles/bambu_p1s_profile.sample.json > /dev/null
+python3 scripts/build_site.py --out-dir _site
 ```
 
 If any step fails, fix the model or the script — do not commit the
-generated STLs to work around it. The CI workflow
-(`.github/workflows/ci.yml`) runs exactly these steps, plus a check
-that no `.stl`, `.pdf`, `.gcode`, or `.3mf` file is tracked.
+generated STLs to work around it. CI runs these steps through the
+shared check workflow (`.github/workflows/check.yml`, Python 3.9
+and 3.12) plus a render job; the check also fails if any `.stl`,
+`.pdf`, `.gcode`, or `.3mf` file is tracked. Ruff is pinned in CI
+(`ruff==0.17.6`); `pyproject.toml` holds the shared config and the
+Python 3.9 floor.
 
 ## Printing notes
 
@@ -235,22 +260,12 @@ that no `.stl`, `.pdf`, `.gcode`, or `.3mf` file is tracked.
   successfully 2026-12-13 on a P1S with a 0.4 mm hardened
   steel hotend, textured PEI, and PLA Basic.
 
-<!-- Visual V3: docs/assets/tolerance-closeup.png — tolerance plate
-     with a pin station engaged (or the Both preview cropped to one
-     station, label readable). Place it here, next to the flip-the-strip
-     paragraph. -->
-
 - The ZenDrive box dimensions are for the ASUS ZenDrive U9M
   (SDRW-08U9M-U). Verify them against your own drive before
   printing. Its lid fit has been verified only by rendering so far —
   the lid renders seated in its groove in the `Assembled` preview —
   and has not yet been test-printed. **Print the lid first and check
   that it slides in the groove before committing to the full box.**
-
-<!-- Visual V4: docs/assets/lid-section.svg — cross-section through
-     the groove showing wall, groove floor, lid, divider top, and the
-     0.4 mm sliding tolerance. Place it here, next to the lid-first
-     warning, so a reader can reason about the fit before printing. -->
 
 - The card tray is for single-sleeved standard cards (about
   66 × 91 mm in a sleeve; the 69 × 94 mm slot gives roughly 1.5 mm
@@ -359,12 +374,13 @@ source, not a service. "Shipping" here means:
    model on Ubuntu, checks bounding boxes and closed meshes, validates
    the profile JSON, and fails if any generated artifact is tracked.
 2. Add a CHANGELOG entry, then tag the release and push the tag
-   (`git tag v2.1.0`, then `git push origin v2.1.0`). The release
+   (`git tag v2.18.0`, then `git push origin v2.18.0`). The release
    workflow (`.github/workflows/release.yml`) checks the tag against
-   the newest CHANGELOG heading, re-runs the tests and the render
-   pipeline, and publishes a GitHub Release with a source zip and
-   `SHA256SUMS.txt`. Prove a changed release workflow with an `-rc`
-   tag first (`v2.1.0-rc.1`, published as a prerelease), check the
+   the newest CHANGELOG heading, re-runs the shared checks and the
+   render pipeline, and publishes a GitHub Release with a source
+   zip and `SHA256SUMS.txt`. Prove a changed release workflow with
+   an `-rc` tag first (`v2.18.0-rc.1`, published as a prerelease),
+   check the
    assets, then tag the real release on the same commit. Tags, not
    the README, are the version of record. See `docs/workflows.md`
    for all of the automation.
@@ -378,8 +394,10 @@ source, not a service. "Shipping" here means:
 ```text
 openscad-toolkit/
 ├── models.json             # Render manifest (single source of truth)
+├── pyproject.toml          # Ruff config + Python 3.9 floor (tooling only)
 ├── docs/assets/            # Model preview renders (not photographs)
-├── screenshots/            # Captures of the catalog site itself
+├── docs/workflows.md       # Automation map (update with any workflow change)
+├── screenshots/            # Captures of the catalog site itself + manifest
 ├── openscad_scripts/       # OpenSCAD source files
 │   ├── lib/                # Shared modules/functions (labels, fit, printer, shapes)
 │   ├── examples/           # Calibration and test models
@@ -402,7 +420,8 @@ openscad-toolkit/
 ├── printer_information/    # Bambu Lab P1S reference
 ├── profiles/               # Starter print profile (mapping reference)
 ├── scripts/                # STL export, STL checks, catalog site builder
-└── .github/workflows/      # CI, release, and Pages (see docs/workflows.md)
+├── tests/                  # Unit tests and drift guards (no OpenSCAD needed)
+└── .github/workflows/      # Check, CI, release, and Pages (see docs/workflows.md)
 ```
 
 ## History
@@ -468,7 +487,7 @@ with not-test-printed warnings carried along. 2.12.1
 (2026-12-07) refreshed this README (badges, grouped model
 list) and added `screenshots/` with real captures of the
 catalog, viewer, and About page. 2.13.0 (2026-12-08) added
-the parts soak tube: snap lid, fill-line groove, flared base. 2.14.0 (2026-12-08) added the generic honeycomb wall panel with friction-fit hook. 2.15.0 (2026-12-08) added the freestanding paper cup dispenser. 2.16.0 (2026-12-08) added the toy track connector with nominal, unverified dimensions. 2.17.0 (2026-12-13) added the five-pad first-layer test, test-printed on the P1S after a hardened steel hotend swap. See
+the parts soak tube: snap lid, fill-line groove, flared base. 2.14.0 (2026-12-08) added the generic honeycomb wall panel with friction-fit hook. 2.15.0 (2026-12-08) added the freestanding paper cup dispenser. 2.16.0 (2026-12-08) added the toy track connector with nominal, unverified dimensions. 2.17.0 (2026-12-13) added the five-pad first-layer test, test-printed on the P1S after a hardened steel hotend swap. 2.18.0 (2026-12-13) was a convergence batch with no model changes: Light/Dark/Auto theme picker with themed scrollbars and site chrome (skip link, favicon, social meta, 404/robots/sitemap, cache-busted assets), viewer pinch zoom and keyboard control, fresh four-shot screenshots with manifest, explicit model status in the manifest, stronger checker/manifest guards, Python 3.9 + 3.12 CI matrix with pinned ruff, a shared validate workflow for CI/Pages/release, and SECURITY/CONTRIBUTING. See
 `CHANGELOG.md`
 for what changed in each version.
 

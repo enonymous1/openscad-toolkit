@@ -22,6 +22,7 @@ their warning on the card, next to the downloads.
 from __future__ import annotations
 
 import argparse
+import hashlib
 import html
 import json
 import shutil
@@ -34,36 +35,136 @@ sys.path.insert(0, str(REPO_ROOT / "scripts"))
 import check_stl  # noqa: E402
 
 REPO_URL = "https://github.com/enonymous1/openscad-toolkit"
+SITE_URL = "https://enonymous1.github.io/openscad-toolkit"
+
+# The closed vocabularies models.json may use. A typo in either
+# field fails the build instead of silently creating a new
+# category chip or dropping a not-test-printed warning.
+CATEGORIES = ("Calibration", "Storage", "Everyday carry",
+              "Fidget", "Workshop")
+# status meanings: render-verified = not test-printed, warning
+# required; test-printed = proven on a real printer;
+# calibration = no fit mechanism to prove, warning forbidden.
+STATUSES = ("render-verified", "test-printed", "calibration")
 
 CSS = """
-:root {
-  color-scheme: light dark;
+:root, :root[data-theme="light"] {
+  color-scheme: light;
   --bg: #f6f7f9;
   --surface: #ffffff;
   --text: #1a1d21;
   --muted: #5b6470;
   --border: #d9dee6;
-  --accent: #8a6d00;
+  --accent: #826600;
   --warn-bg: #fdf3e0;
   --warn-border: #e3b341;
   --warn-text: #6b4e00;
   --code-bg: #eef1f5;
+  --scrollbar-thumb: #b9c2cd;
 }
-@media (prefers-color-scheme: dark) {
-  :root {
-    --bg: #111418;
-    --surface: #1a1f26;
-    --text: #e6e9ee;
-    --muted: #9aa5b1;
-    --border: #2c333d;
-    --accent: #e3b341;
-    --warn-bg: #2b2110;
-    --warn-border: #8a6d1f;
-    --warn-text: #f0cf8a;
-    --code-bg: #232a33;
-  }
+:root[data-theme="dark"] {
+  color-scheme: dark;
+  --bg: #111418;
+  --surface: #1a1f26;
+  --text: #e6e9ee;
+  --muted: #9aa5b1;
+  --border: #2c333d;
+  --accent: #e3b341;
+  --warn-bg: #2b2110;
+  --warn-border: #8a6d1f;
+  --warn-text: #f0cf8a;
+  --code-bg: #232a33;
+  --scrollbar-thumb: #3d4855;
 }
 * { box-sizing: border-box; }
+html { scrollbar-gutter: stable; }
+* {
+  scrollbar-width: thin;
+  scrollbar-color: var(--scrollbar-thumb) transparent;
+}
+*::-webkit-scrollbar { width: 10px; height: 10px; }
+*::-webkit-scrollbar-track { background: transparent; }
+*::-webkit-scrollbar-thumb {
+  background: var(--scrollbar-thumb);
+  border-radius: 999px;
+  border: 2px solid transparent;
+  background-clip: padding-box;
+}
+:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 2px;
+}
+.skip-link {
+  position: absolute;
+  left: -9999px;
+  top: 0;
+  background: var(--surface);
+  color: var(--text);
+  padding: 10px 16px;
+  border: 1px solid var(--border);
+  border-radius: 0 0 8px 0;
+  z-index: 20;
+}
+.skip-link:focus { left: 0; }
+.top-bar {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: 16px;
+}
+.theme-picker { position: relative; padding-top: 18px; }
+.theme-picker-button {
+  border: 1px solid var(--border);
+  background: var(--surface);
+  color: var(--text);
+  border-radius: 999px;
+  width: 40px;
+  height: 40px;
+  display: grid;
+  place-items: center;
+  cursor: pointer;
+  font: inherit;
+}
+.theme-icon { display: none; line-height: 0; }
+:root[data-theme-mode="light"] .theme-icon-light,
+:root[data-theme-mode="dark"] .theme-icon-dark,
+:root[data-theme-mode="auto"] .theme-icon-auto { display: block; }
+.theme-picker-menu {
+  position: absolute;
+  right: 0;
+  top: calc(100% + 6px);
+  min-width: 168px;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.2);
+  padding: 6px;
+  z-index: 15;
+}
+.theme-picker-menu button {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  width: 100%;
+  border: 0;
+  background: none;
+  color: var(--text);
+  font: inherit;
+  padding: 8px 10px;
+  border-radius: 6px;
+  cursor: pointer;
+  text-align: left;
+}
+.theme-picker-menu button:hover { background: var(--code-bg); }
+.theme-picker-menu button[aria-checked="true"] {
+  background: var(--code-bg);
+  font-weight: 600;
+}
+.theme-picker-menu .theme-icon { display: block; }
+.theme-check { margin-left: auto; visibility: hidden; }
+.theme-picker-menu button[aria-checked="true"] .theme-check {
+  visibility: visible;
+}
 body {
   margin: 0;
   background: var(--bg);
@@ -80,6 +181,7 @@ h1 { margin: 0 0 8px; font-size: 2rem; }
 .tagline { color: var(--muted); margin: 0 0 20px; max-width: 65ch; }
 .hero {
   width: 100%;
+  aspect-ratio: 4 / 3;
   max-height: 420px;
   object-fit: cover;
   border: 1px solid var(--border);
@@ -251,7 +353,11 @@ dialog#viewer {
 }
 dialog#viewer::backdrop { background: rgba(0, 0, 0, 0.55); }
 dialog#viewer h2 { margin: 0 0 4px; font-size: 1.15rem; }
-dialog#viewer .viewer-note { color: var(--muted); margin: 0 0 10px; font-size: 0.92rem; }
+dialog#viewer .viewer-note {
+  color: var(--muted);
+  margin: 0 0 10px;
+  font-size: 0.92rem;
+}
 #viewer-canvas {
   width: 100%;
   aspect-ratio: 4 / 3;
@@ -270,6 +376,183 @@ dialog#viewer .viewer-note { color: var(--muted); margin: 0 0 10px; font-size: 0
   margin-top: 12px;
 }
 """
+
+# Pre-paint theme resolution: runs in <head> before first paint so
+# the page never flashes the wrong theme. The stored value is the
+# MODE (light/dark/auto), never the resolved theme; Auto follows
+# the OS live via the matchMedia listener in THEME_JS.
+PRE_PAINT_JS = """
+(function () {
+  var mode = "auto";
+  try {
+    var stored = window.localStorage.getItem("openscad-toolkit-theme-mode");
+    if (stored === "light" || stored === "dark" || stored === "auto") {
+      mode = stored;
+    }
+  } catch (error) { /* storage unavailable: stay on auto */ }
+  var dark = mode === "dark" || (mode === "auto"
+    && window.matchMedia("(prefers-color-scheme: dark)").matches);
+  document.documentElement.setAttribute("data-theme-mode", mode);
+  document.documentElement.setAttribute("data-theme", dark ? "dark" : "light");
+})();
+"""
+
+THEME_JS = """
+(function () {
+  var KEY = "openscad-toolkit-theme-mode";
+  var root = document.documentElement;
+  var button = document.querySelector("[data-theme-picker-button]");
+  var menu = document.querySelector("[data-theme-picker-menu]");
+  var options = [...menu.querySelectorAll("[data-theme-option]")];
+  var media = window.matchMedia("(prefers-color-scheme: dark)");
+  function mode() { return root.getAttribute("data-theme-mode") || "auto"; }
+  function apply(next) {
+    root.setAttribute("data-theme-mode", next);
+    var dark = next === "dark" || (next === "auto" && media.matches);
+    root.setAttribute("data-theme", dark ? "dark" : "light");
+    for (var option of options) {
+      option.setAttribute("aria-checked",
+        option.dataset.themeOption === next ? "true" : "false");
+    }
+    button.setAttribute("aria-label", "Theme: " + next);
+  }
+  function closeMenu(refocus) {
+    menu.hidden = true;
+    button.setAttribute("aria-expanded", "false");
+    if (refocus) button.focus();
+  }
+  button.addEventListener("click", function () {
+    var opening = menu.hidden;
+    menu.hidden = !opening;
+    button.setAttribute("aria-expanded", opening ? "true" : "false");
+    if (opening) {
+      var active = options.find(
+        (option) => option.dataset.themeOption === mode());
+      if (active) active.focus();
+    }
+  });
+  for (var option of options) {
+    option.addEventListener("click", function () {
+      var next = this.dataset.themeOption;
+      try { window.localStorage.setItem(KEY, next); } catch (error) {}
+      apply(next);
+      closeMenu(true);
+    });
+  }
+  document.addEventListener("click", function (event) {
+    if (!menu.hidden && !event.target.closest("[data-theme-picker]")) {
+      closeMenu(false);
+    }
+  });
+  document.addEventListener("keydown", function (event) {
+    if (event.key === "Escape" && !menu.hidden) closeMenu(true);
+  });
+  media.addEventListener("change", function () {
+    if (mode() === "auto") apply("auto");
+  });
+  apply(mode());
+})();
+"""
+
+# Sun / moon / half-circle icons for the picker button and menu.
+# Inline SVG with currentColor; no emoji, no external assets.
+_ICONS = {
+    "light": (
+        '<svg viewBox="0 0 24 24" width="20" height="20" fill="none" '
+        'stroke="currentColor" stroke-width="2" stroke-linecap="round">'
+        '<circle cx="12" cy="12" r="4"/>'
+        '<path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4'
+        'M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg>'
+    ),
+    "dark": (
+        '<svg viewBox="0 0 24 24" width="20" height="20" fill="none" '
+        'stroke="currentColor" stroke-width="2" stroke-linecap="round" '
+        'stroke-linejoin="round">'
+        '<path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></svg>'
+    ),
+    "auto": (
+        '<svg viewBox="0 0 24 24" width="20" height="20" fill="none" '
+        'stroke="currentColor" stroke-width="2">'
+        '<circle cx="12" cy="12" r="9"/>'
+        '<path d="M12 3a9 9 0 0 1 0 18z" fill="currentColor" '
+        'stroke="none"/></svg>'
+    ),
+}
+
+FAVICON_SVG = (
+    '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64">'
+    '<rect width="64" height="64" rx="12" fill="#111418"/>'
+    '<path d="M32 10 52 21v22L32 54 12 43V21z" fill="none" '
+    'stroke="#e3b341" stroke-width="4" stroke-linejoin="round"/>'
+    '<path d="M12 21l20 11 20-11M32 32v22" fill="none" '
+    'stroke="#e3b341" stroke-width="4" stroke-linejoin="round"/></svg>'
+)
+
+
+def cache_bust(path: Path) -> str:
+    """Return a short content hash for cache-busting asset URLs."""
+    return hashlib.sha256(path.read_bytes()).hexdigest()[:8]
+
+
+def render_theme_picker() -> str:
+    """Render the Light/Dark/Auto picker (icon button + menu)."""
+    options = []
+    for value, label in (("light", "Light"), ("dark", "Dark"),
+                         ("auto", "Auto")):
+        checked = "true" if value == "auto" else "false"
+        options.append(
+            f'<button type="button" role="menuitemradio" '
+            f'aria-checked="{checked}" data-theme-option="{value}">'
+            f'<span class="theme-icon" aria-hidden="true">'
+            f'{_ICONS[value]}</span>{label} '
+            f'<span class="theme-check" aria-hidden="true">'
+            f'&#10003;</span></button>'
+        )
+    icons = "".join(
+        f'<span class="theme-icon theme-icon-{value}" '
+        f'aria-hidden="true">{_ICONS[value]}</span>'
+        for value in ("light", "dark", "auto")
+    )
+    return (
+        '<div class="theme-picker" data-theme-picker>'
+        '<button type="button" class="theme-picker-button" '
+        'data-theme-picker-button aria-haspopup="menu" '
+        'aria-expanded="false" aria-label="Theme: auto">'
+        f"{icons}</button>"
+        '<div class="theme-picker-menu" data-theme-picker-menu '
+        'role="menu" aria-label="Theme" hidden>'
+        + "".join(options)
+        + "</div></div>"
+    )
+
+
+def render_head(title: str, description: str, page: str) -> str:
+    """Render the shared <head> for a site page."""
+    favicon_v = hashlib.sha256(
+        FAVICON_SVG.encode("utf-8")).hexdigest()[:8]
+    hero_v = cache_bust(REPO_ROOT / "docs/assets/hero-assembled.png")
+    canonical = f"{SITE_URL}/" if page == "index.html" else (
+        f"{SITE_URL}/{page}")
+    return f"""<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="light dark">
+<meta name="theme-color" media="(prefers-color-scheme: light)" content="#f6f7f9">
+<meta name="theme-color" media="(prefers-color-scheme: dark)" content="#111418">
+<meta name="description" content="{html.escape(description)}">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="openscad-toolkit">
+<meta property="og:title" content="{html.escape(title)}">
+<meta property="og:description" content="{html.escape(description)}">
+<meta property="og:url" content="{canonical}">
+<meta property="og:image" content="{SITE_URL}/assets/hero-assembled.png?v={hero_v}">
+<link rel="canonical" href="{canonical}">
+<link rel="icon" href="favicon.svg?v={favicon_v}" type="image/svg+xml">
+<title>{html.escape(title)}</title>
+<script>{PRE_PAINT_JS}</script>
+<style>{CSS}</style>
+</head>"""
+
 
 FILTER_JS = """
 const filter = document.getElementById('filter');
@@ -389,7 +672,7 @@ function draw() {
     canvas.width = w; canvas.height = h;
   }
   gl.viewport(0, 0, w, h);
-  const dark = matchMedia('(prefers-color-scheme: dark)').matches;
+  const dark = document.documentElement.dataset.theme === 'dark';
   gl.clearColor(...(dark ? [0.07, 0.08, 0.09] : [0.96, 0.97, 0.98]), 1);
   gl.clear(gl.COLOR_BUFFER_BIT | gl.DEPTH_BUFFER_BIT);
   const aspect = w / h, near = 0.1, far = 100;
@@ -471,24 +754,59 @@ for (const button of document.querySelectorAll('.view-btn')) {
 }
 document.getElementById('viewer-close')
   .addEventListener('click', () => dialog.close());
-let dragging = null;
+const pointers = new Map();
+let pinchDistance = null;
+function clampZoom() { zoom = Math.max(0.4, Math.min(4, zoom)); }
 canvas.addEventListener('pointerdown', (event) => {
-  dragging = [event.clientX, event.clientY];
+  pointers.set(event.pointerId, [event.clientX, event.clientY]);
   spinning = false;
   canvas.setPointerCapture(event.pointerId);
+  pinchDistance = null;
 });
 canvas.addEventListener('pointermove', (event) => {
-  if (!dragging) return;
-  rotY += (event.clientX - dragging[0]) * 0.01;
-  rotX += (event.clientY - dragging[1]) * 0.01;
+  if (!pointers.has(event.pointerId)) return;
+  const previous = pointers.get(event.pointerId);
+  pointers.set(event.pointerId, [event.clientX, event.clientY]);
+  if (pointers.size === 2) {
+    const [a, b] = [...pointers.values()];
+    const distance = Math.hypot(a[0] - b[0], a[1] - b[1]);
+    if (pinchDistance) {
+      zoom *= distance / pinchDistance;
+      clampZoom();
+    }
+    pinchDistance = distance;
+    return;
+  }
+  rotY += (event.clientX - previous[0]) * 0.01;
+  rotX += (event.clientY - previous[1]) * 0.01;
   rotX = Math.max(-1.5, Math.min(1.5, rotX));
-  dragging = [event.clientX, event.clientY];
 });
-canvas.addEventListener('pointerup', () => { dragging = null; });
+function endPointer(event) {
+  pointers.delete(event.pointerId);
+  pinchDistance = null;
+}
+canvas.addEventListener('pointerup', endPointer);
+canvas.addEventListener('pointercancel', endPointer);
+canvas.addEventListener('keydown', (event) => {
+  const step = 0.15;
+  if (event.key === 'ArrowLeft') rotY -= step;
+  else if (event.key === 'ArrowRight') rotY += step;
+  else if (event.key === 'ArrowUp') rotX -= step;
+  else if (event.key === 'ArrowDown') rotX += step;
+  else if (event.key === '+' || event.key === '=') zoom *= 1.1;
+  else if (event.key === '-' || event.key === '_') zoom *= 0.9;
+  else if (event.key === '0') { rotX = -0.9; rotY = 0.6; zoom = 0.82; }
+  else return;
+  event.preventDefault();
+  spinning = false;
+  rotX = Math.max(-1.5, Math.min(1.5, rotX));
+  clampZoom();
+});
 canvas.addEventListener('wheel', (event) => {
   event.preventDefault();
   spinning = false;
-  zoom = Math.max(0.4, Math.min(4, zoom * (event.deltaY < 0 ? 1.1 : 0.9)));
+  zoom *= event.deltaY < 0 ? 1.1 : 0.9;
+  clampZoom();
 }, { passive: false });
 """
 
@@ -518,11 +836,34 @@ def load_models() -> list[dict]:
     models = manifest["models"]
     if not models:
         raise ValueError("models.json lists no models")
+    names = [model.get("name") for model in models]
+    if len(names) != len(set(names)):
+        raise ValueError(f"duplicate model names in models.json: {names}")
+    basenames = [Path(model.get("image", "")).name for model in models]
+    if len(basenames) != len(set(basenames)):
+        raise ValueError(
+            f"duplicate image basenames in models.json: {basenames}")
     for model in models:
-        for key in ("name", "category", "summary", "source", "image",
-                    "image_alt", "outputs"):
+        for key in ("name", "category", "status", "summary", "source",
+                    "image", "image_alt", "outputs"):
             if not model.get(key):
                 raise ValueError(f"model entry missing {key!r}: {model!r}")
+        if model["category"] not in CATEGORIES:
+            raise ValueError(
+                f"unknown category {model['category']!r} for "
+                f"{model['name']!r}; expected one of {CATEGORIES}")
+        if model["status"] not in STATUSES:
+            raise ValueError(
+                f"unknown status {model['status']!r} for "
+                f"{model['name']!r}; expected one of {STATUSES}")
+        if model["status"] == "render-verified" and not model.get("warning"):
+            raise ValueError(
+                f"{model['name']!r} is render-verified but has no "
+                "warning; the not-test-printed label is required")
+        if model["status"] != "render-verified" and model.get("warning"):
+            raise ValueError(
+                f"{model['name']!r} is {model['status']} but carries "
+                "a warning; status and warning disagree")
         if not (REPO_ROOT / model["source"]).is_file():
             raise ValueError(f"model source missing: {model['source']}")
         if not (REPO_ROOT / model["image"]).is_file():
@@ -540,20 +881,26 @@ def render_card(model: dict, available_stls: set[str]) -> str:
         part = define.split("=", 1)[1].strip('"') if define else "—"
         actions = ""
         if output["file"] in available_stls:
+            controls = ("Drag to rotate, scroll or pinch to zoom, "
+                        "arrow keys rotate, +/- zoom, 0 resets.")
             note = (
                 "Not test-printed yet — render-verified only. "
-                "Print the test piece first."
-                if model.get("warning")
-                else "Drag to rotate, scroll to zoom."
+                "Print the test piece first. " + controls
+                if model["status"] == "render-verified"
+                else controls
+            )
+            stl_url = (
+                f"stls/{output['file']}?v="
+                f"{cache_bust(REPO_ROOT / 'openscad_scripts/stls' / output['file'])}"
             )
             actions = (
-                f' <button class="view-btn" data-stl="stls/'
-                f'{html.escape(output["file"])}" '
+                f' <button class="view-btn" data-stl="'
+                f'{html.escape(stl_url)}" '
                 f'data-file="{html.escape(output["file"])}" '
                 f'data-title="{html.escape(model["name"])}'
                 f'{" — " + html.escape(part) if part != "—" else ""}" '
                 f'data-note="{html.escape(note)}">View 3D</button> '
-                f'<a href="stls/{html.escape(output["file"])}" '
+                f'<a href="{html.escape(stl_url)}" '
                 f'download>Download</a>'
             )
         rows.append(
@@ -564,14 +911,17 @@ def render_card(model: dict, available_stls: set[str]) -> str:
             "</tr>"
         )
     warning = ""
-    if model.get("warning"):
+    if model["status"] == "render-verified":
         warning = (
             f'<div class="warning"><strong>Not test-printed yet.</strong> '
             f"{html.escape(model['warning'])}</div>"
         )
     image_name = Path(model["image"]).name
+    image_v = cache_bust(REPO_ROOT / model["image"])
     return f"""<article class="card" data-category="{html.escape(model['category'])}">
-  <img src="assets/{html.escape(image_name)}" alt="{html.escape(model['image_alt'])}" loading="lazy">
+  <img src="assets/{html.escape(image_name)}?v={image_v}"
+       alt="{html.escape(model['image_alt'])}"
+       width="960" height="720" loading="lazy">
   <div class="card-body">
     <span class="category">{html.escape(model['category'])}</span>
     <h2>{html.escape(model['name'])}</h2>
@@ -582,7 +932,8 @@ def render_card(model: dict, available_stls: set[str]) -> str:
       <tbody>{''.join(rows)}</tbody>
     </table>
     <p class="source">Source:
-      <a href="{REPO_URL}/blob/main/{html.escape(model['source'])}"><code>{html.escape(model['source'])}</code></a>
+      <a href="{REPO_URL}/blob/main/{html.escape(model['source'])}">
+        <code>{html.escape(model['source'])}</code></a>
     </p>
   </div>
 </article>"""
@@ -594,7 +945,13 @@ def render_nav(current: str) -> str:
     for href, label in (("index.html", "Catalog"), ("about.html", "About")):
         current_attr = ' aria-current="page"' if href == current else ""
         links.append(f'<a href="{href}"{current_attr}>{label}</a>')
-    return '<nav class="site-nav">' + "".join(links) + "</nav>"
+    return (
+        '<div class="top-bar"><nav class="site-nav">'
+        + "".join(links)
+        + "</nav>"
+        + render_theme_picker()
+        + "</div>"
+    )
 
 
 def render_page(models: list[dict], available_stls: set[str]) -> str:
@@ -604,23 +961,43 @@ def render_page(models: list[dict], available_stls: set[str]) -> str:
     )
     output_count = sum(len(model["outputs"]) for model in models)
     categories = ["All"] + sorted({model["category"] for model in models})
+    if len(available_stls) == output_count:
+        downloads_note = (
+            "Each output above has a 3D view and an STL download, "
+            "rendered and checker-verified by the same pipeline CI "
+            "enforces."
+        )
+    elif available_stls:
+        downloads_note = (
+            f"{len(available_stls)} of {output_count} outputs above "
+            "have a 3D view and an STL download in this build; the "
+            "rest were not rendered when this page was generated."
+        )
+    else:
+        downloads_note = (
+            "This local build has no STL downloads or 3D views: no "
+            "STLs were rendered when it was generated. The deployed "
+            "catalog renders and checker-verifies every output first."
+        )
+    hero_v = cache_bust(REPO_ROOT / "docs/assets/hero-assembled.png")
     chips = "".join(
         f'<button class="chip" data-category="{html.escape(category)}" '
         f'aria-pressed="{"true" if category == "All" else "false"}">'
         f"{html.escape(category)}</button>"
         for category in categories
     )
+    head = render_head(
+        "openscad-toolkit — parametric OpenSCAD models for the "
+        "Bambu Lab P1S",
+        "Parametric OpenSCAD models, calibration prints, and "
+        "render-and-verify tooling for the Bambu Lab P1S.",
+        "index.html",
+    )
     return f"""<!DOCTYPE html>
-<html lang="en">
-<head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="color-scheme" content="light dark">
-<meta name="description" content="Parametric OpenSCAD models, calibration prints, and render-and-verify tooling for the Bambu Lab P1S.">
-<title>openscad-toolkit — parametric OpenSCAD models for the Bambu Lab P1S</title>
-<style>{CSS}</style>
-</head>
+<html lang="en" data-theme-mode="auto" data-theme="light">
+{head}
 <body>
+<a class="skip-link" href="#main">Skip to models</a>
 <header>
   {render_nav("index.html")}
   <h1>openscad-toolkit</h1>
@@ -629,14 +1006,16 @@ def render_page(models: list[dict], available_stls: set[str]) -> str:
   in millimeters. Sizes below are checker-verified bounding boxes — the
   same numbers CI enforces on every rendered STL. This page is generated
   from <code>models.json</code>, so it cannot drift from the models.</p>
-  <img class="hero" src="assets/hero-assembled.png"
-       alt="Rendered ZenDrive U9M box with the lid seated in its groove">
+  <img class="hero" src="assets/hero-assembled.png?v={hero_v}"
+       alt="Rendered ZenDrive U9M box with the lid seated in its groove"
+       width="1200" height="900">
 </header>
-<main>
+<main id="main">
   <div class="toolbar">
     <label for="filter">Filter models</label>
-    <input id="filter" type="search" placeholder="e.g. tolerance, lid, tower (press / to focus)">
-    <span id="count"></span>
+    <input id="filter" type="search"
+           placeholder="e.g. tolerance, lid, tower (press / to focus)">
+    <span id="count" role="status" aria-live="polite"></span>
   </div>
   <div class="chips">{chips}</div>
   <div class="grid">
@@ -644,8 +1023,7 @@ def render_page(models: list[dict], available_stls: set[str]) -> str:
   </div>
   <section class="notes">
     <h2>Downloads and rendering them yourself</h2>
-    <p>Each output above has a 3D view and an STL download, rendered
-    and checker-verified by the same pipeline CI enforces. Models
+    <p>{downloads_note} Models
     marked <strong>not test-printed yet</strong> are render-verified
     only — their snap, spring, or hinge fit has not been proven on a
     real printer, so print the test piece named on the card first.
@@ -671,12 +1049,16 @@ cd openscad-toolkit
 <dialog id="viewer">
   <h2 id="viewer-title"></h2>
   <p class="viewer-note" id="viewer-note"></p>
-  <canvas id="viewer-canvas"></canvas>
+  <canvas id="viewer-canvas" tabindex="0" role="img"
+    aria-label="3D model view. Drag to rotate, scroll or pinch
+      to zoom, arrow keys rotate, plus and minus zoom, zero resets.">
+  </canvas>
   <div class="viewer-bar">
     <a id="viewer-download" href="#" download>Download STL</a>
     <button class="view-btn" id="viewer-close">Close</button>
   </div>
 </dialog>
+<script>{THEME_JS}</script>
 <script>{FILTER_JS}</script>
 <script>{VIEWER_JS}</script>
 </body>
@@ -687,25 +1069,43 @@ cd openscad-toolkit
 def render_about(models: list[dict]) -> str:
     """Render the background page: OpenSCAD, workflow, honesty rules."""
     output_count = sum(len(model["outputs"]) for model in models)
-    untested = sum(1 for model in models if model.get("warning"))
+    untested = sum(
+        1 for model in models if model["status"] == "render-verified")
+    tested_names = [model["name"] for model in models
+                    if model["status"] == "test-printed"]
+    calibration_names = [model["name"] for model in models
+                         if model["status"] == "calibration"]
+    rest = []
+    if tested_names:
+        rest.append(
+            "test-printed on a real printer: "
+            + ", ".join(tested_names))
+    if calibration_names:
+        rest.append(
+            "calibration pieces with no fit mechanism to prove: "
+            + ", ".join(calibration_names))
+    rest_sentence = (
+        "The models without the warning are " + "; ".join(rest) + "."
+        if rest else "Every model currently carries the warning."
+    )
+    head = render_head(
+        "About — openscad-toolkit",
+        "What OpenSCAD is, how this toolkit's render-and-verify "
+        "workflow works, and what has and has not been test-printed.",
+        "about.html",
+    )
     return f"""<!DOCTYPE html>
-<html lang="en">
-<head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="color-scheme" content="light dark">
-<meta name="description" content="What OpenSCAD is, how this toolkit's render-and-verify workflow works, and what has and has not been test-printed.">
-<title>About — openscad-toolkit</title>
-<style>{CSS}</style>
-</head>
+<html lang="en" data-theme-mode="auto" data-theme="light">
+{head}
 <body>
+<a class="skip-link" href="#main">Skip to content</a>
 <header>
   {render_nav("about.html")}
   <h1>About this toolkit</h1>
   <p class="tagline">Parametric models designed in code, verified by
   rendering, and labeled honestly about what has actually been printed.</p>
 </header>
-<main class="prose">
+<main class="prose" id="main">
   <h2>What OpenSCAD is</h2>
   <p><a href="https://openscad.org/">OpenSCAD</a> is a free, open-source
   CAD program where models are written as scripts instead of drawn with
@@ -743,9 +1143,8 @@ def render_about(models: list[dict]) -> str:
   mechanisms (snaps, springs, hinges, ribs) are checked geometrically —
   clearances, overlaps, volume counts — but no physical print has
   proven the snap force or hinge freedom yet. The warning on each card
-  names the test print that would settle it. Models without the warning
-  are the calibration pieces and the original ZenDrive box body; even
-  there, the lid fit is the open item. STL downloads and 3D views are
+  names the test print that would settle it. {rest_sentence}
+  STL downloads and 3D views are
   offered for every model, with the not-test-printed warning carried
   on the card and in the viewer: download freely, but print the test
   piece first before trusting a fit.</p>
@@ -771,14 +1170,80 @@ def render_about(models: list[dict]) -> str:
   <p><a href="{REPO_URL}">enonymous1/openscad-toolkit</a> · MIT licensed ·
   Model images are OpenSCAD preview renders, not photographs of prints.</p>
 </footer>
+<script>{THEME_JS}</script>
 </body>
 </html>
 """
 
 
+def render_404() -> str:
+    """Render the not-found page (GitHub Pages serves it for 404s)."""
+    head = render_head(
+        "Not found — openscad-toolkit",
+        "That page does not exist in the openscad-toolkit catalog.",
+        "404.html",
+    )
+    return f"""<!DOCTYPE html>
+<html lang="en" data-theme-mode="auto" data-theme="light">
+{head}
+<body>
+<a class="skip-link" href="#main">Skip to content</a>
+<header>
+  {render_nav("")}
+  <h1>Not found</h1>
+  <p class="tagline">That page does not exist. The catalog lists
+  every model; the About page explains the workflow.</p>
+</header>
+<main id="main">
+  <p><a href="index.html">Back to the catalog</a> ·
+  <a href="about.html">About this toolkit</a></p>
+</main>
+<footer>
+  <p><a href="{REPO_URL}">enonymous1/openscad-toolkit</a> · MIT licensed</p>
+</footer>
+<script>{THEME_JS}</script>
+</body>
+</html>
+"""
+
+
+def render_robots() -> str:
+    """Render robots.txt pointing crawlers at the sitemap."""
+    return f"User-agent: *\nAllow: /\n\nSitemap: {SITE_URL}/sitemap.xml\n"
+
+
+def render_sitemap() -> str:
+    """Render sitemap.xml for the two public pages."""
+    urls = "".join(
+        f"  <url><loc>{SITE_URL}/{page}</loc></url>\n"
+        for page in ("", "about.html")
+    )
+    return (
+        '<?xml version="1.0" encoding="UTF-8"?>\n'
+        '<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n'
+        f"{urls}</urlset>\n"
+    )
+
+
 def build(out_dir: Path) -> Path:
-    """Build the site into out_dir; return the index.html path."""
+    """Build the site into out_dir; return the index.html path.
+
+    The output directory is cleaned first, so a local rebuild after
+    removing or renaming a model cannot leave stale assets or STLs
+    behind. Refuses to clean the repo root, its parent, or any
+    ancestor of it — those are never a site output directory.
+    """
     models = load_models()
+    resolved = out_dir.resolve()
+    if resolved == REPO_ROOT or resolved in REPO_ROOT.parents:
+        raise ValueError(
+            f"refusing to clean {resolved}: it contains the repo")
+    if out_dir.is_dir():
+        for child in out_dir.iterdir():
+            if child.is_dir() and not child.is_symlink():
+                shutil.rmtree(child)
+            else:
+                child.unlink()
     assets_dir = out_dir / "assets"
     assets_dir.mkdir(parents=True, exist_ok=True)
     images = {model["image"] for model in models}
@@ -800,6 +1265,11 @@ def build(out_dir: Path) -> Path:
     index.write_text(render_page(models, available_stls), encoding="utf-8")
     (out_dir / "about.html").write_text(render_about(models),
                                         encoding="utf-8")
+    (out_dir / "404.html").write_text(render_404(), encoding="utf-8")
+    (out_dir / "robots.txt").write_text(render_robots(), encoding="utf-8")
+    (out_dir / "sitemap.xml").write_text(render_sitemap(),
+                                         encoding="utf-8")
+    (out_dir / "favicon.svg").write_text(FAVICON_SVG, encoding="utf-8")
     return index
 
 

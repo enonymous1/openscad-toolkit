@@ -1,5 +1,67 @@
 # Changelog
 
+## 2.18.0 — 2026-12-13
+
+Convergence batch: no model changes. The catalog and tooling
+brought up to the portfolio standard the other projects reached
+in December, plus every clear bug from the 2026-12-13 review.
+
+- Catalog theme control: Light/Dark/Auto picker in the standard
+  form (top-bar icon button, labelled menu with checkmark, Auto
+  default following the OS live, stored mode applied pre-paint)
+  on catalog, About, and the new 404 page. Picker-only — the
+  existing gold-accent palette is unchanged, contrast computed
+  AA in both themes by a test. Themed scrollbars with stable
+  gutter, skip link, focus rings, favicon, theme-color and
+  Open Graph/canonical meta, `robots.txt`, `sitemap.xml`,
+  cache-busted asset/STL URLs (content hash), image dimensions
+  against layout shift, aria-live filter count.
+- Viewer: two-pointer pinch zoom and keyboard control (arrows
+  rotate, +/- zoom, 0 resets) with an aria-labelled canvas; the
+  clear color follows the picker. The old comment claimed pinch
+  zoom that did not exist.
+- `models.json` gains an explicit `status` per model
+  (`render-verified` / `test-printed` / `calibration`); the
+  warning field must agree with it, category is a closed
+  vocabulary, and duplicate names/image basenames fail the
+  build. The About page's status sentence is generated from the
+  manifest — the hand-typed one had drifted (it claimed the
+  ZenDrive had no warning; it does).
+- `build_site.py` cleans its output directory (refusing paths
+  that contain the repo) and the downloads note now matches the
+  build: a local build without rendered STLs no longer claims
+  downloads it does not have.
+- `check_stl.py`: bounding-box tolerance scales down on thin
+  axes (0.01 mm on the 0.2 mm first-layer pad instead of a flat
+  0.1 mm), unexpected STLs in the directory fail, and both
+  export scripts plus the checker print `[i/29]` counters and
+  elapsed time.
+- `export_stl.ps1` parity with the shell script: `-SkipCheck`
+  switch, Python required for verification unless skipped
+  (unverified STLs are an explicit choice), manifest read with
+  `-Encoding UTF8` (Windows PowerShell 5.1 mojibake trap), still
+  pure ASCII.
+- Screenshots: fresh standard set (desktop/mobile x dark/light
+  catalog, desktop viewer and About pairs) with
+  `screenshots/manifest.json` and a guard test tying manifest
+  entries to files and dimensions. The v2.12.1 shots are gone.
+  `calibration-trio.png` became `calibration-quartet.png` with
+  all four calibration models.
+- Tooling/CI: reusable `check.yml` workflow (Python 3.9 + 3.12
+  matrix proving the documented floor, pinned ruff) called by
+  CI, Pages (now validate -> build -> deploy), and Release.
+  `pyproject.toml` holds the ruff config and the 3.9 floor;
+  dependencies stay zero.
+- `SECURITY.md` and `CONTRIBUTING.md` added. README truth
+  fixes: font/CI sentence, Adding-a-model touch list (seven
+  places), layout tree, tag examples; planned-visual specs
+  moved from README comments to `docs/assets/README.md`.
+  README model/PASS counts are now guarded by a test.
+- Release cadence: tags lagged at v2.1.0 against a 2.17.0
+  changelog. This release is meant to be tagged
+  `v2.18.0-rc.1` first, assets checked, then `v2.18.0` on the
+  same commit, re-proving the release workflow.
+
 ## 2.17.0 — 2026-12-13
 
 First-layer test, twentieth catalog card, fourth Calibration

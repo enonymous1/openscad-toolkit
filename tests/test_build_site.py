@@ -11,7 +11,9 @@ No OpenSCAD needed.
 Run from the repo root: python3 -m unittest discover tests -v
 """
 
+import hashlib
 import json
+import re
 import sys
 import tempfile
 import unittest
@@ -69,8 +71,15 @@ class BuildSiteTest(unittest.TestCase):
         for model in self.models:
             copied = self.out_dir / "assets" / Path(model["image"]).name
             self.assertTrue(copied.is_file(), f"image not copied: {copied}")
-            self.assertIn(f"assets/{copied.name}", self.page)
+            # Cache-busted URL: hash must match the source file, so a
+            # replaced render at the same filename cannot serve stale.
+            digest = hashlib.sha256(
+                (REPO_ROOT / model["image"]).read_bytes()
+            ).hexdigest()[:8]
+            self.assertIn(f"assets/{copied.name}?v={digest}", self.page)
             self.assertIn(model["image_alt"], self.page)
+        self.assertIn('width="960" height="720"', self.page)
+        self.assertIn('width="1200" height="900"', self.page)
 
     def test_unverified_lid_warning_is_present(self):
         self.assertIn("Not test-printed yet", self.page)
@@ -83,9 +92,13 @@ class BuildSiteTest(unittest.TestCase):
         for model in self.models:
             for output in model["outputs"]:
                 if output["file"] in copied:
-                    self.assertIn(f'href="stls/{output["file"]}"', self.page)
+                    pattern = (
+                        r'href="stls/' + re.escape(output["file"])
+                        + r'\?v=[0-9a-f]{8}"'
+                    )
+                    self.assertRegex(self.page, pattern)
                     self.assertIn(
-                        f'data-stl="stls/{output["file"]}"', self.page
+                        f'data-stl="stls/{output["file"]}?v=', self.page
                     )
                 else:
                     self.assertNotIn(f'stls/{output["file"]}', self.page)
@@ -111,6 +124,119 @@ class BuildSiteTest(unittest.TestCase):
     def test_system_aware_theming(self):
         self.assertIn('<meta name="color-scheme" content="light dark">', self.page)
         self.assertIn("prefers-color-scheme: dark", self.page)
+
+    def test_theme_picker_markup(self):
+        # Standard form: icon button (no visible text), labelled
+        # menu, Auto checked by default, stored mode applied
+        # pre-paint. Present on catalog, About, and 404 alike.
+        for name in ("index.html", "about.html", "404.html"):
+            page = (self.out_dir / name).read_text(encoding="utf-8")
+            self.assertIn("data-theme-picker-button", page, name)
+            self.assertIn('aria-haspopup="menu"', page, name)
+            self.assertIn('data-theme-option="light"', page, name)
+            self.assertIn('data-theme-option="dark"', page, name)
+            self.assertIn(
+                'aria-checked="true" data-theme-option="auto"',
+                page, name)
+            self.assertIn("openscad-toolkit-theme-mode", page, name)
+            self.assertIn('data-theme-mode="auto"', page, name)
+            # Pre-paint script must run before the stylesheet.
+            self.assertLess(
+                page.index("openscad-toolkit-theme-mode"),
+                page.index("<style>"), name)
+
+    def test_site_chrome(self):
+        for marker in (
+            'class="skip-link" href="#main"',
+            '<main id="main">',
+            'rel="icon" href="favicon.svg?v=',
+            'property="og:title"',
+            'rel="canonical"',
+            'name="theme-color"',
+            'role="status" aria-live="polite"',
+            "scrollbar-gutter: stable",
+            ":focus-visible",
+            'tabindex="0" role="img"',
+            "pinch",
+        ):
+            self.assertIn(marker, self.page, marker)
+        for name in ("404.html", "robots.txt", "sitemap.xml",
+                     "favicon.svg"):
+            self.assertTrue((self.out_dir / name).is_file(), name)
+        robots = (self.out_dir / "robots.txt").read_text(encoding="utf-8")
+        self.assertIn("sitemap.xml", robots)
+        sitemap = (self.out_dir / "sitemap.xml").read_text(encoding="utf-8")
+        self.assertIn("about.html", sitemap)
+
+    def test_about_status_sentence_is_generated(self):
+        about = (self.out_dir / "about.html").read_text(encoding="utf-8")
+        self.assertNotIn("original ZenDrive box body", about)
+        self.assertIn("First-layer test", about)
+        untested = sum(
+            1 for model in self.models
+            if model["status"] == "render-verified")
+        self.assertIn(f"{untested} of the {len(self.models)}", about)
+
+    def test_downloads_note_matches_build(self):
+        # The notes sentence must not claim downloads that a local
+        # build without rendered STLs does not have.
+        copied = {path.name for path in self.out_dir.rglob("*.stl")}
+        total = sum(len(model["outputs"]) for model in self.models)
+        if len(copied) == total:
+            self.assertIn("Each output above has a 3D view", self.page)
+        elif copied:
+            self.assertIn("have a 3D view", self.page)
+        else:
+            self.assertIn("no STL downloads", self.page)
+
+    def test_build_cleans_output_dir(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            out_dir = Path(tmp) / "_site"
+            build_site.build(out_dir)
+            stale = out_dir / "assets" / "stale-removed-model.png"
+            stale.write_bytes(b"stale")
+            build_site.build(out_dir)
+            self.assertFalse(stale.exists())
+            with self.assertRaises(ValueError):
+                build_site.build(REPO_ROOT)
+
+    def test_theme_contrast_aa(self):
+        # Computed WCAG AA for the text-bearing token pairs in both
+        # themes, parsed from the shipped CSS so a token edit that
+        # drops below 4.5:1 fails here.
+        def tokens(selector):
+            block = re.search(
+                re.escape(selector) + r" \{([^}]*)\}", build_site.CSS)
+            return dict(re.findall(r"(--[a-z-]+): (#[0-9a-f]{6});",
+                                   block.group(1)))
+
+        def luminance(hex_color):
+            channels = [int(hex_color[i:i + 2], 16) / 255
+                        for i in (1, 3, 5)]
+            linear = [c / 12.92 if c <= 0.03928
+                      else ((c + 0.055) / 1.055) ** 2.4
+                      for c in channels]
+            return (0.2126 * linear[0] + 0.7152 * linear[1]
+                    + 0.0722 * linear[2])
+
+        def ratio(fg, bg):
+            lo, hi = sorted((luminance(fg), luminance(bg)))
+            return (hi + 0.05) / (lo + 0.05)
+
+        pairs = [
+            ("--text", "--bg"), ("--text", "--surface"),
+            ("--muted", "--bg"), ("--muted", "--surface"),
+            ("--accent", "--bg"), ("--accent", "--surface"),
+            ("--accent", "--code-bg"),
+            ("--warn-text", "--warn-bg"), ("--bg", "--accent"),
+        ]
+        for selector in (':root, :root[data-theme="light"]',
+                         ':root[data-theme="dark"]'):
+            theme = tokens(selector)
+            for fg, bg in pairs:
+                self.assertGreaterEqual(
+                    ratio(theme[fg], theme[bg]), 4.5,
+                    f"{selector} {fg} on {bg}")
 
 
 if __name__ == "__main__":

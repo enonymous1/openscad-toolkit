@@ -5,8 +5,9 @@ updates:
   # the Pages upload/deploy pair) must move together. Monthly is
   # enough for this repo; security updates are not on this schedule.
   # The project itself has zero dependencies (Python standard
-  # library only, no package manifest), so github-actions is the
-  # only ecosystem that applies.
+  # library only; pyproject.toml is tooling config with an empty
+  # dependency list, and ruff is pinned in the check workflow),
+  # so github-actions is the only ecosystem that applies.
   - package-ecosystem: github-actions
     directory: /
     schedule:

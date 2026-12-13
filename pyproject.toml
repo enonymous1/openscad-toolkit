@@ -1,0 +1,25 @@
+# Tooling configuration only. The scripts are standard-library
+# only and there is nothing to install; this file exists so ruff
+# has one agreed configuration and the Python floor is stated in
+# a machine-readable place. CI pins the ruff version
+# (ruff==0.17.6) so an upstream release cannot turn CI red on a
+# change that has nothing to do with it.
+#
+# requires-python is the floor the README promises users of the
+# export/check scripts. CI tests it (3.9 + 3.12 matrix in
+# .github/workflows/check.yml); raising it is a compatibility
+# decision, not a cleanup.
+
+[project]
+name = "openscad-toolkit"
+version = "2.18.0"
+description = "Parametric OpenSCAD models, calibration prints, and render-and-verify tooling for the Bambu Lab P1S"
+requires-python = ">=3.9"
+dependencies = []
+
+[tool.ruff]
+line-length = 88
+target-version = "py39"
+
+[tool.ruff.lint]
+select = ["E", "F", "W"]

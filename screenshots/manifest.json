@@ -1,0 +1,63 @@
+{
+  "version": "2.18.0",
+  "captured_at": "2026-12-13T08:35:17.684Z",
+  "note": "Manual capture from the locally built site with rendered STLs (headless Chromium). Recapture after visible catalog changes; tests/test_screenshots.py guards files/dimensions.",
+  "shots": [
+    {
+      "file": "catalog-desktop-dark.png",
+      "width": 1440,
+      "height": 900,
+      "theme": "dark",
+      "page": "index.html"
+    },
+    {
+      "file": "catalog-mobile-dark.png",
+      "width": 390,
+      "height": 844,
+      "theme": "dark",
+      "page": "index.html"
+    },
+    {
+      "file": "about-desktop-dark.png",
+      "width": 1440,
+      "height": 900,
+      "theme": "dark",
+      "page": "about.html"
+    },
+    {
+      "file": "viewer-desktop-dark.png",
+      "width": 1440,
+      "height": 900,
+      "theme": "dark",
+      "page": "index.html"
+    },
+    {
+      "file": "catalog-desktop-light.png",
+      "width": 1440,
+      "height": 900,
+      "theme": "light",
+      "page": "index.html"
+    },
+    {
+      "file": "catalog-mobile-light.png",
+      "width": 390,
+      "height": 844,
+      "theme": "light",
+      "page": "index.html"
+    },
+    {
+      "file": "about-desktop-light.png",
+      "width": 1440,
+      "height": 900,
+      "theme": "light",
+      "page": "about.html"
+    },
+    {
+      "file": "viewer-desktop-light.png",
+      "width": 1440,
+      "height": 900,
+      "theme": "light",
+      "page": "index.html"
+    }
+  ]
+}

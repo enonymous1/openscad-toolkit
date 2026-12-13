@@ -29,47 +29,45 @@ Camera: centered on the assembled box (75, 87, 11), 60° X-rotation,
 35° Z-rotation, distance 400. Shows the lid seated in the groove,
 the ZenDrive engraving, the grip, and the finger notch.
 
-### calibration-trio.png (1800 × 600)
+### calibration-quartet.png (2400 × 600)
 
-Three preview renders at the same 60°/35° camera angle, one per panel
-(800 × 800 each), composited side by side with Pillow and downscaled
-to 1800 × 600. Distances differ per panel so each model fills its
-panel (a single shared distance would shrink the 20 mm cube to a
-speck or crop the 120 mm tolerance test); the panels are therefore
-not to a common scale, and the README does not claim they are.
+The four calibration models side by side, composited from their
+960 × 720 catalog card renders (`model-calibration-cube.png`,
+`model-temperature-tower.png`, `model-tolerance-test.png`,
+`model-first-layer-test.png`): each card render is resized to
+600 × 450 and letterboxed into a 600 × 600 panel on its own
+background color, so no panel is cropped. The panels are not to a
+common scale — a single shared distance would shrink the 20 mm
+cube to a speck or crop the 184 mm first-layer test — and the
+README does not claim they are. Rebuild it whenever a calibration
+card render changes:
 
 ```sh
-xvfb-run -a openscad --export-format png --imgsize=800,800 \
-  --camera=0,0,0,60,0,35,90 \
-  -o /tmp/trio-cube.png openscad_scripts/examples/calibration_cube.scad
-xvfb-run -a openscad --export-format png --imgsize=800,800 \
-  --camera=0,0,35,60,0,35,280 \
-  -o /tmp/trio-tower.png openscad_scripts/examples/temperature_tower.scad
-xvfb-run -a openscad --export-format png --imgsize=800,800 \
-  --camera=0,11,2,60,0,35,420 -D 'part_to_render="Both"' \
-  -o /tmp/trio-tolerance.png openscad_scripts/examples/tolerance_test.scad
 python3 - <<'PY'
 from PIL import Image
-imgs = [Image.open(f"/tmp/trio-{n}.png") for n in ("cube", "tower", "tolerance")]
-w, h = imgs[0].size
-trio = Image.new("RGB", (w * 3, h), (255, 255, 255))
-for i, im in enumerate(imgs):
-    trio.paste(im.convert("RGB"), (i * w, 0))
-trio = trio.resize((1800, 600), Image.LANCZOS)
-trio.save("docs/assets/calibration-trio.png", optimize=True)
+names = ["model-calibration-cube", "model-temperature-tower",
+         "model-tolerance-test", "model-first-layer-test"]
+quartet = Image.new("RGB", (2400, 600), (255, 255, 230))
+for i, name in enumerate(names):
+    im = Image.open(f"docs/assets/{name}.png").convert("RGB")
+    panel = Image.new("RGB", (600, 600), im.getpixel((0, 0)))
+    panel.paste(im.resize((600, 450), Image.LANCZOS), (0, 75))
+    quartet.paste(panel, (i * 600, 0))
+quartet.save("docs/assets/calibration-quartet.png", optimize=True)
 PY
 ```
 
 Left to right: 20 mm calibration cube, temperature tower with all
-seven embossed labels (190–220) legible, and the tolerance test in
-its Both preview (hole plate in front, pin strip behind).
+seven embossed labels (190-220) legible, the tolerance test in
+its Both preview (hole plate in front, pin strip behind), and the
+five first-layer pads (center plus four quadrants).
 
 ### model-*.png (960 × 720 each)
 
 Per-model preview renders for the catalog site cards
 (`scripts/build_site.py` reads the paths from `models.json`). Same
-preview mode and 60°/35° camera as the calibration trio, one model
-per image at the trio's per-panel distances; the ZenDrive card
+preview mode and 60°/35° camera as the calibration quartet, one
+model per image at per-model distances; the ZenDrive card
 reuses `hero-assembled.png` instead of a fourth capture.
 
 ```sh
@@ -301,3 +299,18 @@ xvfb-run -a openscad --export-format png --imgsize=960,720 \
 - `lid-section.svg`: dimensioned cross-section through the groove.
 - `export-demo.gif`: a real terminal run of `./scripts/export_stl.sh`
   ending in the six PASS lines (record, do not stage the text).
+
+## Planned visuals (not yet captured)
+
+Content work, not convergence; listed here so the specs survive
+outside README source comments:
+
+- `tolerance-closeup.png` — tolerance plate with a pin station
+  engaged (or the Both preview cropped to one station, label
+  readable), for the README's flip-the-strip paragraph.
+- `lid-section.svg` — cross-section through the ZenDrive groove
+  showing wall, groove floor, lid, divider top, and the 0.4 mm
+  sliding tolerance, for the lid-first warning.
+- `export-demo.gif` — a real terminal run of
+  `./scripts/export_stl.sh` ending in the PASS lines, for the
+  README verification command. The one with real reader value.

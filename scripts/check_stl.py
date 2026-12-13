@@ -3,11 +3,15 @@
 
 Checks, per file: the file exists and is non-empty, it parses as STL
 (binary or ASCII), its bounding box matches the expected dimensions
-for that model within 0.1 mm, and its mesh is closed (every undirected
-edge is shared by exactly two triangles). A closed mesh is what a
-slicer needs; the bounding-box check is what catches a part rendered
-with the wrong part selector, a doubled translation, or a label
-buried inside its block.
+for that model (tolerance 0.1 mm, scaled down on thin axes so a
+0.2 mm first-layer pad cannot pass at half or double height), and
+its mesh is closed (every undirected edge is shared by exactly two
+triangles). A closed mesh is what a slicer needs; the bounding-box
+check is what catches a part rendered with the wrong part selector,
+a doubled translation, or a label buried inside its block. STLs in
+the directory that the manifest does not list also fail: an
+unexpected file is either stale output or a model added to the
+directory but not the manifest, and neither should pass silently.
 
 Usage: python3 scripts/check_stl.py [stl-dir]
 The directory defaults to openscad_scripts/stls under the repo root.
@@ -19,10 +23,22 @@ from __future__ import annotations
 import json
 import struct
 import sys
+import time
 from collections import Counter
 from pathlib import Path
 
 TOLERANCE_MM = 0.1
+
+
+def axis_tolerance(expected_size: float) -> float:
+    """Bounding-box tolerance for one axis, in millimetres.
+
+    A flat 0.1 mm is 50% of the first-layer test's 0.2 mm pad
+    height, so thin axes scale down: 5% of the expected size,
+    floored at 0.01 mm (float32 STL coordinates are exact well
+    below that at these magnitudes) and capped at TOLERANCE_MM.
+    """
+    return min(TOLERANCE_MM, max(0.01, 0.05 * abs(expected_size)))
 
 # (min_x, min_y, min_z), (max_x, max_y, max_z), in millimetres.
 EXPECTED = {
@@ -108,7 +124,8 @@ def check_file(path: Path, expected_min, expected_max) -> list[str]:
     """Check one STL file; return a list of error strings (empty = pass).
 
     Checks, in order: the file exists and is non-empty, it parses,
-    its bounding box matches the expected box within TOLERANCE_MM,
+    its bounding box matches the expected box within the per-axis
+    tolerance (see axis_tolerance),
     and every edge is shared by exactly two triangles (closed mesh).
     On success it prints a PASS line; it never raises for a bad file.
     """
@@ -126,13 +143,17 @@ def check_file(path: Path, expected_min, expected_max) -> list[str]:
     vertices = [v for tri in triangles for v in tri]
     actual_min = tuple(min(v[i] for v in vertices) for i in range(3))
     actual_max = tuple(max(v[i] for v in vertices) for i in range(3))
+    tolerances = [
+        axis_tolerance(hi - lo)
+        for lo, hi in zip(expected_min, expected_max)
+    ]
     for axis, (actual, expected) in enumerate(zip(actual_min, expected_min)):
-        if abs(actual - expected) > TOLERANCE_MM:
+        if abs(actual - expected) > tolerances[axis]:
             errors.append(
                 f"{path.name}: bbox min axis {axis} is {actual}, expected {expected}"
             )
     for axis, (actual, expected) in enumerate(zip(actual_max, expected_max)):
-        if abs(actual - expected) > TOLERANCE_MM:
+        if abs(actual - expected) > tolerances[axis]:
             errors.append(
                 f"{path.name}: bbox max axis {axis} is {actual}, expected {expected}"
             )
@@ -180,7 +201,7 @@ def main(argv: list[str]) -> int:
     process exit code: 0 when every expected file passes, 1 otherwise.
     It also fails if models.json and EXPECTED disagree about which
     files exist (drift between the render list and the verification
-    list). Extra STLs in the directory itself are still not checked.
+    list), and on any STL in the directory the manifest does not list.
     """
     stl_dir = Path(argv[1]) if len(argv) > 1 else (
         Path(__file__).resolve().parent.parent / "openscad_scripts" / "stls"
@@ -201,10 +222,34 @@ def main(argv: list[str]) -> int:
                 "manifest/EXPECTED mismatch: manifest-only "
                 f"{manifest_only}, EXPECTED-only {expected_only}"
             )
-    for name, (expected_min, expected_max) in EXPECTED.items():
+    if stl_dir.is_dir():
+        unexpected = sorted(
+            path.name
+            for path in stl_dir.iterdir()
+            if path.is_file()
+            and path.suffix.lower() == ".stl"
+            and path.name not in EXPECTED
+        )
+        for name in unexpected:
+            errors.append(f"unexpected STL not in models.json: {name}")
+    started = time.monotonic()
+    total = len(EXPECTED)
+    for index, (name, (expected_min, expected_max)) in enumerate(
+        EXPECTED.items(), start=1
+    ):
+        print(f"[{index}/{total}] checking {name}")
         errors.extend(check_file(stl_dir / name, expected_min, expected_max))
+    elapsed = time.monotonic() - started
     for error in errors:
         print(f"FAIL {error}", file=sys.stderr)
+    if errors:
+        print(
+            f"Checked {total} STLs in {elapsed:.1f}s: "
+            f"{len(errors)} failure(s)",
+            file=sys.stderr,
+        )
+    else:
+        print(f"Checked {total} STLs in {elapsed:.1f}s: all passed")
     return 1 if errors else 0
 
 

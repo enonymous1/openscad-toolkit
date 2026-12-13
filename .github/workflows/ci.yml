@@ -14,14 +14,18 @@ concurrency:
   cancel-in-progress: true
 
 jobs:
+  check:
+    uses: ./.github/workflows/check.yml
+
   render:
+    name: Render and verify every model
+    needs: check
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v7
-      - name: Validate models.json
-        run: python3 -m json.tool models.json > /dev/null
-      - name: Run unit tests (checker + manifest drift guard)
-        run: python3 -m unittest discover tests -v
+      - uses: actions/setup-python@v7
+        with:
+          python-version: "3.12"
       - name: Install OpenSCAD and the lid engraving font
         # fonts-liberation provides Liberation Sans Bold, which the
         # ZenDrive lid engraving asks for by name. Without it OpenSCAD
@@ -39,16 +43,4 @@ jobs:
       - name: Render all models
         run: ./scripts/export_stl.sh
       - name: Verify STL bounding boxes and closed meshes
-        run: python3 scripts/check_stl.py openscad_scripts/stls
-      - name: Validate printer profile JSON
-        run: python3 -m json.tool profiles/bambu_p1s_profile.sample.json > /dev/null
-      - name: Build the catalog site (Pages front-end check)
-        run: python3 scripts/build_site.py --out-dir _site
-      - name: Fail if generated artifacts are tracked
-        run: |
-          tracked="$(git ls-files '*.stl' '*.pdf' '*.gcode' '*.3mf' || true)"
-          if [ -n "$tracked" ]; then
-            echo "Generated artifacts must not be committed:" >&2
-            echo "$tracked" >&2
-            exit 1
-          fi
+        run: python scripts/check_stl.py openscad_scripts/stls

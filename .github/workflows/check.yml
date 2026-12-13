@@ -1,0 +1,55 @@
+name: Check
+
+# Reusable validation job, called by ci.yml (push/PR), pages.yml
+# (validate), and release.yml. Keeping the steps here, in one
+# place, is what stops the workflows from drifting apart when a
+# check is added or a version is bumped. See docs/workflows.md.
+#
+# The Python matrix proves the README's 3.9 floor instead of
+# promising it untested: the full test suite runs on 3.9 (the
+# floor) and 3.12 (current). Lint runs once, on 3.12. Rendering
+# stays in the calling workflows, once per pipeline.
+
+on:
+  workflow_call:
+
+permissions:
+  contents: read
+
+jobs:
+  check:
+    name: Check (Python ${{ matrix.python-version }})
+    runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        python-version: ["3.9", "3.12"]
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-python@v7
+        with:
+          python-version: ${{ matrix.python-version }}
+      - name: Validate models.json
+        run: python -m json.tool models.json > /dev/null
+      - name: Run unit tests (checker, manifest, site, screenshots)
+        run: python -m unittest discover tests -v
+      - name: Validate printer profile JSON
+        run: python -m json.tool profiles/bambu_p1s_profile.sample.json > /dev/null
+      - name: Build the catalog site (Pages front-end check)
+        run: python scripts/build_site.py --out-dir _site
+      - name: Fail if generated artifacts are tracked
+        run: |
+          tracked="$(git ls-files '*.stl' '*.pdf' '*.gcode' '*.3mf' || true)"
+          if [ -n "$tracked" ]; then
+            echo "Generated artifacts must not be committed:" >&2
+            echo "$tracked" >&2
+            exit 1
+          fi
+      - name: Install ruff (pinned)
+        # Pinned so an upstream ruff release cannot turn CI red on
+        # a change that has nothing to do with it.
+        if: matrix.python-version == '3.12'
+        run: pip install ruff==0.17.6
+      - name: Lint Python scripts and tests
+        if: matrix.python-version == '3.12'
+        run: ruff check --no-cache scripts/ tests/

@@ -12,8 +12,9 @@ _site/
 *.bbl
 *.bambu
 
-# Python (scripts/check_stl.py)
+# Python (scripts/, tests/, ruff)
 __pycache__/
+.ruff_cache/
 *.py[cod]
 .venv/
 venv/

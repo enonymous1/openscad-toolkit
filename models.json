@@ -3,6 +3,7 @@
     {
       "name": "Calibration cube",
       "category": "Calibration",
+      "status": "calibration",
       "summary": "20 mm cube for checking dimensions and flow. Print it first; measure all three axes before trusting any fitting part.",
       "source": "openscad_scripts/examples/calibration_cube.scad",
       "image": "docs/assets/model-calibration-cube.png",
@@ -16,6 +17,7 @@
     {
       "name": "Temperature tower",
       "category": "Calibration",
+      "status": "calibration",
       "summary": "Seven stacked sections labeled 190–220 °C. Print it with a temperature change per section to pick a temperature for a filament.",
       "source": "openscad_scripts/examples/temperature_tower.scad",
       "image": "docs/assets/model-temperature-tower.png",
@@ -29,6 +31,7 @@
     {
       "name": "Tolerance test",
       "category": "Calibration",
+      "status": "calibration",
       "summary": "Hole plate plus pin strip, clearances −0.2 to +0.4 mm. Flip the pin strip face-down onto the plate; clearance is the diametral play (hole diameter = pin diameter + clearance). Align the strip to the hole row by eye — the test is not self-locating.",
       "source": "openscad_scripts/examples/tolerance_test.scad",
       "image": "docs/assets/model-tolerance-test.png",
@@ -47,6 +50,7 @@
     {
       "name": "ASUS ZenDrive U9M storage box",
       "category": "Storage",
+      "status": "render-verified",
       "summary": "Sliding-lid storage box for the ASUS ZenDrive U9M (SDRW-08U9M-U), with a cable cavity and an engraved lid. Verify the dimensions against your own drive before printing.",
       "warning": "Lid fit is render-verified only and has not been test-printed yet. Print the lid first and check that it slides in the groove before committing to the full box.",
       "source": "openscad_scripts/zendrive_u9m_box/zendrive_u9m_box.scad",
@@ -66,6 +70,7 @@
     {
       "name": "Sleeved trading-card tray",
       "category": "Storage",
+      "status": "render-verified",
       "summary": "3 × 2 sorting tray for single-sleeved standard cards (MTG-sized, about 66 × 91 mm in a sleeve). Each cell holds roughly 8–12 cards on a 2 mm lip, with a wide push-out hole underneath so a finger pushes the whole stack out. Chunky 8 mm outer border, 5 mm inner walls; grid, borders, lip, and slot size are all Customizer parameters.",
       "warning": "Fit is render-verified only and has not been test-printed yet. Print a 1 × 1 grid first (85 × 110 mm) and check your sleeves drop in and push out before committing to the full tray.",
       "source": "openscad_scripts/card_tray/card_tray.scad",
@@ -80,6 +85,7 @@
     {
       "name": "Stackable figure storage box",
       "category": "Storage",
+      "status": "render-verified",
       "summary": "3 × 2 grid box for small vinyl figures (Blizzard Mystery Mini sized, up to about 60 mm across and 76 mm tall). The lid snaps onto the box rim and carries a locating rail on top, so units stack box, lid, box. Grid, cell size, and fit are all Customizer parameters.",
       "warning": "Snap fit is render-verified only and has not been test-printed yet. Print a 1 × 1 box and lid first and check the click before committing to a full box.",
       "source": "openscad_scripts/figure_box/figure_box.scad",
@@ -99,6 +105,7 @@
     {
       "name": "CD/DVD spindle box",
       "category": "Storage",
+      "status": "render-verified",
       "summary": "Storage canister for 25 standard 120 mm discs on a center spindle (80 mm mini discs via the disc_size selector), with rounded finger slots for gripping the stack and a deep lid whose skirt covers the slots completely when closed. Capacity, disc size, and fit are Customizer parameters.",
       "warning": "Lid rib fit is render-verified only and has not been test-printed yet. Print a short base ring and the lid first and check the engagement.",
       "source": "openscad_scripts/cd_box/cd_box.scad",
@@ -118,6 +125,7 @@
     {
       "name": "Mason jar lid dispenser",
       "category": "Storage",
+      "status": "render-verified",
       "summary": "Gravity-fed tower for flat canning lids (regular mouth at the defaults, wide mouth by parameter): the bottom lid vends out the front slot with a push from the back finger slot, past detent ribs that hold the stack otherwise.",
       "warning": "Vend action is render-verified only and has not been test-printed yet. Print a short tower and try a handful of real lids first; flat lids nest, so tune slot clearance and detent protrusion to yours.",
       "source": "openscad_scripts/jar_lid_dispenser/jar_lid_dispenser.scad",
@@ -132,6 +140,7 @@
     {
       "name": "Stackable mini CD plate",
       "category": "Storage",
+      "status": "render-verified",
       "summary": "Flat plate holding four 80 mm mini CDs in a 2 x 2 grid, each snapped onto a flex hub. Corner posts with alignment nibs stack plates at a 6 mm pitch, clearing the discs below.",
       "warning": "Hub snap feel is render-verified only and has not been test-printed yet. Print one plate and snap real mini CDs on and off before printing a stack.",
       "source": "openscad_scripts/mini_cd_plate/mini_cd_plate.scad",
@@ -146,6 +155,7 @@
     {
       "name": "Business card phone stand",
       "category": "Everyday carry",
+      "status": "render-verified",
       "summary": "Wallet-sized 85 x 54 mm card that prints in place: snap the inner leg out of the frame, slot it into the frame edge, and the two pieces form an easel stand with a cradle notch.",
       "warning": "Slot fit and stand stability are render-verified only and have not been test-printed yet. Print one card and try it with a real phone first.",
       "source": "openscad_scripts/phone_stand_card/phone_stand_card.scad",
@@ -160,6 +170,7 @@
     {
       "name": "Snapping money box",
       "category": "Everyday carry",
+      "status": "render-verified",
       "summary": "Slim cash box sized to a US dollar bill with a snap-on lid. Segmented diamond snap ridges inside the long walls engage grooves in the lid plug.",
       "warning": "Snap force is render-verified only and has not been test-printed yet. Print box and lid once in PETG and check the snap first.",
       "source": "openscad_scripts/money_box/money_box.scad",
@@ -179,6 +190,7 @@
     {
       "name": "Credit card wallet",
       "category": "Everyday carry",
+      "status": "render-verified",
       "summary": "Minimalist rigid wallet for three cards. Grip ribs inside the side walls clamp the card edges by wall flex; front window and thumb cutout push cards back out.",
       "warning": "Grip force is render-verified only and has not been test-printed yet. Print one in PETG and check with real cards first.",
       "source": "openscad_scripts/card_wallet/card_wallet.scad",
@@ -193,6 +205,7 @@
     {
       "name": "Push wallet, 10 cards",
       "category": "Everyday carry",
+      "status": "render-verified",
       "summary": "Upright-printing rigid wallet for ten cards: finger slot pushes the stack up, retention lips click over the mouth, hidden leaf springs grip the card edges.",
       "warning": "Spring grip and lip click are render-verified only and have not been test-printed yet. Print one in PETG and check with real cards, full and partial stack, first.",
       "source": "openscad_scripts/push_wallet/push_wallet.scad",
@@ -207,6 +220,7 @@
     {
       "name": "Envelope bill case",
       "category": "Everyday carry",
+      "status": "render-verified",
       "summary": "Top-loading rigid envelope pocket for about 50 US bills with a snap cap retained by compliant ribs and a shallow V groove echoing an envelope flap.",
       "warning": "Cap retention is render-verified only and has not been test-printed yet. Print body and cap once and check the cap grip first.",
       "source": "openscad_scripts/envelope_case/envelope_case.scad",
@@ -226,6 +240,7 @@
     {
       "name": "Infinity cube fidget",
       "category": "Fidget",
+      "status": "render-verified",
       "summary": "Eight 20 mm cubelets connected in a cycle by eight print-in-place barrel hinges with captive pins, folding inside-out endlessly. The one toy in the toolkit.",
       "warning": "Hinge freedom is render-verified only and has not been test-printed yet. Print one cube and work the hinges free gently first.",
       "source": "openscad_scripts/infinity_cube/infinity_cube.scad",
@@ -240,6 +255,7 @@
     {
       "name": "Parts soak tube",
       "category": "Workshop",
+      "status": "render-verified",
       "summary": "Tall watertight tube with snap lid and fill-line groove for soaking a long part in solvent. Defaults suit a part about 42 mm across and 215 mm long; diameter, length, and clearance are parameters.",
       "warning": "Watertightness is render-verified only and has not been test-printed yet. Print a short tube in PETG and water-test it overnight before trusting it with solvent.",
       "source": "openscad_scripts/soak_tube/soak_tube.scad",
@@ -259,6 +275,7 @@
     {
       "name": "Honeycomb wall panel",
       "category": "Workshop",
+      "status": "render-verified",
       "summary": "Parametric honeycomb storage panel (200 x 200 mm default, any size to the build plate) with countersunk border mounting holes and a friction-fit hook. Generic system, not HSW-compatible.",
       "warning": "Hook plug fit is render-verified only and has not been test-printed yet. Print a small panel and one hook and check the fit before committing to a wall.",
       "source": "openscad_scripts/honeycomb_panel/honeycomb_panel.scad",
@@ -278,6 +295,7 @@
     {
       "name": "Paper cup dispenser",
       "category": "Storage",
+      "status": "render-verified",
       "summary": "Freestanding top-loading cup dispenser: tube with detent ring on a three-column stand, bottom cup vends with a downward pull. Defaults suit 9 oz cups; lip diameter is the key parameter.",
       "warning": "Vend action is render-verified only and has not been test-printed yet. Print the tube short and vend real cups before committing to full height.",
       "source": "openscad_scripts/cup_dispenser/cup_dispenser.scad",
@@ -297,6 +315,7 @@
     {
       "name": "Toy track connector",
       "category": "Fidget",
+      "status": "render-verified",
       "summary": "Flat connector plate joining two lengths of 1:64 toy car track, with locking ridges and a center flex groove. Dimensions are nominal and unverified; tab width and thickness are parameters to tune to your track.",
       "warning": "Dimensions are nominal and unverified -- no original connector was measured. Treat the first print as a measuring tool and tune tab width, thickness, and ridge height to your track.",
       "source": "openscad_scripts/track_connector/track_connector.scad",
@@ -311,6 +330,7 @@
     {
       "name": "First-layer test",
       "category": "Calibration",
+      "status": "test-printed",
       "summary": "Five 24 × 24 mm single-layer pads — center plus four quadrants — for checking first-layer and bed-leveling consistency across the plate, e.g. after a hotend swap. Slice with the initial layer height equal to the pad height (0.2 mm at the defaults), no brim, bed leveling on. Test-printed successfully on a Bambu P1S (0.4 mm hardened steel, textured PEI, PLA Basic).",
       "source": "openscad_scripts/examples/first_layer_test.scad",
       "image": "docs/assets/model-first-layer-test.png",

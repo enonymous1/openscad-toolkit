@@ -98,13 +98,18 @@ while IFS=$'\t' read -r _source _file _define; do
     [ -n "$_file" ] && rm -f "$OUT_DIR/$_file"
 done <<< "$RENDERS"
 
+TOTAL="$(printf '%s\n' "$RENDERS" | grep -c .)"
+INDEX=0
+STARTED=$SECONDS
+
 render() {
     local source="$1" output="$2" define="${3:-}"
     if [ ! -f "$REPO_ROOT/$source" ]; then
         echo "error: source not found: $REPO_ROOT/$source" >&2
         exit 1
     fi
-    echo "Rendering $source -> $output"
+    INDEX=$((INDEX + 1))
+    echo "[$INDEX/$TOTAL] Rendering $source -> $output"
     # Delete any previous output first: a failed render must never
     # leave yesterday's STL in place to be sliced by mistake.
     rm -f "$output"
@@ -120,7 +125,7 @@ while IFS=$'\t' read -r source file define; do
     render "$source" "$OUT_DIR/$file" "$define"
 done <<< "$RENDERS"
 
-echo "Done. STLs are in $OUT_DIR."
+echo "Done. Rendered $TOTAL STLs in $((SECONDS - STARTED))s. STLs are in $OUT_DIR."
 
 if [ "$SKIP_CHECK" -eq 1 ]; then
     echo "warning: STL bounding-box checks skipped (--skip-check). STLs are unverified." >&2

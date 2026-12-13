@@ -9,6 +9,8 @@ runs anywhere CI runs.
 Run from the repo root: python3 -m unittest discover tests -v
 """
 
+import contextlib
+import io
 import struct
 import sys
 import tempfile
@@ -96,6 +98,26 @@ class CheckFileTest(unittest.TestCase):
         path = self.write("junk.stl", b"this is not an stl file\n")
         errors = check_stl.check_file(path, BBOX_MIN, BBOX_MAX)
         self.assertTrue(any("no triangles parsed" in e for e in errors), errors)
+
+    def test_thin_axis_tolerance_scales_down(self):
+        # The first-layer pad is 0.2 mm tall; a flat 0.1 mm
+        # tolerance would pass it at half or double height.
+        self.assertAlmostEqual(check_stl.axis_tolerance(0.2), 0.01)
+        self.assertEqual(check_stl.axis_tolerance(184.0), 0.1)
+        self.assertAlmostEqual(check_stl.axis_tolerance(1.6), 0.08)
+        path = self.write("thin.stl", binary_stl(TRIS))
+        errors = check_stl.check_file(
+            path, (0.0, 0.0, 0.0), (1.0, 1.0, 0.2))
+        self.assertTrue(any("bbox" in e for e in errors), errors)
+
+    def test_unexpected_stl_fails_main(self):
+        # An STL the manifest does not list is stale output or an
+        # unlisted model; either way it must not pass silently.
+        self.write("surprise.stl", binary_stl(TRIS))
+        with contextlib.redirect_stdout(io.StringIO()), \
+                contextlib.redirect_stderr(io.StringIO()):
+            result = check_stl.main(["check_stl.py", str(self.dir)])
+        self.assertEqual(result, 1)
 
     def test_missing_file(self):
         errors = check_stl.check_file(

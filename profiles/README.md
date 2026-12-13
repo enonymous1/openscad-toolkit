@@ -16,7 +16,8 @@ Suggested workflow:
 3. Save and name the profile (for example, "P1S - Starter PLA").
 4. Tune the profile by printing the calibration examples in
    `openscad_scripts/examples/`: the calibration cube, the tolerance
-   test, and the temperature tower.
+   test, the temperature tower, and the five-pad first-layer test
+   (first-layer and bed-leveling consistency across the plate).
 
 The values are starting points taken from the manufacturer's published
 specifications and the reference in `printer_information/bambu_p1s.md`.
