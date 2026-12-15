@@ -292,6 +292,21 @@ xvfb-run -a openscad --export-format png --imgsize=960,720 \
   openscad_scripts/examples/first_layer_test.scad
 ```
 
+### model-vive-xr-elite-dock.png (960 × 720)
+
+Catalog card render for the VIVE XR Elite dock tray, Assembled
+view (base with visor saddle and cradle channel, orange
+controller wings tabbed into both sides); 55°/35° camera,
+distance 760 to frame the 372 × 246 mm assembly.
+
+```sh
+xvfb-run -a openscad --export-format png --imgsize=960,720 \
+  -D 'part_to_render="Assembled"' \
+  --camera=0,0,10,55,0,35,760 \
+  -o docs/assets/model-vive-xr-elite-dock.png \
+  openscad_scripts/vive_xr_elite_dock/vive_xr_elite_dock.scad
+```
+
 ## Planned, not yet captured
 
 - `tolerance-closeup.png`: one tolerance station engaged (needs a

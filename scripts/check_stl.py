@@ -79,6 +79,12 @@ EXPECTED = {
     "cup_dispenser-stand.stl": ((-60.0, -60.0, 0.0), (60.0, 60.0, 127.0)),
     # Height includes the locking ridges.
     "track_connector.stl": ((0.0, 0.0, 0.0), (52.0, 30.0, 3.1)),
+    # Dock base footprint is the tray plate; height is the saddle
+    # blocks. Wing width includes the joinery tabs. Coupon height
+    # is the saddle profile blocks.
+    "vive_xr_elite_dock-base.stl": ((-106.0, -123.0, 0.0), (106.0, 123.0, 28.1)),
+    "vive_xr_elite_dock-wing.stl": ((-60.0, -98.0, 0.0), (40.0, 98.0, 21.0)),
+    "vive_xr_elite_dock-coupon.stl": ((-100.0, -64.0, 0.0), (100.0, 64.0, 28.1)),
 }
 
 

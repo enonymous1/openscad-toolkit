@@ -8,15 +8,16 @@
 
 Parametric OpenSCAD models, calibration prints, and render-and-verify
 tooling for the Bambu Lab P1S. Everything is designed in millimeters.
-Twenty models in five groups:
+Twenty-one models in five groups:
 
 - **Calibration** — a 20 mm cube, a temperature tower, a
   tolerance test, and a five-pad first-layer test.
 - **Storage** — a sliding-lid box for the ASUS ZenDrive U9M, a
   sorting tray for sleeved trading cards, a stackable figure
   storage box, a CD/DVD spindle box (mini preset included), a
-  mason jar lid dispenser, a stackable mini CD plate, and a
-  freestanding paper cup dispenser.
+  mason jar lid dispenser, a stackable mini CD plate, a
+  freestanding paper cup dispenser, and a modular desktop dock
+  tray for the HTC VIVE XR Elite with both controllers.
 - **Everyday carry** — a business card phone stand, a snapping
   money box, two credit card wallets (3-card grip and 10-card
   push), and an envelope bill case.
@@ -103,7 +104,7 @@ On Linux / macOS:
 ./scripts/export_stl.sh
 ```
 
-A successful run ends with twenty-nine `PASS` lines, one per STL. Generated
+A successful run ends with thirty-two `PASS` lines, one per STL. Generated
 STLs land in `openscad_scripts/stls/` and are not committed.
 
 ## Models
@@ -137,6 +138,7 @@ is stated in each row.
 | Paper cup dispenser, freestanding | `openscad_scripts/cup_dispenser/cup_dispenser.scad` | Tube Ø98.8 × 230 mm at the defaults (footprint is the resting flange); stand Ø120 × 127 mm; cup lip diameter and tube height are Customizer parameters |
 | Toy track connector | `openscad_scripts/track_connector/track_connector.scad` | 52 × 30 × 3.1 mm at the defaults (height includes locking ridges); dimensions nominal and unverified, tab width/thickness are Customizer parameters |
 | Infinity cube fidget | `openscad_scripts/infinity_cube/infinity_cube.scad` | 40.6 mm cubelets block at the defaults (43.4 mm over hinge barrels); cubelet size and hinge clearance are Customizer parameters |
+| VIVE XR Elite desktop dock tray | `openscad_scripts/vive_xr_elite_dock/vive_xr_elite_dock.scad` | Base 212 × 246 × 28.1 mm; wing 100 × 196 × 21 mm (width includes joinery tabs, print two); fit coupon 200 × 128 × 28.1 mm; dimensions nominal and unverified, headset/controller sizes and joinery fit are Customizer parameters |
 
 Also included: a Bambu P1S quick reference and OpenSCAD best
 practices (`printer_information/bambu_p1s.md`), and a starter print
@@ -357,6 +359,15 @@ Python 3.9 floor.
   cube and work the hinges free gently before printing
   gifts.** Brim recommended.
 
+- The VIVE XR Elite dock tray's dimensions are nominal and
+  unverified — HTC does not publish the headset's or
+  controllers' outer dimensions. **Print the coupon first and
+  check the visor saddle, cradle channel, and controller cup
+  against your headset, then tune the size parameters before
+  printing the base and two wings.** PETG for the base
+  (constant load, charging warmth), flat on the bed, no
+  supports; a brim helps the large thin base.
+
 - Bambu Lab's manuals are not included in this repo. The P1S
   reference here summarizes the manufacturer's published
   specifications; consult the official documentation for the full
@@ -374,12 +385,12 @@ source, not a service. "Shipping" here means:
    model on Ubuntu, checks bounding boxes and closed meshes, validates
    the profile JSON, and fails if any generated artifact is tracked.
 2. Add a CHANGELOG entry, then tag the release and push the tag
-   (`git tag v2.18.0`, then `git push origin v2.18.0`). The release
+   (`git tag v2.19.0`, then `git push origin v2.19.0`). The release
    workflow (`.github/workflows/release.yml`) checks the tag against
    the newest CHANGELOG heading, re-runs the shared checks and the
    render pipeline, and publishes a GitHub Release with a source
    zip and `SHA256SUMS.txt`. Prove a changed release workflow with
-   an `-rc` tag first (`v2.18.0-rc.1`, published as a prerelease),
+   an `-rc` tag first (`v2.19.0-rc.1`, published as a prerelease),
    check the
    assets, then tag the real release on the same commit. Tags, not
    the README, are the version of record. See `docs/workflows.md`
@@ -416,7 +427,8 @@ openscad-toolkit/
 │   ├── honeycomb_panel/    # Honeycomb wall panel + hook
 │   ├── cup_dispenser/      # Paper cup dispenser + stand
 │   ├── track_connector/    # Toy track connector
-│   └── infinity_cube/      # Infinity cube fidget
+│   ├── infinity_cube/      # Infinity cube fidget
+│   └── vive_xr_elite_dock/ # VIVE XR Elite desktop dock tray
 ├── printer_information/    # Bambu Lab P1S reference
 ├── profiles/               # Starter print profile (mapping reference)
 ├── scripts/                # STL export, STL checks, catalog site builder
@@ -487,7 +499,9 @@ with not-test-printed warnings carried along. 2.12.1
 (2026-12-07) refreshed this README (badges, grouped model
 list) and added `screenshots/` with real captures of the
 catalog, viewer, and About page. 2.13.0 (2026-12-08) added
-the parts soak tube: snap lid, fill-line groove, flared base. 2.14.0 (2026-12-08) added the generic honeycomb wall panel with friction-fit hook. 2.15.0 (2026-12-08) added the freestanding paper cup dispenser. 2.16.0 (2026-12-08) added the toy track connector with nominal, unverified dimensions. 2.17.0 (2026-12-13) added the five-pad first-layer test, test-printed on the P1S after a hardened steel hotend swap. 2.18.0 (2026-12-13) was a convergence batch with no model changes: Light/Dark/Auto theme picker with themed scrollbars and site chrome (skip link, favicon, social meta, 404/robots/sitemap, cache-busted assets), viewer pinch zoom and keyboard control, fresh four-shot screenshots with manifest, explicit model status in the manifest, stronger checker/manifest guards, Python 3.9 + 3.12 CI matrix with pinned ruff, a shared validate workflow for CI/Pages/release, and SECURITY/CONTRIBUTING. See
+the parts soak tube: snap lid, fill-line groove, flared base. 2.14.0 (2026-12-08) added the generic honeycomb wall panel with friction-fit hook. 2.15.0 (2026-12-08) added the freestanding paper cup dispenser. 2.16.0 (2026-12-08) added the toy track connector with nominal, unverified dimensions. 2.17.0 (2026-12-13) added the five-pad first-layer test, test-printed on the P1S after a hardened steel hotend swap. 2.18.0 (2026-12-13) was a convergence batch with no model changes: Light/Dark/Auto theme picker with themed scrollbars and site chrome (skip link, favicon, social meta, 404/robots/sitemap, cache-busted assets), viewer pinch zoom and keyboard control, fresh four-shot screenshots with manifest, explicit model status in the manifest, stronger checker/manifest guards, Python 3.9 + 3.12 CI matrix with pinned ruff, a shared validate workflow for CI/Pages/release, and SECURITY/CONTRIBUTING. 2.19.0 (2026-12-15) added the
+VIVE XR Elite desktop dock tray: modular base plus controller
+wings, nominal unverified dimensions, fit coupon first. See
 `CHANGELOG.md`
 for what changed in each version.
 

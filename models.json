@@ -340,6 +340,30 @@
           "file": "first_layer_test.stl"
         }
       ]
+    },
+    {
+      "name": "VIVE XR Elite desktop dock tray",
+      "category": "Storage",
+      "status": "render-verified",
+      "summary": "Low modular tray for an HTC VIVE XR Elite stored assembled with its battery cradle, plus both controllers in side wings that tab into the base. Wide U saddles with pad recesses, USB-C cable slots, cradle vent slots, and a fit coupon with all three contact profiles. Dimensions are nominal and unverified -- HTC does not publish them -- so print the coupon first and tune the parameters to your headset.",
+      "warning": "Fit is render-verified only and has not been test-printed yet, and the dimensions are nominal and unverified. Print the coupon first and check the visor saddle, cradle channel, and controller cup against your headset before committing to the full tray.",
+      "source": "openscad_scripts/vive_xr_elite_dock/vive_xr_elite_dock.scad",
+      "image": "docs/assets/model-vive-xr-elite-dock.png",
+      "image_alt": "Rendered VIVE XR Elite dock tray: base with visor saddle and cradle channel, orange controller wings tabbed into both sides",
+      "outputs": [
+        {
+          "file": "vive_xr_elite_dock-base.stl",
+          "define": "part_to_render=\"Base\""
+        },
+        {
+          "file": "vive_xr_elite_dock-wing.stl",
+          "define": "part_to_render=\"Wing\""
+        },
+        {
+          "file": "vive_xr_elite_dock-coupon.stl",
+          "define": "part_to_render=\"Coupon\""
+        }
+      ]
     }
   ]
 }

@@ -1,5 +1,22 @@
 # Changelog
 
+## 2.19.0 — 2026-12-15
+
+- VIVE XR Elite desktop dock tray (21st model, Storage): low
+  modular tray storing the headset assembled with its battery
+  cradle, plus both controllers in side wings that tab into the
+  base edge with a compliant-rib detent (print the wing twice,
+  rotate one 180 degrees). Wide U visor saddle with a center
+  nose/gasket gap, channel rest under the cradle with vent
+  slots, foam/rubber pad recesses, USB-C cable slots with
+  strain-relief bridges, rubber-foot recesses, and a fit coupon
+  carrying all three contact profiles. Dimensions are nominal
+  and unverified — HTC does not publish them — so the coupon
+  prints first and the size parameters tune to the real unit.
+  Render-verified only, not test-printed.
+- Per-repo `AGENTS.md` added (delta over the workspace rules:
+  exact gate commands, manifest/checker invariants).
+
 ## 2.18.0 — 2026-12-13
 
 Convergence batch: no model changes. The catalog and tooling
