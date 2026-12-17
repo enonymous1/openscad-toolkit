@@ -1,5 +1,26 @@
 # Changelog
 
+## 2.20.0: 2026-12-17
+
+- Card tray redesigned in place as a shallow photo and sorting
+  tray (same model, new defaults, feature toggles added): 70 x
+  95 mm slots fitting raw through double-sleeved standard cards
+  (toploaders still excluded), 3.5 mm wall above a 1.2 mm floor,
+  4 mm outer border, 3 mm dividers, 224 x 201 x 4.7 mm overall.
+  New: reference-corner alignment pads (69 x 94 mm effective
+  opening) to square cards up for a phone photo, a thumb scoop
+  in the wall above each cell, a ribbed floor (perimeter lip
+  plus two lengthwise ribs, finger opening between them, no
+  solid floor), and engraved cell numbers 1-6 numbered as they
+  read in the photo. A `part_to_render` selector adds a one-cell
+  Coupon output (78 x 103 x 4.7 mm) as the fit gate; export runs
+  now end with thirty-three PASS lines. Previous chunky defaults
+  (69 x 94 mm slot, 5 mm depth, 8 mm outer border, 5 mm inner
+  walls, 1.5 mm floor, 2 mm lip, 233 x 209 x 6.5 mm) are
+  roughly reachable with the old values and the feature toggles
+  off. Render-verified only, not test-printed: print the coupon
+  first with the thickest double-sleeved card.
+
 ## 2.19.0 — 2026-12-15
 
 - VIVE XR Elite desktop dock tray (21st model, Storage): low

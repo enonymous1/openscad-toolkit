@@ -12,7 +12,7 @@
 
 [project]
 name = "openscad-toolkit"
-version = "2.19.0"
+version = "2.20.0"
 description = "Parametric OpenSCAD models, calibration prints, and render-and-verify tooling for the Bambu Lab P1S"
 requires-python = ">=3.9"
 dependencies = []

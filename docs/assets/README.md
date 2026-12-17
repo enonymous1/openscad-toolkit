@@ -87,15 +87,16 @@ xvfb-run -a openscad --export-format png --imgsize=960,720 \
 
 ### model-card-tray.png (960 × 720)
 
-Catalog card render for the sleeved trading-card tray, same preview
-mode and 60°/35° camera; distance 520 to frame the 233 × 209 mm
-tray. The push-out holes read as the pale cell floors — that is the
-background showing through the holes, with the 2 mm lip visible as
-the green ledge around each one.
+Catalog card render for the trading-card photo tray, Tray part,
+same preview mode and 60°/35° camera; distance 500 to frame the
+224 × 201 mm tray. The ribbed floors and central finger openings
+read as the pale cell interiors (background showing through the
+openings), with the thumb scoop dips visible in the wall tops
+and the engraved cell numbers on the walls below each cell.
 
 ```sh
 xvfb-run -a openscad --export-format png --imgsize=960,720 \
-  --camera=0,0,3,60,0,35,520 \
+  --camera=0,0,2,60,0,35,500 -D 'part_to_render="Tray"' \
   -o docs/assets/model-card-tray.png \
   openscad_scripts/card_tray/card_tray.scad
 ```

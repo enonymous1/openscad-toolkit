@@ -104,7 +104,7 @@ On Linux / macOS:
 ./scripts/export_stl.sh
 ```
 
-A successful run ends with thirty-two `PASS` lines, one per STL. Generated
+A successful run ends with thirty-three `PASS` lines, one per STL. Generated
 STLs land in `openscad_scripts/stls/` and are not committed.
 
 ## Models
@@ -123,7 +123,7 @@ is stated in each row.
 | Tolerance test: hole plate + pin strip, clearances −0.2 to +0.4 mm | `openscad_scripts/examples/tolerance_test.scad` | Plate 120 × 30 × 6.6 mm (labels rise 0.6 mm above the 6 mm plate); strip 120 × 16 × 9 mm overall (3 mm strip + 6 mm pins) |
 | First-layer test: five single-layer pads, center + four quadrants | `openscad_scripts/examples/first_layer_test.scad` | 184 × 184 × 0.2 mm at the defaults (24 mm pads, quadrant centers at ±80 mm); plate size, pad size/height, and edge inset are Customizer parameters. Test-printed on a P1S |
 | ASUS ZenDrive U9M storage box with sliding lid | `openscad_scripts/zendrive_u9m_box/zendrive_u9m_box.scad` | Box 150.5 × 175.0 × 21.4 mm; lid 150.5 × 171.6 × 4 mm (including the grip) |
-| Sleeved trading-card sorting tray, 3 × 2 grid (MTG-sized) | `openscad_scripts/card_tray/card_tray.scad` | 233 × 209 × 6.5 mm at the defaults; grid, borders, lip, and slot size are Customizer parameters |
+| Trading-card photo and sorting tray, 3 × 2 grid, up to double-sleeved (MTG-sized) | `openscad_scripts/card_tray/card_tray.scad` | Tray 224 × 201 × 4.7 mm and one-cell coupon 78 × 103 × 4.7 mm at the defaults; grid, borders, slot size, and the alignment pads, thumb scoop, floor ribs, and cell numbers are Customizer parameters |
 | Stackable figure storage box with snap lid, 3 × 2 grid | `openscad_scripts/figure_box/figure_box.scad` | Box 203 × 138.8 × 80 mm (depth includes snap tabs); lid 207.6 × 141 × 24.4 mm; grid, cell size, and fit are Customizer parameters |
 | CD/DVD spindle box, 25 discs (mini preset available) | `openscad_scripts/cd_box/cd_box.scad` | Box Ø127.8 × 39.6 mm; lid Ø134.6 × 37.6 mm (diameter includes grip ribs); `disc_size` selector for standard/mini/custom, capacity and fit are Customizer parameters |
 | Mason jar lid dispenser, regular mouth | `openscad_scripts/jar_lid_dispenser/jar_lid_dispenser.scad` | Ø87.3 × 100 mm at the defaults (footprint is the base flange); lid size, tower height, and detent are Customizer parameters |
@@ -269,15 +269,23 @@ Python 3.9 floor.
   and has not yet been test-printed. **Print the lid first and check
   that it slides in the groove before committing to the full box.**
 
-- The card tray is for single-sleeved standard cards (about
-  66 × 91 mm in a sleeve; the 69 × 94 mm slot gives roughly 1.5 mm
-  of slack per side for easy drop-in). Toploaders do not fit, and
-  the 5 mm depth holds roughly 8–12 cards per cell — a sorting
-  tray, not storage. Its fit is render-verified only so far.
-  **Print a 1 × 1 grid first (85 × 110 mm) and check your sleeves
-  drop in and push out before committing to the full tray.** The
-  full tray is a large, thin footprint: PLA prints as-is, PETG may
-  want a brim against warping. No supports either way.
+- The card tray spreads standard cards face-up, one per cell,
+  so all six read in one phone photo. The 70 × 95 mm slot fits
+  raw, penny-sleeved, single-sleeved, and double-sleeved cards
+  (outer sleeve roughly 66-67 × 91-92 mm); toploaders do not
+  fit. Alignment pads in each cell's reference corner square the
+  card up for the photo, the thumb scoop and the finger opening
+  between the floor ribs get it back out, and the 3.5 mm wall
+  keeps rim shadow out of the picture: a sorting and
+  photographing tray, not storage. Its fit is render-verified
+  only so far, and sleeve outer dimensions vary by brand.
+  **Print the coupon first (78 × 103 mm) and check your thickest
+  double-sleeved card drops in, nudges square, and lifts out
+  before committing to the full tray.** Matte medium gray PLA
+  photographs best (black merges with black card borders, white
+  blows out exposure); the full tray is a large, thin footprint,
+  so PETG may want a brim against warping, and it should be
+  lifted with two hands. No supports either way.
 
 - The figure box defaults (65 mm cells, 78 mm cell height) suit
   figures up to about 60 mm across and 76 mm tall; measure your
@@ -413,7 +421,7 @@ openscad-toolkit/
 │   ├── lib/                # Shared modules/functions (labels, fit, printer, shapes)
 │   ├── examples/           # Calibration and test models
 │   ├── zendrive_u9m_box/   # ZenDrive U9M storage box
-│   ├── card_tray/          # Sleeved trading-card sorting tray
+│   ├── card_tray/          # Trading-card photo and sorting tray
 │   ├── figure_box/         # Stackable figure storage box
 │   ├── cd_box/             # CD/DVD spindle box
 │   ├── jar_lid_dispenser/  # Mason jar lid dispenser

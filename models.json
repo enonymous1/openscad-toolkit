@@ -71,14 +71,19 @@
       "name": "Sleeved trading-card tray",
       "category": "Storage",
       "status": "render-verified",
-      "summary": "3 × 2 sorting tray for single-sleeved standard cards (MTG-sized, about 66 × 91 mm in a sleeve). Each cell holds roughly 8–12 cards on a 2 mm lip, with a wide push-out hole underneath so a finger pushes the whole stack out. Chunky 8 mm outer border, 5 mm inner walls; grid, borders, lip, and slot size are all Customizer parameters.",
-      "warning": "Fit is render-verified only and has not been test-printed yet. Print a 1 × 1 grid first (85 × 110 mm) and check your sleeves drop in and push out before committing to the full tray.",
+      "summary": "Shallow 3 x 2 photo and sorting tray for standard cards (MTG-sized) up to double-sleeved: 70 x 95 mm slots, one card face-up per cell so all six read in one phone photo, alignment pads to nudge cards square, thumb scoops and a ribbed floor with a finger opening for release, engraved cell numbers. Toploaders do not fit. Grid, borders, slot size, and every feature are Customizer parameters; the Coupon output is a one-cell fit test.",
+      "warning": "Fit is render-verified only and has not been test-printed yet. Print the Coupon first (78 x 103 mm) and check your thickest double-sleeved card drops in, nudges square against the alignment pads, and lifts out by the thumb scoop before committing to the full tray. Sleeve outer dimensions vary by brand.",
       "source": "openscad_scripts/card_tray/card_tray.scad",
       "image": "docs/assets/model-card-tray.png",
-      "image_alt": "Rendered 3 by 2 sleeved trading-card sorting tray with push-out holes",
+      "image_alt": "Rendered 3 by 2 shallow trading-card photo tray with ribbed cell floors, thumb scoops, and engraved cell numbers",
       "outputs": [
         {
-          "file": "card_tray.stl"
+          "file": "card_tray.stl",
+          "define": "part_to_render=\"Tray\""
+        },
+        {
+          "file": "card_tray-coupon.stl",
+          "define": "part_to_render=\"Coupon\""
         }
       ]
     },
