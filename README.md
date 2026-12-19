@@ -8,7 +8,7 @@
 
 Parametric OpenSCAD models, calibration prints, and render-and-verify
 tooling for the Bambu Lab P1S. Everything is designed in millimeters.
-Twenty-one models in five groups:
+Twenty-two models in five groups:
 
 - **Calibration** — a 20 mm cube, a temperature tower, a
   tolerance test, and a five-pad first-layer test.
@@ -16,8 +16,10 @@ Twenty-one models in five groups:
   sorting tray for sleeved trading cards, a stackable figure
   storage box, a CD/DVD spindle box (mini preset included), a
   mason jar lid dispenser, a stackable mini CD plate, a
-  freestanding paper cup dispenser, and a modular desktop dock
-  tray for the HTC VIVE XR Elite with both controllers.
+  freestanding paper cup dispenser, a modular desktop dock
+  tray for the HTC VIVE XR Elite with both controllers, and a
+  shallow gift tag box with snap lid and debossed text in four
+  size presets.
 - **Everyday carry** — a business card phone stand, a snapping
   money box, two credit card wallets (3-card grip and 10-card
   push), and an envelope bill case.
@@ -104,7 +106,7 @@ On Linux / macOS:
 ./scripts/export_stl.sh
 ```
 
-A successful run ends with thirty-three `PASS` lines, one per STL. Generated
+A successful run ends with forty-one `PASS` lines, one per STL. Generated
 STLs land in `openscad_scripts/stls/` and are not committed.
 
 ## Models
@@ -139,6 +141,7 @@ is stated in each row.
 | Toy track connector | `openscad_scripts/track_connector/track_connector.scad` | 52 × 30 × 3.1 mm at the defaults (height includes locking ridges); dimensions nominal and unverified, tab width/thickness are Customizer parameters |
 | Infinity cube fidget | `openscad_scripts/infinity_cube/infinity_cube.scad` | 40.6 mm cubelets block at the defaults (43.4 mm over hinge barrels); cubelet size and hinge clearance are Customizer parameters |
 | VIVE XR Elite desktop dock tray | `openscad_scripts/vive_xr_elite_dock/vive_xr_elite_dock.scad` | Base 212 × 246 × 28.1 mm; wing 100 × 196 × 21 mm (width includes joinery tabs, print two); fit coupon 200 × 128 × 28.1 mm; dimensions nominal and unverified, headset/controller sizes and joinery fit are Customizer parameters |
+| Gift tag box with snap lid and debossed text, four size presets | `openscad_scripts/gift_tag_box/gift_tag_box.scad` | A slim box 102 × 42 × 8.8 mm, B long 116 × 50 × 12.8 mm, C square-ish 106 × 82 × 10.8 mm, D large 128 × 66 × 16.8 mm, each lid the same footprint × 4.4 mm (plate plus plug tabs); contents size, outer size, pocket rails, notch, scoop, and both text pairs are Customizer parameters |
 
 Also included: a Bambu P1S quick reference and OpenSCAD best
 practices (`printer_information/bambu_p1s.md`), and a starter print
@@ -376,6 +379,18 @@ Python 3.9 floor.
   (constant load, charging warmth), flat on the bed, no
   supports; a brim helps the large thin base.
 
+- The gift tag box holds a flat tag or keepsake in a floor
+  pocket; the four presets share the pocket and differ outside,
+  so a set of wrapped gifts does not look identical. The lid
+  prints plate-down and flips over its long edge to seat, thumb
+  notch landing at the front; debossed lid and underside text
+  is mirrored in the model so it reads correctly after the
+  flip. Snap force and text legibility are render-verified
+  only so far. **Print the A slim box and lid first and check
+  the click, notch feel, and debossed text before printing a
+  set.** Box floor-down, lid plate-down, no supports; PETG
+  detents flex more forgivingly than PLA.
+
 - Bambu Lab's manuals are not included in this repo. The P1S
   reference here summarizes the manufacturer's published
   specifications; consult the official documentation for the full
@@ -436,7 +451,8 @@ openscad-toolkit/
 │   ├── cup_dispenser/      # Paper cup dispenser + stand
 │   ├── track_connector/    # Toy track connector
 │   ├── infinity_cube/      # Infinity cube fidget
-│   └── vive_xr_elite_dock/ # VIVE XR Elite desktop dock tray
+│   ├── vive_xr_elite_dock/ # VIVE XR Elite desktop dock tray
+│   └── gift_tag_box/       # Gift tag box, four size presets
 ├── printer_information/    # Bambu Lab P1S reference
 ├── profiles/               # Starter print profile (mapping reference)
 ├── scripts/                # STL export, STL checks, catalog site builder

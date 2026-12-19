@@ -369,6 +369,50 @@
           "define": "part_to_render=\"Coupon\""
         }
       ]
+    },
+    {
+      "name": "Gift tag box",
+      "category": "Storage",
+      "status": "render-verified",
+      "summary": "Shallow rectangular gift box for a flat tag or keepsake, snap lid with thumb notch, floor pocket rails, and debossed text on the lid and box underside. Four size presets (A slim, B long, C square-ish, D large) share one contents pocket; contents size, outer size, and text lines are parameters.",
+      "warning": "Snap force and debossed text legibility are render-verified only and have not been test-printed yet. Print the A slim box and lid first and check the click, notch feel, and text before printing a set.",
+      "source": "openscad_scripts/gift_tag_box/gift_tag_box.scad",
+      "image": "docs/assets/model-gift-tag-box.png",
+      "image_alt": "Rendered gift tag box with snap lid exploded above it, debossed placeholder name on the lid and thumb notch at the front edge",
+      "outputs": [
+        {
+          "file": "gift_tag_box-a-box.stl",
+          "define": "part_to_render=\"Box A\""
+        },
+        {
+          "file": "gift_tag_box-a-lid.stl",
+          "define": "part_to_render=\"Lid A\""
+        },
+        {
+          "file": "gift_tag_box-b-box.stl",
+          "define": "part_to_render=\"Box B\""
+        },
+        {
+          "file": "gift_tag_box-b-lid.stl",
+          "define": "part_to_render=\"Lid B\""
+        },
+        {
+          "file": "gift_tag_box-c-box.stl",
+          "define": "part_to_render=\"Box C\""
+        },
+        {
+          "file": "gift_tag_box-c-lid.stl",
+          "define": "part_to_render=\"Lid C\""
+        },
+        {
+          "file": "gift_tag_box-d-box.stl",
+          "define": "part_to_render=\"Box D\""
+        },
+        {
+          "file": "gift_tag_box-d-lid.stl",
+          "define": "part_to_render=\"Lid D\""
+        }
+      ]
     }
   ]
 }

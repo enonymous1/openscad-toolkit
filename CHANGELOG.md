@@ -1,5 +1,27 @@
 # Changelog
 
+## 2.21.0: 2026-12-18
+
+- Gift tag box added (22nd model, Storage): shallow rectangular
+  gift box for a flat tag or keepsake, snap lid with segmented
+  plug tabs and detent bumps, thumb notch, finger scoop in the
+  front wall, and floor pocket rails. Four size presets share
+  one contents pocket and differ in outside footprint and
+  height (A slim 102 x 42 x 10 mm, B long 116 x 50 x 14 mm,
+  C square-ish 106 x 82 x 12 mm, D large 128 x 66 x 18 mm
+  overall), so a set of wrapped gifts does not look identical;
+  all eight parts render from the manifest. Debossed text on
+  the lid top face and box underside (placeholder name and a
+  generic date stamp by default, both lines per face are
+  parameters, blank omits), mirrored in the model so it reads
+  correctly after the face-down print flips over. Contents
+  size, outer size, wall/floor/lid thickness, rails, notch,
+  scoop, text depth, and font are Customizer parameters, with
+  build-plate, pocket-fit, cavity-depth, and text-fit asserts.
+  Render-verified only, not test-printed: print the A slim box
+  and lid first and check the snap click and text legibility.
+  Export runs now end with forty-one PASS lines.
+
 ## 2.20.0: 2026-12-17
 
 - Card tray redesigned in place as a shallow photo and sorting

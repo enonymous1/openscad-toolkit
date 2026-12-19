@@ -308,6 +308,20 @@ xvfb-run -a openscad --export-format png --imgsize=960,720 \
   openscad_scripts/vive_xr_elite_dock/vive_xr_elite_dock.scad
 ```
 
+### model-gift-tag-box.png (960 × 720)
+
+Catalog card render for the gift tag box, Assembled view (A slim
+preset, lid exploded above the box, debossed placeholder name
+reading correctly, thumb notch at the front edge, finger scoop
+in the box front wall); 60°/35° camera, distance 300.
+
+```sh
+xvfb-run -a openscad --export-format png --imgsize=960,720 \
+  --camera=0,0,10,60,0,35,300 -D 'part_to_render="Assembled"' \
+  -o docs/assets/model-gift-tag-box.png \
+  openscad_scripts/gift_tag_box/gift_tag_box.scad
+```
+
 ## Planned, not yet captured
 
 - `tolerance-closeup.png`: one tolerance station engaged (needs a

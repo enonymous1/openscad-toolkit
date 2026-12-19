@@ -86,6 +86,16 @@ EXPECTED = {
     "vive_xr_elite_dock-base.stl": ((-106.0, -123.0, 0.0), (106.0, 123.0, 28.1)),
     "vive_xr_elite_dock-wing.stl": ((-60.0, -98.0, 0.0), (40.0, 98.0, 21.0)),
     "vive_xr_elite_dock-coupon.stl": ((-100.0, -64.0, 0.0), (100.0, 64.0, 28.1)),
+    # Gift tag box presets A-D; box height is overall minus the
+    # 1.2 mm lid plate, lid height is plate plus plug tabs.
+    "gift_tag_box-a-box.stl": ((-51.0, -21.0, 0.0), (51.0, 21.0, 8.8)),
+    "gift_tag_box-a-lid.stl": ((-51.0, -21.0, 0.0), (51.0, 21.0, 4.4)),
+    "gift_tag_box-b-box.stl": ((-58.0, -25.0, 0.0), (58.0, 25.0, 12.8)),
+    "gift_tag_box-b-lid.stl": ((-58.0, -25.0, 0.0), (58.0, 25.0, 4.4)),
+    "gift_tag_box-c-box.stl": ((-53.0, -41.0, 0.0), (53.0, 41.0, 10.8)),
+    "gift_tag_box-c-lid.stl": ((-53.0, -41.0, 0.0), (53.0, 41.0, 4.4)),
+    "gift_tag_box-d-box.stl": ((-64.0, -33.0, 0.0), (64.0, 33.0, 16.8)),
+    "gift_tag_box-d-lid.stl": ((-64.0, -33.0, 0.0), (64.0, 33.0, 4.4)),
 }
 
 
