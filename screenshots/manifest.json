@@ -1,6 +1,6 @@
 {
-  "version": "2.18.0",
-  "captured_at": "2026-12-13T08:35:17.684Z",
+  "version": "2.21.1",
+  "captured_at": "2026-12-19T04:08:05Z",
   "note": "Manual capture from the locally built site with rendered STLs (headless Chromium). Recapture after visible catalog changes; tests/test_screenshots.py guards files/dimensions.",
   "shots": [
     {

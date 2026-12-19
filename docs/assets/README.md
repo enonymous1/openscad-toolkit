@@ -16,6 +16,41 @@ is faithful for a picture; the STL verification in
 display, so the commands below run under `xvfb-run -a` on headless
 machines.
 
+### hero-collage.png (1500 × 846)
+
+README and catalog hero: six models composited from their
+960 × 720 catalog card renders (infinity cube, figure box,
+gift tag box, card tray, CD box, money box), each resized to
+480 × 360 with a label under it on a dark background. Panels
+are not to a common scale. Rebuild it whenever one of the six
+card renders changes:
+
+```sh
+python3 - <<'PY'
+from PIL import Image, ImageDraw, ImageFont
+names = [("Infinity cube", "model-infinity-cube.png"),
+         ("Figure box", "model-figure-box.png"),
+         ("Gift tag box", "model-gift-tag-box.png"),
+         ("Card tray", "model-card-tray.png"),
+         ("CD box", "model-cd-box.png"),
+         ("Money box", "model-money-box.png")]
+cell_w, img_h, label_h, gap, pad = 480, 360, 40, 14, 16
+W = pad * 2 + cell_w * 3 + gap * 2
+H = pad * 2 + (img_h + label_h) * 2 + gap
+img = Image.new("RGB", (W, H), (24, 24, 28))
+d = ImageDraw.Draw(img)
+font = ImageFont.truetype(
+    "/usr/share/fonts/truetype/dejavu/DejaVuSans-Bold.ttf", 25)
+for i, (label, fn) in enumerate(names):
+    x = pad + (i % 3) * (cell_w + gap)
+    y = pad + (i // 3) * (img_h + label_h + gap)
+    im = Image.open("docs/assets/" + fn).convert("RGB")
+    img.paste(im.resize((cell_w, img_h), Image.LANCZOS), (x, y))
+    d.text((x + 4, y + img_h + 6), label, fill="white", font=font)
+img.save("docs/assets/hero-collage.png", optimize=True)
+PY
+```
+
 ### hero-assembled.png (1200 × 900)
 
 ```sh

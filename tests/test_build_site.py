@@ -79,7 +79,7 @@ class BuildSiteTest(unittest.TestCase):
             self.assertIn(f"assets/{copied.name}?v={digest}", self.page)
             self.assertIn(model["image_alt"], self.page)
         self.assertIn('width="960" height="720"', self.page)
-        self.assertIn('width="1200" height="900"', self.page)
+        self.assertIn('width="1500" height="846"', self.page)
 
     def test_unverified_lid_warning_is_present(self):
         self.assertIn("Not test-printed yet", self.page)

@@ -34,7 +34,7 @@ that render every model to STL and verify the result. This is a
 collection of models plus tooling — not a library of reusable
 OpenSCAD modules, despite the "toolkit" name.
 
-![ZenDrive U9M box with the lid seated in its groove](docs/assets/hero-assembled.png)
+![Six models from the catalog: infinity cube, figure box, gift tag box, card tray, CD box, and money box](docs/assets/hero-collage.png)
 
 Browse the models in the generated catalog site:
 [enonymous1.github.io/openscad-toolkit](https://enonymous1.github.io/openscad-toolkit/)

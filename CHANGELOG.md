@@ -1,5 +1,15 @@
 # Changelog
 
+## 2.21.1: 2026-12-18
+
+- README and catalog hero refreshed: a six-model collage
+  (`docs/assets/hero-collage.png`, composited from the catalog
+  card renders) replaces the ZenDrive box render as the face
+  of the repo and site, including the Open Graph image. The
+  ZenDrive render stays as that model's card image. Catalog
+  screenshots recaptured at 22 models. Docs and assets only,
+  no model changes.
+
 ## 2.21.0: 2026-12-18
 
 - Gift tag box added (22nd model, Storage): shallow rectangular

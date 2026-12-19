@@ -181,9 +181,9 @@ h1 { margin: 0 0 8px; font-size: 2rem; }
 .tagline { color: var(--muted); margin: 0 0 20px; max-width: 65ch; }
 .hero {
   width: 100%;
-  aspect-ratio: 4 / 3;
-  max-height: 420px;
-  object-fit: cover;
+  height: auto;
+  aspect-ratio: 1500 / 846;
+  object-fit: contain;
   border: 1px solid var(--border);
   border-radius: 12px;
   display: block;
@@ -530,7 +530,7 @@ def render_head(title: str, description: str, page: str) -> str:
     """Render the shared <head> for a site page."""
     favicon_v = hashlib.sha256(
         FAVICON_SVG.encode("utf-8")).hexdigest()[:8]
-    hero_v = cache_bust(REPO_ROOT / "docs/assets/hero-assembled.png")
+    hero_v = cache_bust(REPO_ROOT / "docs/assets/hero-collage.png")
     canonical = f"{SITE_URL}/" if page == "index.html" else (
         f"{SITE_URL}/{page}")
     return f"""<head>
@@ -545,7 +545,7 @@ def render_head(title: str, description: str, page: str) -> str:
 <meta property="og:title" content="{html.escape(title)}">
 <meta property="og:description" content="{html.escape(description)}">
 <meta property="og:url" content="{canonical}">
-<meta property="og:image" content="{SITE_URL}/assets/hero-assembled.png?v={hero_v}">
+<meta property="og:image" content="{SITE_URL}/assets/hero-collage.png?v={hero_v}">
 <link rel="canonical" href="{canonical}">
 <link rel="icon" href="favicon.svg?v={favicon_v}" type="image/svg+xml">
 <title>{html.escape(title)}</title>
@@ -979,7 +979,7 @@ def render_page(models: list[dict], available_stls: set[str]) -> str:
             "STLs were rendered when it was generated. The deployed "
             "catalog renders and checker-verifies every output first."
         )
-    hero_v = cache_bust(REPO_ROOT / "docs/assets/hero-assembled.png")
+    hero_v = cache_bust(REPO_ROOT / "docs/assets/hero-collage.png")
     chips = "".join(
         f'<button class="chip" data-category="{html.escape(category)}" '
         f'aria-pressed="{"true" if category == "All" else "false"}">'
@@ -1006,9 +1006,10 @@ def render_page(models: list[dict], available_stls: set[str]) -> str:
   in millimeters. Sizes below are checker-verified bounding boxes — the
   same numbers CI enforces on every rendered STL. This page is generated
   from <code>models.json</code>, so it cannot drift from the models.</p>
-  <img class="hero" src="assets/hero-assembled.png?v={hero_v}"
-       alt="Rendered ZenDrive U9M box with the lid seated in its groove"
-       width="1200" height="900">
+  <img class="hero" src="assets/hero-collage.png?v={hero_v}"
+       alt="Six models from the catalog: infinity cube, figure box,
+       gift tag box, card tray, CD box, and money box"
+       width="1500" height="846">
 </header>
 <main id="main">
   <div class="toolbar">
@@ -1247,7 +1248,7 @@ def build(out_dir: Path) -> Path:
     assets_dir = out_dir / "assets"
     assets_dir.mkdir(parents=True, exist_ok=True)
     images = {model["image"] for model in models}
-    images.add("docs/assets/hero-assembled.png")
+    images.add("docs/assets/hero-collage.png")
     for image in sorted(images):
         shutil.copyfile(REPO_ROOT / image, assets_dir / Path(image).name)
     stls_dir = REPO_ROOT / "openscad_scripts" / "stls"
