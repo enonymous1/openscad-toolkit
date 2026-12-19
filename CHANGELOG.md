@@ -1,5 +1,14 @@
 # Changelog
 
+## 2.21.2: 2026-12-18
+
+- README slimmed from 534 to 323 lines: per-model printing
+  guidance moved verbatim to `docs/printing-notes.md` (README
+  keeps a stub and link), and the History section trimmed to
+  the 2.0.0 origin paragraph plus a CHANGELOG pointer, since
+  its per-version prose duplicated this file. Docs only, no
+  model changes.
+
 ## 2.21.1: 2026-12-18
 
 - README and catalog hero refreshed: a six-model collage

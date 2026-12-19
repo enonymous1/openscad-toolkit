@@ -31,7 +31,7 @@ Always:
 - Adding a model touches the seven places in README
   "Adding a model" (`.scad`, card render + capture command,
   `models.json`, `EXPECTED` in `scripts/check_stl.py`,
-  README table/counts, printing-notes bullet, CHANGELOG).
+  README table/counts, docs/printing-notes.md bullet, CHANGELOG).
   Category and status are closed vocabularies;
   `render-verified` requires the not-test-printed warning.
 - State fit honesty per model: render-verified is not
@@ -60,8 +60,9 @@ Never:
 ## Further context
 
 - `README.md` — model table with checker-verified sizes,
-  printing notes, deployment/tag flow; keep truthful when
-  behavior changes.
+  deployment/tag flow; keep truthful when behavior changes.
+- `docs/printing-notes.md`: per-model printing guidance; add a
+  bullet there for every new model.
 - `docs/assets/README.md` — read before capturing or
   recapturing a catalog card render.
 - `docs/workflows.md` — read before touching
